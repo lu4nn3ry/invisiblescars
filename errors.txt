@@ -1,0 +1,10 @@
+﻿I'm sorry, but errors were detected in your script. Please correct the
+errors listed below, and try again.
+
+
+File "game/script.rpy", line 3: expected '=' not found.
+    define e,rc = Character('...', color="#FF1493", image="ellysa.png",  what_slow_cps=1)
+            ^
+
+Ren'Py Version: Ren'Py 8.3.6.25022803
+Sun Mar  2 13:42:08 2025

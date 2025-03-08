@@ -1,0 +1,24 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "game/script_fernando.rpy", line 45, in script
+    rc "Sempre ao seu lado... mas você me vê?"
+Exception: Sayer 'rc' is not defined.
+
+-- Full Traceback ------------------------------------------------------------
+
+Full traceback:
+  File "game/script_fernando.rpy", line 45, in script
+    rc "Sempre ao seu lado... mas você me vê?"
+  File "C:\Users\luann\Documents\GitHub\renpy-8.3.6-sdk\renpy\ast.py", line 2586, in execute
+    Say.execute(self)
+  File "C:\Users\luann\Documents\GitHub\renpy-8.3.6-sdk\renpy\ast.py", line 583, in execute
+    who = eval_who(self.who, self.who_fast)
+  File "C:\Users\luann\Documents\GitHub\renpy-8.3.6-sdk\renpy\ast.py", line 472, in eval_who
+    raise Exception("Sayer '%s' is not defined." % who)
+Exception: Sayer 'rc' is not defined.
+
+Windows-10-10.0.19041 AMD64
+Ren'Py 8.3.6.25022803
+Invisible Scars 1.0
+Sun Mar  2 13:42:37 2025
