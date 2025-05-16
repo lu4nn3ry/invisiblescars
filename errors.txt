@@ -2,9 +2,21 @@
 errors listed below, and try again.
 
 
-File "game/script.rpy", line 3: expected '=' not found.
-    define e,rc = Character('...', color="#FF1493", image="ellysa.png",  what_slow_cps=1)
-            ^
+File "game/script.rpy", line 189: expected statement.
+    persistent.mia_status["progresso"] = 2
+                                       ^
 
-Ren'Py Version: Ren'Py 8.3.6.25022803
-Sun Mar  2 13:42:08 2025
+File "game/script.rpy", line 191: expected statement.
+    persistent.fernando_status["progresso"] = 2
+                                            ^
+
+File "game/script.rpy", line 241: expected statement.
+    persistent.mia_status["progresso"] = 3
+                                       ^
+
+File "game/script.rpy", line 243: expected statement.
+    persistent.fernando_status["progresso"] = 3
+                                            ^
+
+Ren'Py Version: Ren'Py 8.3.2.24090902
+Thu May  1 23:57:34 2025

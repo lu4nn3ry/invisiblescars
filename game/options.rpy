@@ -37,7 +37,7 @@ define gui.about = _p("""
 ## distribution. This must be ASCII-only, and must not contain spaces, colons,
 ## or semicolons.
 
-define build.name = "dark_elegance"
+define build.name = "invisiblescars"
 
 
 ## Sounds and music ############################################################
@@ -142,7 +142,7 @@ default preferences.afm_time = 15
 ## This generally should not be changed, and if it is, should always be a
 ## literal string, not an expression.
 
-define config.save_directory = "dark_elegance-1653677868"
+define config.save_directory = "invisiblescars-1653677868"
 
 
 ## Icon ########################################################################
@@ -193,6 +193,35 @@ init python:
 
     build.documentation('*.html')
     build.documentation('*.txt')
+
+    import os
+
+    def reset_progress():
+        # Arquivos a serem deletados
+        files_to_delete = ["progress.txt", "ellysa_history.txt"]
+        for file in files_to_delete:
+            if os.path.exists(file):
+                os.remove(file)
+        # Mensagem de confirmação
+        renpy.notify("Progresso resetado com sucesso!")
+
+screen reset_progress_screen():
+    tag menu
+
+    vbox:
+        spacing 20
+        align (0.5, 0.5)
+
+        text "Tem certeza de que deseja resetar o progresso?" size 30
+
+        hbox:
+            spacing 20
+            textbutton "Sim" action [Function(reset_progress), Return()]
+            textbutton "Não" action Return()
+
+label reset_progress_menu:
+    call screen reset_progress_screen
+    return
 
 
 ## A Google Play license key is required to download expansion files and perform

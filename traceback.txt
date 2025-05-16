@@ -1,24 +1,26 @@
 ﻿I'm sorry, but an uncaught exception occurred.
 
 While running game code:
-  File "game/script_fernando.rpy", line 45, in script
-    rc "Sempre ao seu lado... mas você me vê?"
-Exception: Sayer 'rc' is not defined.
+  File "game/script.rpy", line 369, in script
+    $ delete_progress()
+  File "game/script.rpy", line 369, in <module>
+    $ delete_progress()
+NameError: name 'delete_progress' is not defined
 
 -- Full Traceback ------------------------------------------------------------
 
 Full traceback:
-  File "game/script_fernando.rpy", line 45, in script
-    rc "Sempre ao seu lado... mas você me vê?"
-  File "C:\Users\luann\Documents\GitHub\renpy-8.3.6-sdk\renpy\ast.py", line 2586, in execute
-    Say.execute(self)
-  File "C:\Users\luann\Documents\GitHub\renpy-8.3.6-sdk\renpy\ast.py", line 583, in execute
-    who = eval_who(self.who, self.who_fast)
-  File "C:\Users\luann\Documents\GitHub\renpy-8.3.6-sdk\renpy\ast.py", line 472, in eval_who
-    raise Exception("Sayer '%s' is not defined." % who)
-Exception: Sayer 'rc' is not defined.
+  File "game/script.rpy", line 369, in script
+    $ delete_progress()
+  File "D:\GitHub\renpy-sdk\renpy\ast.py", line 821, in execute
+    renpy.python.py_exec_bytecode(self.code.bytecode, self.hide, store=self.store)
+  File "D:\GitHub\renpy-sdk\renpy\python.py", line 1178, in py_exec_bytecode
+    exec(bytecode, globals, locals)
+  File "game/script.rpy", line 369, in <module>
+    $ delete_progress()
+NameError: name 'delete_progress' is not defined
 
-Windows-10-10.0.19041 AMD64
-Ren'Py 8.3.6.25022803
+Windows-10-10.0.26100 AMD64
+Ren'Py 8.3.2.24090902
 Invisible Scars 1.0
-Sun Mar  2 13:42:37 2025
+Fri May  9 04:33:32 2025
