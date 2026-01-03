@@ -1,0 +1,1 @@
+raxar a caixa de texto quando a IA falar
