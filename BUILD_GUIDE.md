@@ -4,8 +4,8 @@
 
 ### Linux Build:
 ```bash
-chmod +x build_linux.sh
-./build_linux.sh
+chmod +x tools/build_linux.sh
+./tools/build_linux.sh
 ```
 
 **Output:** `Build/Linux/InvisibleScars.x86_64`
@@ -158,7 +158,7 @@ find Assets/Scripts -name "*.cs"
 which unity-editor
 
 # Ou especificar caminho
-UNITY_PATH="/opt/unity/Editor/Unity" ./build_linux.sh
+UNITY_PATH="/opt/unity/Editor/Unity" ./tools/build_linux.sh
 ```
 
 ### Permissões Linux:

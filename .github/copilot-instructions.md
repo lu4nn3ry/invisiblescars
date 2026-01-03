@@ -16,8 +16,8 @@ InvisibleScars is a visual novel game converted from Ren'Py to Unity 2022.3, fea
 - **Unity Dialogue**: Create `DialogueData` assets with `DialogueLine` lists, `Choice` options, and media references (backgrounds, portraits, audio)
 
 ## Development Workflows
-- **Setup Project**: Execute `python3 auto_setup_unity.py` to automatically convert Ren'Py story to JSON and generate Unity assets (scenes, prefabs, DialogueData)
-- **Convert Story**: Run `python3 convert_story.py` to parse .rpy files to JSON; use `JSONStoryImporter.cs` in Unity Editor (Tools → Import Story from JSON) to create DialogueData assets
+- **Setup Project**: Execute `python3 tools/auto_setup_unity.py` to automatically convert Ren'Py story to JSON and generate Unity assets (scenes, prefabs, DialogueData)
+- **Convert Story**: Run `python3 tools/convert_story.py` to parse .rpy files to JSON; use `JSONStoryImporter.cs` in Unity Editor (Tools → Import Story from JSON) to create DialogueData assets
 - **Run Game**: Open project in Unity 2022.3+, build to target platform using Unity's build settings
 - **Fix Script Errors**: Check `errors.txt`, `log.txt`, `traceback.txt` for issues; ensure JSON structure matches expected DialogueData format
 
@@ -38,6 +38,6 @@ InvisibleScars is a visual novel game converted from Ren'Py to Unity 2022.3, fea
 - `Assets/StoryData/script_mia.rpy`/`script_fernando.rpy`: Perspective-specific narratives
 - `Assets/Scripts/DialogueManager.cs`: Unity dialogue UI controller with typewriter effect
 - `Assets/Scripts/SaveSystem.cs`: Cross-platform save handling with JSON persistence
-- `convert_story.py`: Python script for Ren'Py to JSON conversion
-- `auto_setup_unity.py`: Automated Unity project setup script</content>
+- `tools/convert_story.py`: Python script for Ren'Py to JSON conversion
+- `tools/auto_setup_unity.py`: Automated Unity project setup script</content>
 <parameter name="filePath">/home/luann/Documentos/GitHub/invisiblescars/.github/copilot-instructions.md

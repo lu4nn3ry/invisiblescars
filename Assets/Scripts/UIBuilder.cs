@@ -165,8 +165,8 @@ public class UIBuilder : EditorWindow
         // Create DialogueManager GameObject
         GameObject dialogueManagerGO = new GameObject("DialogueManager");
         DialogueManager dialogueManager = dialogueManagerGO.AddComponent<DialogueManager>();
-        dialogueManager.AddComponent<AudioSource>(); // For music
-        dialogueManager.AddComponent<AudioSource>(); // For SFX
+        AudioSource musicSource = dialogueManagerGO.AddComponent<AudioSource>(); // For music
+        AudioSource sfxSource = dialogueManagerGO.AddComponent<AudioSource>(); // For SFX
         
         // Assign references
         dialogueManager.characterNameText = nameText;
@@ -174,8 +174,8 @@ public class UIBuilder : EditorWindow
         dialogueManager.backgroundImage = bgImage;
         dialogueManager.choiceContainer = choiceContainerGO.transform;
         dialogueManager.dialogueBox = textboxGO;
-        dialogueManager.musicSource = dialogueManagerGO.GetComponents<AudioSource>()[0];
-        dialogueManager.sfxSource = dialogueManagerGO.GetComponents<AudioSource>()[1];
+        dialogueManager.musicSource = musicSource;
+        dialogueManager.sfxSource = sfxSource;
 
         EditorUtility.SetDirty(dialogueManager);
         EditorUtility.DisplayDialog("Success", "Game UI created successfully!", "OK");
@@ -250,8 +250,8 @@ public class UIBuilder : EditorWindow
         GameObject mainMenuGO = new GameObject("MainMenu");
         MainMenu mainMenu = mainMenuGO.AddComponent<MainMenu>();
         mainMenu.mainMenuPanel = menuPanelGO;
-        mainMenu.AddComponent<AudioSource>(); // For music
-        mainMenu.musicSource = mainMenuGO.GetComponent<AudioSource>();
+        AudioSource menuMusicSource = mainMenuGO.AddComponent<AudioSource>(); // For music
+        mainMenu.musicSource = menuMusicSource;
 
         EditorUtility.DisplayDialog("Success", "Main Menu UI created successfully!", "OK");
     }

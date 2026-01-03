@@ -18,7 +18,7 @@
 
 ### Script Único Executa Tudo:
 ```bash
-python3 auto_setup_unity.py
+python3 tools/auto_setup_unity.py
 ```
 
 **O script faz:**
@@ -79,7 +79,7 @@ invisiblescars/
 ├── ProjectSettings/ (6 arquivos config)
 ├── Packages/manifest.json
 ├── convert_story.py ✅
-├── auto_setup_unity.py ✅ NOVO
+├── tools/auto_setup_unity.py ✅ NOVO
 └── README.md
 ```
 
@@ -126,10 +126,10 @@ Jogar!
 | Estrutura técnica | ✅ 100% | Scripts C# criados |
 | História convertida | ✅ 100% | Python script |
 | Assets extraídos | ✅ 100% | Git + Python |
-| DialogueData | ✅ 100% | **auto_setup_unity.py** |
-| Scenes Unity | ✅ 100% | **auto_setup_unity.py** |
-| Prefabs | ✅ 100% | **auto_setup_unity.py** |
-| Meta files | ✅ 100% | **auto_setup_unity.py** |
+| DialogueData | ✅ 100% | **tools/auto_setup_unity.py** |
+| Scenes Unity | ✅ 100% | **tools/auto_setup_unity.py** |
+| Prefabs | ✅ 100% | **tools/auto_setup_unity.py** |
+| Meta files | ✅ 100% | **tools/auto_setup_unity.py** |
 | **UI Visual** | ⚠️ 90% | UIBuilder (opcional) |
 | **TOTAL** | ✅ **95%** | **SEM EDITOR!** |
 
@@ -143,7 +143,7 @@ Jogar!
 - Gera JSON estruturado
 - **Executado automaticamente**
 
-### 2. `auto_setup_unity.py` (400 linhas) ⭐ NOVO
+### 2. `tools/auto_setup_unity.py` (400 linhas) ⭐ NOVO
 - Converte JSON → Unity assets
 - Cria scenes .unity
 - Cria prefabs
@@ -207,7 +207,7 @@ Migrou um projeto Ren'Py completo para Unity **SEM ABRIR O UNITY EDITOR!**
 
 ### Re-executar setup completo:
 ```bash
-python3 auto_setup_unity.py
+python3 tools/auto_setup_unity.py
 ```
 
 ### Apenas converter história:

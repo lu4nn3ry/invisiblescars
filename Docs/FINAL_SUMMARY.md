@@ -32,7 +32,7 @@ Assets/
 ```
 
 ### 2️⃣ Conversão Automática (100% ✅)
-**Script Python criado:** `convert_story.py`
+**Script Python criado:** `tools/convert_story.py`
 - ✅ Parse completo de 3 arquivos .rpy (642 linhas)
 - ✅ Extração de 15 cenas
 - ✅ Extração de 96 diálogos
@@ -163,7 +163,7 @@ cena_1 (Sala de música) → cena_2 → cena_3 → cena_4 → FINAL
 
 ### Para Continuar:
 1. **TODO_CONVERSION.md** - Lista completa de tarefas
-2. **convert_story.py** - Re-executar se modificar .rpy
+2. **tools/convert_story.py** - Re-executar se modificar .rpy
 3. **Assets/StoryData/Converted/combined_story.json** - Toda história em JSON
 4. **Assets/Scripts/JSONStoryImporter.cs** - Importador Unity
 

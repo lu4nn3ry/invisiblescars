@@ -9,15 +9,23 @@ echo "=============================================="
 
 BUILD_DIR="Build/Linux"
 PROJECT_DIR="$(pwd)"
-UNITY_PATH="/usr/bin/unity-editor"
+UNITY_PATH="/home/luann/Unity/Hub/Editor/2022.3.62f3/Editor/Unity"
 
 # Verificar se Unity está instalado
-if ! command -v unity-editor &> /dev/null; then
-    echo "❌ Unity Editor não encontrado!"
-    echo "   Instale Unity 2022.3 ou configure UNITY_PATH"
-    echo ""
-    echo "   Para instalar: https://unity.com/download"
-    exit 1
+if [ ! -f "$UNITY_PATH" ]; then
+    echo "❌ Unity Editor não encontrado em: $UNITY_PATH"
+    echo "   Procurando outras instalações..."
+    
+    # Tentar encontrar Unity
+    UNITY_PATH=$(find ~/Unity/Hub/Editor -name "Unity" -type f 2>/dev/null | head -1)
+    
+    if [ -z "$UNITY_PATH" ]; then
+        echo "   Unity não encontrado!"
+        echo "   Instale Unity 2022.3+ via Unity Hub"
+        exit 1
+    fi
+    
+    echo "   ✓ Encontrado: $UNITY_PATH"
 fi
 
 echo "📁 Project: $PROJECT_DIR"
@@ -31,7 +39,7 @@ echo "🔨 Iniciando build via Unity batch mode..."
 echo ""
 
 # Build via Unity command line
-unity-editor \
+"$UNITY_PATH" \
     -quit \
     -batchmode \
     -nographics \
