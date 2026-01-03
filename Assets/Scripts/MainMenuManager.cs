@@ -2,9 +2,14 @@ using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
 using TMPro;
+using System.Collections;
 
 public class MainMenuManager : MonoBehaviour
 {
+    private GameObject optionsPanel;
+    private GameObject helpPanel;
+    private GameObject aboutPanel;
+    
     private void Start()
     {
         CreateRenpyMainMenu();
@@ -90,12 +95,13 @@ public class MainMenuManager : MonoBehaviour
         // Game Title Text - positioned at xpos 501 ypos 225 (from top)
         GameObject titleObj = new GameObject("GameTitle");
         titleObj.transform.SetParent(canvasObj.transform, false);
-        TextMeshProUGUI titleText = titleObj.AddComponent<TextMeshProUGUI>();
+        Text titleText = titleObj.AddComponent<Text>();
         titleText.text = "INVISIBLE SCARS";
-        titleText.fontSize = 60;
+        titleText.fontSize = 50;
         titleText.color = new Color(0.463f, 0.384f, 0.286f, 1f); // #766249
-        titleText.alignment = TextAlignmentOptions.Center;
-        titleText.font = Resources.Load<TMP_FontAsset>("Fonts/Jost-Light SDF");
+        titleText.alignment = TextAnchor.MiddleCenter;
+        titleText.fontStyle = FontStyle.Bold;
+        titleText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         RectTransform titleRect = titleObj.GetComponent<RectTransform>();
         titleRect.anchoredPosition = new Vector2(501 - 960, 540 - 225); // Convert to Unity coords
         titleRect.sizeDelta = new Vector2(400, 100);
@@ -105,17 +111,19 @@ public class MainMenuManager : MonoBehaviour
         buttonContainer.transform.SetParent(canvasObj.transform, false);
         RectTransform containerRect = buttonContainer.AddComponent<RectTransform>();
         containerRect.anchoredPosition = new Vector2(280 - 960, 540 - 330); // Convert from Ren'Py coords
-        containerRect.sizeDelta = new Vector2(400, 600);
+        containerRect.sizeDelta = new Vector2(400, 700);
+        containerRect.pivot = new Vector2(0, 1); // Top-left pivot like Ren'Py
 
         VerticalLayoutGroup layout = buttonContainer.AddComponent<VerticalLayoutGroup>();
-        layout.spacing = -28; // bottom_margin from Ren'Py
+        layout.spacing = 10; // Positive spacing so buttons don't overlap
         layout.childAlignment = TextAnchor.UpperLeft;
         layout.childControlHeight = false;
         layout.childControlWidth = false;
         layout.childForceExpandHeight = false;
         layout.childForceExpandWidth = false;
+        layout.padding = new RectOffset(0, 0, 0, 0);
 
-        // Create buttons matching Ren'Py specs
+        // Create buttons matching Ren'Py specs with fade-in animation
         CreateMenuButton(buttonContainer, "Start", "Start", 0.2f);
         CreateMenuButton(buttonContainer, "Load", "Load", 0.4f);
         CreateMenuButton(buttonContainer, "Options", "Options", 0.6f);
@@ -129,37 +137,61 @@ public class MainMenuManager : MonoBehaviour
         GameObject btnObj = new GameObject("Button_" + buttonText);
         btnObj.transform.SetParent(parent.transform, false);
 
+        // Button visual (transparent background like Ren'Py)
+        Image btnImg = btnObj.AddComponent<Image>();
+        btnImg.color = new Color(0, 0, 0, 0); // Transparent
+        
         Button btn = btnObj.AddComponent<Button>();
         RectTransform btnRect = btnObj.GetComponent<RectTransform>();
-        btnRect.sizeDelta = new Vector2(400, 100);
-
-        // Button visual (transparent, text only like Ren'Py)
-        Image btnImg = btnObj.GetComponent<Image>();
-        if (btnImg == null) btnImg = btnObj.AddComponent<Image>();
-        btnImg.color = new Color(0, 0, 0, 0);
+        btnRect.sizeDelta = new Vector2(400, 80);
+        
+        // Add LayoutElement to prevent collapse
+        LayoutElement layoutElement = btnObj.AddComponent<LayoutElement>();
+        layoutElement.minHeight = 80;
+        layoutElement.preferredHeight = 80;
 
         // Button text with Ren'Py styling
         GameObject textObj = new GameObject("Text");
         textObj.transform.SetParent(btnObj.transform, false);
-        TextMeshProUGUI text = textObj.AddComponent<TextMeshProUGUI>();
+        Text text = textObj.AddComponent<Text>();
         text.text = buttonText;
-        text.fontSize = 70; // size 70 from screens.rpy
-        text.alignment = TextAlignmentOptions.Left;
-        text.font = Resources.Load<TMP_FontAsset>("Fonts/Jost-Light SDF");
+        text.fontSize = 45;
+        text.alignment = TextAnchor.MiddleLeft;
+        text.fontStyle = FontStyle.Bold;
+        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.raycastTarget = false;
         
-        // Color states from Ren'Py: idle=#4e4e4e, hover=#766249
-        text.color = new Color(0.306f, 0.306f, 0.306f, 1f); // #4e4e4e idle
+        // Ren'Py idle color: #4e4e4e (cinza escuro)
+        text.color = new Color(0.306f, 0.306f, 0.306f, 1f);
 
         RectTransform textRect = textObj.GetComponent<RectTransform>();
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
         textRect.sizeDelta = Vector2.zero;
+        textRect.offsetMin = new Vector2(10, 0);
+        textRect.offsetMax = new Vector2(-10, 0);
 
-        // Add hover color change
-        ButtonColorChanger colorChanger = btnObj.AddComponent<ButtonColorChanger>();
-        colorChanger.textComponent = text;
-        colorChanger.normalColor = new Color(0.306f, 0.306f, 0.306f, 1f); // #4e4e4e
-        colorChanger.hoverColor = new Color(0.463f, 0.384f, 0.286f, 1f); // #766249
+        // Hover effect: change text color to #766249 (marrom)
+        ColorBlock colors = btn.colors;
+        colors.normalColor = Color.white;
+        colors.highlightedColor = Color.white;
+        colors.pressedColor = Color.white;
+        colors.selectedColor = Color.white;
+        colors.colorMultiplier = 1f;
+        btn.colors = colors;
+        
+        // Custom hover handler for text color
+        UnityEngine.EventSystems.EventTrigger trigger = btnObj.AddComponent<UnityEngine.EventSystems.EventTrigger>();
+        
+        var pointerEnter = new UnityEngine.EventSystems.EventTrigger.Entry();
+        pointerEnter.eventID = UnityEngine.EventSystems.EventTriggerType.PointerEnter;
+        pointerEnter.callback.AddListener((data) => { text.color = new Color(0.463f, 0.384f, 0.286f, 1f); }); // #766249
+        trigger.triggers.Add(pointerEnter);
+        
+        var pointerExit = new UnityEngine.EventSystems.EventTrigger.Entry();
+        pointerExit.eventID = UnityEngine.EventSystems.EventTriggerType.PointerExit;
+        pointerExit.callback.AddListener((data) => { text.color = new Color(0.306f, 0.306f, 0.306f, 1f); }); // #4e4e4e
+        trigger.triggers.Add(pointerExit);
 
         // Button actions
         switch (action)
@@ -184,14 +216,19 @@ public class MainMenuManager : MonoBehaviour
                 break;
         }
 
-        // Add fade-in animation (Ren'Py uses @button1, @button2, etc)
-        StartCoroutine(FadeInButton(btnObj, animDelay));
+        // Add fade-in animation like Ren'Py
+        if (animDelay > 0)
+        {
+            StartCoroutine(FadeInButton(btnObj, animDelay));
+        }
     }
 
     private System.Collections.IEnumerator FadeInButton(GameObject button, float delay)
     {
         CanvasGroup canvasGroup = button.AddComponent<CanvasGroup>();
         canvasGroup.alpha = 0f;
+        canvasGroup.interactable = true;
+        canvasGroup.blocksRaycasts = true;
         yield return new WaitForSeconds(delay);
 
         float elapsed = 0f;
@@ -218,17 +255,29 @@ public class MainMenuManager : MonoBehaviour
 
     private void OpenOptions()
     {
-        Debug.Log("Options menu not yet implemented");
+        if (optionsPanel == null)
+        {
+            CreateOptionsPanel();
+        }
+        optionsPanel.SetActive(true);
     }
 
     private void ShowHelp()
     {
-        Debug.Log("Help screen not yet implemented");
+        if (helpPanel == null)
+        {
+            CreateHelpPanel();
+        }
+        helpPanel.SetActive(true);
     }
 
     private void ShowAbout()
     {
-        Debug.Log("About screen not yet implemented");
+        if (aboutPanel == null)
+        {
+            CreateAboutPanel();
+        }
+        aboutPanel.SetActive(true);
     }
 
     private void QuitGame()
@@ -238,5 +287,398 @@ public class MainMenuManager : MonoBehaviour
         #else
         Application.Quit();
         #endif
+    }
+
+    private void CreateOptionsPanel()
+    {
+        Canvas canvas = FindObjectOfType<Canvas>();
+        
+        // Background overlay
+        optionsPanel = new GameObject("OptionsPanel");
+        optionsPanel.transform.SetParent(canvas.transform, false);
+        RectTransform panelRect = optionsPanel.AddComponent<RectTransform>();
+        panelRect.anchorMin = Vector2.zero;
+        panelRect.anchorMax = Vector2.one;
+        panelRect.sizeDelta = Vector2.zero;
+        
+        Image panelBg = optionsPanel.AddComponent<Image>();
+        panelBg.color = new Color(0, 0, 0, 0.8f);
+        
+        // Content box
+        GameObject contentBox = new GameObject("ContentBox");
+        contentBox.transform.SetParent(optionsPanel.transform, false);
+        RectTransform contentRect = contentBox.AddComponent<RectTransform>();
+        contentRect.sizeDelta = new Vector2(800, 600);
+        
+        Image contentBg = contentBox.AddComponent<Image>();
+        contentBg.color = new Color(0.2f, 0.15f, 0.1f, 0.95f);
+        
+        // Title
+        CreatePanelTitle(contentBox, "OPTIONS");
+        
+        // Options content
+        GameObject optionsContent = new GameObject("OptionsContent");
+        optionsContent.transform.SetParent(contentBox.transform, false);
+        RectTransform optionsRect = optionsContent.AddComponent<RectTransform>();
+        optionsRect.anchoredPosition = new Vector2(0, -50);
+        optionsRect.sizeDelta = new Vector2(700, 400);
+        
+        VerticalLayoutGroup layoutGroup = optionsContent.AddComponent<VerticalLayoutGroup>();
+        layoutGroup.spacing = 30;
+        layoutGroup.childAlignment = TextAnchor.UpperLeft;
+        layoutGroup.padding = new RectOffset(50, 50, 50, 50);
+        layoutGroup.childControlHeight = false;
+        layoutGroup.childControlWidth = true;
+        
+        // Music Volume
+        CreateVolumeSlider(optionsContent, "Music Volume", "MusicVolume", 0.7f);
+        
+        // SFX Volume
+        CreateVolumeSlider(optionsContent, "SFX Volume", "SFXVolume", 0.7f);
+        
+        // Fullscreen toggle
+        CreateToggle(optionsContent, "Fullscreen", Screen.fullScreen, (value) => {
+            Screen.fullScreen = value;
+        });
+        
+        // Close button
+        CreateCloseButton(contentBox, () => optionsPanel.SetActive(false));
+        
+        optionsPanel.SetActive(false);
+    }
+
+    private void CreateHelpPanel()
+    {
+        Canvas canvas = FindObjectOfType<Canvas>();
+        
+        // Background overlay
+        helpPanel = new GameObject("HelpPanel");
+        helpPanel.transform.SetParent(canvas.transform, false);
+        RectTransform panelRect = helpPanel.AddComponent<RectTransform>();
+        panelRect.anchorMin = Vector2.zero;
+        panelRect.anchorMax = Vector2.one;
+        panelRect.sizeDelta = Vector2.zero;
+        
+        Image panelBg = helpPanel.AddComponent<Image>();
+        panelBg.color = new Color(0, 0, 0, 0.8f);
+        
+        // Content box
+        GameObject contentBox = new GameObject("ContentBox");
+        contentBox.transform.SetParent(helpPanel.transform, false);
+        RectTransform contentRect = contentBox.AddComponent<RectTransform>();
+        contentRect.sizeDelta = new Vector2(800, 600);
+        
+        Image contentBg = contentBox.AddComponent<Image>();
+        contentBg.color = new Color(0.2f, 0.15f, 0.1f, 0.95f);
+        
+        // Title
+        CreatePanelTitle(contentBox, "HELP");
+        
+        // Help content
+        GameObject helpContent = new GameObject("HelpContent");
+        helpContent.transform.SetParent(contentBox.transform, false);
+        RectTransform helpRect = helpContent.AddComponent<RectTransform>();
+        helpRect.anchoredPosition = new Vector2(0, -50);
+        helpRect.sizeDelta = new Vector2(700, 450);
+        
+        Text helpText = helpContent.AddComponent<Text>();
+        helpText.text = @"COMO JOGAR
+
+• Use o MOUSE para clicar nas escolhas
+• Pressione ESPAÇO para avançar o diálogo
+• Suas escolhas afetam a história
+
+CONTROLES:
+
+ESPAÇO - Avançar texto
+MOUSE - Selecionar opções
+ESC - Menu de pausa (em jogo)
+
+DICAS:
+
+• Explore diferentes escolhas
+• Preste atenção nas reações dos personagens
+• Cada personagem tem sua própria perspectiva
+• Ellysa aprende com suas decisões";
+        
+        helpText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        helpText.fontSize = 22;
+        helpText.color = new Color(0.9f, 0.9f, 0.9f, 1f);
+        helpText.alignment = TextAnchor.UpperLeft;
+        
+        // Close button
+        CreateCloseButton(contentBox, () => helpPanel.SetActive(false));
+        
+        helpPanel.SetActive(false);
+    }
+
+    private void CreateAboutPanel()
+    {
+        Canvas canvas = FindObjectOfType<Canvas>();
+        
+        // Background overlay
+        aboutPanel = new GameObject("AboutPanel");
+        aboutPanel.transform.SetParent(canvas.transform, false);
+        RectTransform panelRect = aboutPanel.AddComponent<RectTransform>();
+        panelRect.anchorMin = Vector2.zero;
+        panelRect.anchorMax = Vector2.one;
+        panelRect.sizeDelta = Vector2.zero;
+        
+        Image panelBg = aboutPanel.AddComponent<Image>();
+        panelBg.color = new Color(0, 0, 0, 0.8f);
+        
+        // Content box
+        GameObject contentBox = new GameObject("ContentBox");
+        contentBox.transform.SetParent(aboutPanel.transform, false);
+        RectTransform contentRect = contentBox.AddComponent<RectTransform>();
+        contentRect.sizeDelta = new Vector2(800, 600);
+        
+        Image contentBg = contentBox.AddComponent<Image>();
+        contentBg.color = new Color(0.2f, 0.15f, 0.1f, 0.95f);
+        
+        // Title
+        CreatePanelTitle(contentBox, "ABOUT");
+        
+        // About content
+        GameObject aboutContent = new GameObject("AboutContent");
+        aboutContent.transform.SetParent(contentBox.transform, false);
+        RectTransform aboutRect = aboutContent.AddComponent<RectTransform>();
+        aboutRect.anchoredPosition = new Vector2(0, -50);
+        aboutRect.sizeDelta = new Vector2(700, 450);
+        
+        Text aboutText = aboutContent.AddComponent<Text>();
+        aboutText.text = @"INVISIBLE SCARS
+
+Uma história interativa sobre trauma,
+relacionamentos e as cicatrizes invisíveis
+que carregamos.
+
+Versão: 1.0 (Unity Edition)
+Convertido de Ren'Py para Unity 2022.3
+
+PERSONAGENS:
+• Mia - Protagonista feminina
+• Fernando - Protagonista masculino
+• Ellysa - IA adaptativa
+
+FEATURES:
+• Narrativa com múltiplas perspectivas
+• IA que aprende com suas escolhas
+• Sistema de save/load persistente
+• História ramificada baseada em decisões
+
+© 2024 Invisible Scars
+Todos os direitos reservados.";
+        
+        aboutText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        aboutText.fontSize = 22;
+        aboutText.color = new Color(0.9f, 0.9f, 0.9f, 1f);
+        aboutText.alignment = TextAnchor.UpperLeft;
+        
+        // Close button
+        CreateCloseButton(contentBox, () => aboutPanel.SetActive(false));
+        
+        aboutPanel.SetActive(false);
+    }
+
+    private void CreatePanelTitle(GameObject parent, string titleText)
+    {
+        GameObject titleObj = new GameObject("Title");
+        titleObj.transform.SetParent(parent.transform, false);
+        RectTransform titleRect = titleObj.AddComponent<RectTransform>();
+        titleRect.anchoredPosition = new Vector2(0, 250);
+        titleRect.sizeDelta = new Vector2(700, 60);
+        
+        Text title = titleObj.AddComponent<Text>();
+        title.text = titleText;
+        title.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        title.fontSize = 48;
+        title.fontStyle = FontStyle.Bold;
+        title.color = new Color(0.463f, 0.384f, 0.286f, 1f); // #766249
+        title.alignment = TextAnchor.MiddleCenter;
+    }
+
+    private void CreateCloseButton(GameObject parent, System.Action onClose)
+    {
+        GameObject btnObj = new GameObject("CloseButton");
+        btnObj.transform.SetParent(parent.transform, false);
+        RectTransform btnRect = btnObj.AddComponent<RectTransform>();
+        btnRect.anchoredPosition = new Vector2(0, -250);
+        btnRect.sizeDelta = new Vector2(200, 60);
+        
+        Image btnImg = btnObj.AddComponent<Image>();
+        btnImg.color = new Color(0.463f, 0.384f, 0.286f, 1f);
+        
+        Button btn = btnObj.AddComponent<Button>();
+        btn.onClick.AddListener(() => onClose());
+        
+        ColorBlock colors = btn.colors;
+        colors.normalColor = new Color(0.463f, 0.384f, 0.286f, 1f);
+        colors.highlightedColor = new Color(0.6f, 0.5f, 0.4f, 1f);
+        colors.pressedColor = new Color(0.3f, 0.25f, 0.2f, 1f);
+        btn.colors = colors;
+        
+        GameObject textObj = new GameObject("Text");
+        textObj.transform.SetParent(btnObj.transform, false);
+        RectTransform textRect = textObj.AddComponent<RectTransform>();
+        textRect.anchorMin = Vector2.zero;
+        textRect.anchorMax = Vector2.one;
+        textRect.sizeDelta = Vector2.zero;
+        
+        Text text = textObj.AddComponent<Text>();
+        text.text = "CLOSE";
+        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.fontSize = 30;
+        text.fontStyle = FontStyle.Bold;
+        text.color = Color.white;
+        text.alignment = TextAnchor.MiddleCenter;
+    }
+
+    private void CreateVolumeSlider(GameObject parent, string label, string prefKey, float defaultValue)
+    {
+        GameObject sliderContainer = new GameObject(label + "Container");
+        sliderContainer.transform.SetParent(parent.transform, false);
+        RectTransform containerRect = sliderContainer.AddComponent<RectTransform>();
+        containerRect.sizeDelta = new Vector2(700, 60);
+        
+        LayoutElement layoutElement = sliderContainer.AddComponent<LayoutElement>();
+        layoutElement.minHeight = 60;
+        layoutElement.preferredHeight = 60;
+        
+        // Label
+        GameObject labelObj = new GameObject("Label");
+        labelObj.transform.SetParent(sliderContainer.transform, false);
+        RectTransform labelRect = labelObj.AddComponent<RectTransform>();
+        labelRect.anchoredPosition = new Vector2(-250, 15);
+        labelRect.sizeDelta = new Vector2(200, 30);
+        
+        Text labelText = labelObj.AddComponent<Text>();
+        labelText.text = label;
+        labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        labelText.fontSize = 24;
+        labelText.color = Color.white;
+        labelText.alignment = TextAnchor.MiddleLeft;
+        
+        // Slider
+        GameObject sliderObj = new GameObject("Slider");
+        sliderObj.transform.SetParent(sliderContainer.transform, false);
+        RectTransform sliderRect = sliderObj.AddComponent<RectTransform>();
+        sliderRect.anchoredPosition = new Vector2(100, 15);
+        sliderRect.sizeDelta = new Vector2(400, 30);
+        
+        Slider slider = sliderObj.AddComponent<Slider>();
+        slider.minValue = 0f;
+        slider.maxValue = 1f;
+        slider.value = PlayerPrefs.GetFloat(prefKey, defaultValue);
+        
+        // Background
+        GameObject bg = new GameObject("Background");
+        bg.transform.SetParent(sliderObj.transform, false);
+        RectTransform bgRect = bg.AddComponent<RectTransform>();
+        bgRect.anchorMin = Vector2.zero;
+        bgRect.anchorMax = Vector2.one;
+        bgRect.sizeDelta = Vector2.zero;
+        Image bgImg = bg.AddComponent<Image>();
+        bgImg.color = new Color(0.3f, 0.3f, 0.3f, 1f);
+        
+        // Fill Area
+        GameObject fillArea = new GameObject("Fill Area");
+        fillArea.transform.SetParent(sliderObj.transform, false);
+        RectTransform fillAreaRect = fillArea.AddComponent<RectTransform>();
+        fillAreaRect.anchorMin = Vector2.zero;
+        fillAreaRect.anchorMax = Vector2.one;
+        fillAreaRect.sizeDelta = Vector2.zero;
+        
+        GameObject fill = new GameObject("Fill");
+        fill.transform.SetParent(fillArea.transform, false);
+        RectTransform fillRect = fill.AddComponent<RectTransform>();
+        fillRect.anchorMin = Vector2.zero;
+        fillRect.anchorMax = Vector2.one;
+        fillRect.sizeDelta = Vector2.zero;
+        Image fillImg = fill.AddComponent<Image>();
+        fillImg.color = new Color(0.463f, 0.384f, 0.286f, 1f);
+        
+        // Handle Slide Area
+        GameObject handleArea = new GameObject("Handle Slide Area");
+        handleArea.transform.SetParent(sliderObj.transform, false);
+        RectTransform handleAreaRect = handleArea.AddComponent<RectTransform>();
+        handleAreaRect.anchorMin = Vector2.zero;
+        handleAreaRect.anchorMax = Vector2.one;
+        handleAreaRect.sizeDelta = Vector2.zero;
+        
+        GameObject handle = new GameObject("Handle");
+        handle.transform.SetParent(handleArea.transform, false);
+        RectTransform handleRect = handle.AddComponent<RectTransform>();
+        handleRect.sizeDelta = new Vector2(20, 30);
+        Image handleImg = handle.AddComponent<Image>();
+        handleImg.color = Color.white;
+        
+        slider.fillRect = fillRect;
+        slider.handleRect = handleRect;
+        slider.targetGraphic = handleImg;
+        
+        slider.onValueChanged.AddListener((value) => {
+            PlayerPrefs.SetFloat(prefKey, value);
+            PlayerPrefs.Save();
+        });
+    }
+
+    private void CreateToggle(GameObject parent, string label, bool defaultValue, UnityEngine.Events.UnityAction<bool> onChange)
+    {
+        GameObject toggleContainer = new GameObject(label + "Container");
+        toggleContainer.transform.SetParent(parent.transform, false);
+        RectTransform containerRect = toggleContainer.AddComponent<RectTransform>();
+        containerRect.sizeDelta = new Vector2(700, 60);
+        
+        LayoutElement layoutElement = toggleContainer.AddComponent<LayoutElement>();
+        layoutElement.minHeight = 60;
+        layoutElement.preferredHeight = 60;
+        
+        // Label
+        GameObject labelObj = new GameObject("Label");
+        labelObj.transform.SetParent(toggleContainer.transform, false);
+        RectTransform labelRect = labelObj.AddComponent<RectTransform>();
+        labelRect.anchoredPosition = new Vector2(-200, 0);
+        labelRect.sizeDelta = new Vector2(300, 30);
+        
+        Text labelText = labelObj.AddComponent<Text>();
+        labelText.text = label;
+        labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        labelText.fontSize = 24;
+        labelText.color = Color.white;
+        labelText.alignment = TextAnchor.MiddleLeft;
+        
+        // Toggle
+        GameObject toggleObj = new GameObject("Toggle");
+        toggleObj.transform.SetParent(toggleContainer.transform, false);
+        RectTransform toggleRect = toggleObj.AddComponent<RectTransform>();
+        toggleRect.anchoredPosition = new Vector2(200, 0);
+        toggleRect.sizeDelta = new Vector2(60, 40);
+        
+        Toggle toggle = toggleObj.AddComponent<Toggle>();
+        toggle.isOn = defaultValue;
+        
+        // Background
+        GameObject bg = new GameObject("Background");
+        bg.transform.SetParent(toggleObj.transform, false);
+        RectTransform bgRect = bg.AddComponent<RectTransform>();
+        bgRect.anchorMin = Vector2.zero;
+        bgRect.anchorMax = Vector2.one;
+        bgRect.sizeDelta = Vector2.zero;
+        Image bgImg = bg.AddComponent<Image>();
+        bgImg.color = new Color(0.3f, 0.3f, 0.3f, 1f);
+        
+        // Checkmark
+        GameObject checkmark = new GameObject("Checkmark");
+        checkmark.transform.SetParent(toggleObj.transform, false);
+        RectTransform checkRect = checkmark.AddComponent<RectTransform>();
+        checkRect.anchorMin = Vector2.zero;
+        checkRect.anchorMax = Vector2.one;
+        checkRect.sizeDelta = new Vector2(-10, -10);
+        Image checkImg = checkmark.AddComponent<Image>();
+        checkImg.color = new Color(0.463f, 0.384f, 0.286f, 1f);
+        
+        toggle.graphic = checkImg;
+        toggle.onValueChanged.AddListener(onChange);
     }
 }

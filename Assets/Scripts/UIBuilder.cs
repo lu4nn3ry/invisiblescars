@@ -376,7 +376,7 @@ public class UIBuilder : EditorWindow
         // Add hover color change
         var buttonComponent = buttonGO.AddComponent<ButtonColorChanger>();
         buttonComponent.textComponent = buttonText;
-        buttonComponent.idleColor = HexToColor("#4e4e4e");
+        buttonComponent.normalColor = HexToColor("#4e4e4e");
         buttonComponent.hoverColor = HexToColor("#766249");
     }
 
