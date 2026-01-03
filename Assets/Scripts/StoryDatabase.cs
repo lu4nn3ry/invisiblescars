@@ -2,13 +2,13 @@ using UnityEngine;
 using System.Collections.Generic;
 
 [System.Serializable]
-public class StoryData
+public class StoryDataEntry
 {
     public string label;
     public string background;
     public string music;
     public List<StoryDialogue> dialogues = new List<StoryDialogue>();
-    public List<StoryChoice> choices = new List<StoryChoice>();
+    public List<StoryChoiceEntry> choices = new List<StoryChoiceEntry>();
     public string nextLabel;
 }
 
@@ -23,7 +23,7 @@ public class StoryDialogue
 }
 
 [System.Serializable]
-public class StoryChoice
+public class StoryChoiceEntry
 {
     public string text;
     public string nextLabel;
@@ -48,7 +48,7 @@ public class StoryDatabase : MonoBehaviour
         }
     }
 
-    private Dictionary<string, StoryData> storyScenes = new Dictionary<string, StoryData>();
+    private Dictionary<string, StoryDataEntry> storyScenes = new Dictionary<string, StoryDataEntry>();
 
     private void Awake()
     {
@@ -67,7 +67,7 @@ public class StoryDatabase : MonoBehaviour
     private void InitializeStory()
     {
         // CENA 1 - O Começo Silencioso (Perspectiva Mia)
-        storyScenes["cena1_mia"] = new StoryData
+        storyScenes["cena1_mia"] = new StoryDataEntry
         {
             label = "cena1_mia",
             background = "bg sunset_music_room",
@@ -83,16 +83,16 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = "Ele ri, mas o som é cortado por um silêncio estranho. Mia sente um arrepio, como se já tivesse vivido essa cena antes.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = "Ela olha para Fernando, e por um instante, o rosto dele parece tremeluzir — não é uma ilusão de luz, mas algo mais profundo, como uma memória que não encaixa.", isNarrator = true },
             },
-            choices = new List<StoryChoice>
+            choices = new List<StoryChoiceEntry>
             {
-                new StoryChoice { text = "Perguntar se ele tá bem.", nextLabel = "cena1_mia_choice1", statEffect = "relationship", statChange = 1 },
-                new StoryChoice { text = "Ignorar a sensação e continuar tocando.", nextLabel = "cena1_mia_choice2", statEffect = "freedom", statChange = -1 },
-                new StoryChoice { text = "Dizer que sentiu algo estranho.", nextLabel = "cena1_mia_choice3", statEffect = "resistance", statChange = 1 }
+                new StoryChoiceEntry { text = "Perguntar se ele tá bem.", nextLabel = "cena1_mia_choice1", statEffect = "relationship", statChange = 1 },
+                new StoryChoiceEntry { text = "Ignorar a sensação e continuar tocando.", nextLabel = "cena1_mia_choice2", statEffect = "freedom", statChange = -1 },
+                new StoryChoiceEntry { text = "Dizer que sentiu algo estranho.", nextLabel = "cena1_mia_choice3", statEffect = "resistance", statChange = 1 }
             }
         };
 
         // Resposta Choice 1 - Mia
-        storyScenes["cena1_mia_choice1"] = new StoryData
+        storyScenes["cena1_mia_choice1"] = new StoryDataEntry
         {
             label = "cena1_mia_choice1",
             dialogues = new List<StoryDialogue>
@@ -105,7 +105,7 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // Resposta Choice 2 - Mia
-        storyScenes["cena1_mia_choice2"] = new StoryData
+        storyScenes["cena1_mia_choice2"] = new StoryDataEntry
         {
             label = "cena1_mia_choice2",
             dialogues = new List<StoryDialogue>
@@ -117,7 +117,7 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // Resposta Choice 3 - Mia
-        storyScenes["cena1_mia_choice3"] = new StoryData
+        storyScenes["cena1_mia_choice3"] = new StoryDataEntry
         {
             label = "cena1_mia_choice3",
             dialogues = new List<StoryDialogue>
@@ -130,7 +130,7 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // CENA 1 - O Começo Silencioso (Perspectiva Fernando)
-        storyScenes["cena1_fernando"] = new StoryData
+        storyScenes["cena1_fernando"] = new StoryDataEntry
         {
             label = "cena1_fernando",
             background = "bg sunset_music_room",
@@ -146,16 +146,16 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = "Ela ri, mas o som é cortado por um silêncio estranho. Fernando sente um arrepio, como se já tivesse vivido essa cena antes.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = "Ele olha para Mia, e por um instante, o rosto dela parece tremeluzir — não é uma ilusão de luz, mas algo mais profundo, como uma memória que não encaixa.", isNarrator = true },
             },
-            choices = new List<StoryChoice>
+            choices = new List<StoryChoiceEntry>
             {
-                new StoryChoice { text = "Perguntar se ela tá bem.", nextLabel = "cena1_fernando_choice1", statEffect = "relationship", statChange = 1 },
-                new StoryChoice { text = "Ignorar a sensação e continuar tocando.", nextLabel = "cena1_fernando_choice2", statEffect = "freedom", statChange = -1 },
-                new StoryChoice { text = "Dizer que sentiu algo estranho.", nextLabel = "cena1_fernando_choice3", statEffect = "resistance", statChange = 1 }
+                new StoryChoiceEntry { text = "Perguntar se ela tá bem.", nextLabel = "cena1_fernando_choice1", statEffect = "relationship", statChange = 1 },
+                new StoryChoiceEntry { text = "Ignorar a sensação e continuar tocando.", nextLabel = "cena1_fernando_choice2", statEffect = "freedom", statChange = -1 },
+                new StoryChoiceEntry { text = "Dizer que sentiu algo estranho.", nextLabel = "cena1_fernando_choice3", statEffect = "resistance", statChange = 1 }
             }
         };
 
         // Respostas Fernando
-        storyScenes["cena1_fernando_choice1"] = new StoryData
+        storyScenes["cena1_fernando_choice1"] = new StoryDataEntry
         {
             label = "cena1_fernando_choice1",
             dialogues = new List<StoryDialogue>
@@ -167,7 +167,7 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = "cena2_intro"
         };
 
-        storyScenes["cena1_fernando_choice2"] = new StoryData
+        storyScenes["cena1_fernando_choice2"] = new StoryDataEntry
         {
             label = "cena1_fernando_choice2",
             dialogues = new List<StoryDialogue>
@@ -178,7 +178,7 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = "cena2_intro"
         };
 
-        storyScenes["cena1_fernando_choice3"] = new StoryData
+        storyScenes["cena1_fernando_choice3"] = new StoryDataEntry
         {
             label = "cena1_fernando_choice3",
             dialogues = new List<StoryDialogue>
@@ -191,7 +191,7 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // CENA 2 - O Primeiro "Erro"
-        storyScenes["cena2_intro"] = new StoryData
+        storyScenes["cena2_intro"] = new StoryDataEntry
         {
             label = "cena2_intro",
             background = "bg school_yard_evening",
@@ -204,15 +204,15 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = "De repente, um sussurro — baixo, quase inaudível, como uma voz feminina distante:", isNarrator = true },
                 new StoryDialogue { speaker = "???", text = "Sempre ao seu lado... mas você me vê?", color = "#FF1493" },
             },
-            choices = new List<StoryChoice>
+            choices = new List<StoryChoiceEntry>
             {
-                new StoryChoice { text = "Insistir que ouviu algo e pedir atenção.", nextLabel = "cena2_choice1", statEffect = "resistance", statChange = 1 },
-                new StoryChoice { text = "Anotar o momento mentalmente.", nextLabel = "cena2_choice2", statEffect = "resistance", statChange = 2 },
-                new StoryChoice { text = "Deixar pra lá e seguir andando.", nextLabel = "cena2_choice3", statEffect = "freedom", statChange = -2 }
+                new StoryChoiceEntry { text = "Insistir que ouviu algo e pedir atenção.", nextLabel = "cena2_choice1", statEffect = "resistance", statChange = 1 },
+                new StoryChoiceEntry { text = "Anotar o momento mentalmente.", nextLabel = "cena2_choice2", statEffect = "resistance", statChange = 2 },
+                new StoryChoiceEntry { text = "Deixar pra lá e seguir andando.", nextLabel = "cena2_choice3", statEffect = "freedom", statChange = -2 }
             }
         };
 
-        storyScenes["cena2_choice1"] = new StoryData
+        storyScenes["cena2_choice1"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -222,7 +222,7 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = "cena3_intro"
         };
 
-        storyScenes["cena2_choice2"] = new StoryData
+        storyScenes["cena2_choice2"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -232,7 +232,7 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = "cena3_intro"
         };
 
-        storyScenes["cena2_choice3"] = new StoryData
+        storyScenes["cena2_choice3"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -243,7 +243,7 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // CENA 3 - O Reflexo no Vidro
-        storyScenes["cena3_intro"] = new StoryData
+        storyScenes["cena3_intro"] = new StoryDataEntry
         {
             label = "cena3_intro",
             background = "bg courtyard",
@@ -254,15 +254,15 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = "Mas, por um segundo, há uma terceira figura — uma mulher de cabelos longos, olhos brilhantes e um sorriso enigmático.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = "Ela está flutuando entre vocês dois. Você pisca, e ela desaparece.", isNarrator = true, sprite = "ellysa" }
             },
-            choices = new List<StoryChoice>
+            choices = new List<StoryChoiceEntry>
             {
-                new StoryChoice { text = "Contar sobre o reflexo.", nextLabel = "cena3_choice1", statEffect = "relationship", statChange = 2 },
-                new StoryChoice { text = "Ficar em silêncio e observar.", nextLabel = "cena3_choice2", statEffect = "resistance", statChange = 1 },
-                new StoryChoice { text = "Mudar de assunto rapidamente.", nextLabel = "cena3_choice3", statEffect = "freedom", statChange = -1 }
+                new StoryChoiceEntry { text = "Contar sobre o reflexo.", nextLabel = "cena3_choice1", statEffect = "relationship", statChange = 2 },
+                new StoryChoiceEntry { text = "Ficar em silêncio e observar.", nextLabel = "cena3_choice2", statEffect = "resistance", statChange = 1 },
+                new StoryChoiceEntry { text = "Mudar de assunto rapidamente.", nextLabel = "cena3_choice3", statEffect = "freedom", statChange = -1 }
             }
         };
 
-        storyScenes["cena3_choice1"] = new StoryData
+        storyScenes["cena3_choice1"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -272,7 +272,7 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = "cena4_intro"
         };
 
-        storyScenes["cena3_choice2"] = new StoryData
+        storyScenes["cena3_choice2"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -282,7 +282,7 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = "cena4_intro"
         };
 
-        storyScenes["cena3_choice3"] = new StoryData
+        storyScenes["cena3_choice3"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -293,7 +293,7 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // CENA 4 - O Primeiro Loop
-        storyScenes["cena4_intro"] = new StoryData
+        storyScenes["cena4_intro"] = new StoryDataEntry
         {
             label = "cena4_intro",
             background = "bg fernando_room_night",
@@ -309,15 +309,15 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Ellysa", text = "Sempre ao seu lado...", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = "Ela desaparece antes que você possa reagir.", isNarrator = true }
             },
-            choices = new List<StoryChoice>
+            choices = new List<StoryChoiceEntry>
             {
-                new StoryChoice { text = "Tentar entender o padrão.", nextLabel = "cena4_choice1", statEffect = "resistance", statChange = 3 },
-                new StoryChoice { text = "Ligar para seu parceiro.", nextLabel = "cena4_choice2", statEffect = "relationship", statChange = 2 },
-                new StoryChoice { text = "Tentar dormir e esquecer.", nextLabel = "cena4_choice3", statEffect = "freedom", statChange = -3 }
+                new StoryChoiceEntry { text = "Tentar entender o padrão.", nextLabel = "cena4_choice1", statEffect = "resistance", statChange = 3 },
+                new StoryChoiceEntry { text = "Ligar para seu parceiro.", nextLabel = "cena4_choice2", statEffect = "relationship", statChange = 2 },
+                new StoryChoiceEntry { text = "Tentar dormir e esquecer.", nextLabel = "cena4_choice3", statEffect = "freedom", statChange = -3 }
             }
         };
 
-        storyScenes["cena4_choice1"] = new StoryData
+        storyScenes["cena4_choice1"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -328,7 +328,7 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = "ato1_final"
         };
 
-        storyScenes["cena4_choice2"] = new StoryData
+        storyScenes["cena4_choice2"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -339,7 +339,7 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = "ato1_final"
         };
 
-        storyScenes["cena4_choice3"] = new StoryData
+        storyScenes["cena4_choice3"] = new StoryDataEntry
         {
             dialogues = new List<StoryDialogue>
             {
@@ -352,7 +352,7 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // Final do Ato 1
-        storyScenes["ato1_final"] = new StoryData
+        storyScenes["ato1_final"] = new StoryDataEntry
         {
             label = "ato1_final",
             background = "bg sunset_music_room",
@@ -367,7 +367,7 @@ public class StoryDatabase : MonoBehaviour
         };
     }
 
-    public StoryData GetScene(string label)
+    public StoryDataEntry GetScene(string label)
     {
         if (storyScenes.ContainsKey(label))
         {
