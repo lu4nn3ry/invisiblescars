@@ -210,41 +210,45 @@ public class UIBuilder : EditorWindow
         Sprite mainMenuBG = Resources.Load<Sprite>("GUI/main_menu");
         if (mainMenuBG != null) bgImage.sprite = mainMenuBG;
 
-        // Title
+        // Title (posição do Ren'Py: x=501, y=225)
         GameObject titleGO = new GameObject("Title");
         titleGO.transform.SetParent(canvasGO.transform, false);
         TextMeshProUGUI titleText = titleGO.AddComponent<TextMeshProUGUI>();
         RectTransform titleRect = titleGO.GetComponent<RectTransform>();
-        titleRect.anchorMin = new Vector2(0.5f, 0.7f);
-        titleRect.anchorMax = new Vector2(0.5f, 0.7f);
+        titleRect.anchorMin = new Vector2(0f, 1f);
+        titleRect.anchorMax = new Vector2(0f, 1f);
+        titleRect.pivot = new Vector2(0.5f, 0.5f);
         titleRect.sizeDelta = new Vector2(800, 150);
-        titleRect.anchoredPosition = Vector2.zero;
+        titleRect.anchoredPosition = new Vector2(501, -225);
         
         titleText.text = "Invisible Scars";
-        titleText.fontSize = 75;
-        titleText.color = Color.white;
+        titleText.fontSize = 60;
+        titleText.color = HexToColor("#766249"); // Cor original do Ren'Py
         titleText.alignment = TextAlignmentOptions.Center;
 
-        // Menu Panel
+        // Menu Panel (posição do Ren'Py: x=280, y=330)
         GameObject menuPanelGO = new GameObject("MenuPanel");
         menuPanelGO.transform.SetParent(canvasGO.transform, false);
         RectTransform menuRect = menuPanelGO.GetComponent<RectTransform>();
-        menuRect.anchorMin = new Vector2(0.5f, 0.5f);
-        menuRect.anchorMax = new Vector2(0.5f, 0.5f);
-        menuRect.sizeDelta = new Vector2(400, 400);
-        menuRect.anchoredPosition = Vector2.zero;
+        menuRect.anchorMin = new Vector2(0f, 1f);
+        menuRect.anchorMax = new Vector2(0f, 1f);
+        menuRect.pivot = new Vector2(0f, 1f);
+        menuRect.sizeDelta = new Vector2(400, 600);
+        menuRect.anchoredPosition = new Vector2(280, -330);
         
         VerticalLayoutGroup menuLayout = menuPanelGO.AddComponent<VerticalLayoutGroup>();
-        menuLayout.spacing = 20;
-        menuLayout.childAlignment = TextAnchor.MiddleCenter;
+        menuLayout.spacing = -28; // spacing do Ren'Py: bottom_margin -28
+        menuLayout.childAlignment = TextAnchor.UpperLeft;
         menuLayout.childControlHeight = false;
         menuLayout.childControlWidth = false;
 
-        // Create buttons
-        CreateMenuButton("New Game", menuPanelGO.transform);
-        CreateMenuButton("Continue", menuPanelGO.transform);
-        CreateMenuButton("Options", menuPanelGO.transform);
-        CreateMenuButton("Quit", menuPanelGO.transform);
+        // Create buttons (6 como no Ren'Py)
+        CreateMenuButton("Start", menuPanelGO.transform, 70);
+        CreateMenuButton("Load", menuPanelGO.transform, 70);
+        CreateMenuButton("Options", menuPanelGO.transform, 70);
+        CreateMenuButton("Help", menuPanelGO.transform, 70);
+        CreateMenuButton("About", menuPanelGO.transform, 70);
+        CreateMenuButton("Quit", menuPanelGO.transform, 70);
 
         // Create MainMenu component
         GameObject mainMenuGO = new GameObject("MainMenu");
@@ -256,7 +260,7 @@ public class UIBuilder : EditorWindow
         EditorUtility.DisplayDialog("Success", "Main Menu UI created successfully!", "OK");
     }
 
-    void CreateMenuButton(string text, Transform parent)
+    void CreateMenuButton(string text, Transform parent, int fontSize = 36)
     {
         GameObject buttonGO = new GameObject(text + "Button");
         buttonGO.transform.SetParent(parent, false);
@@ -264,17 +268,18 @@ public class UIBuilder : EditorWindow
         Image buttonImage = buttonGO.AddComponent<Image>();
         Button button = buttonGO.AddComponent<Button>();
         RectTransform buttonRect = buttonGO.GetComponent<RectTransform>();
-        buttonRect.sizeDelta = new Vector2(300, 60);
+        buttonRect.sizeDelta = new Vector2(400, 100);
         
-        // Load button sprites
-        Sprite idleSprite = Resources.Load<Sprite>("GUI/button/idle_background");
-        Sprite hoverSprite = Resources.Load<Sprite>("GUI/button/hover_background");
+        // Cores do Ren'Py: idle=#4e4e4e, hover=#766249
+        ColorBlock colors = button.colors;
+        colors.normalColor = HexToColor("#4e4e4e");
+        colors.highlightedColor = HexToColor("#766249");
+        colors.pressedColor = HexToColor("#766249");
+        colors.selectedColor = HexToColor("#766249");
+        button.colors = colors;
         
-        if (idleSprite != null) buttonImage.sprite = idleSprite;
-        
-        SpriteState spriteState = new SpriteState();
-        if (hoverSprite != null) spriteState.highlightedSprite = hoverSprite;
-        button.spriteState = spriteState;
+        // Transparente (usa apenas cor do texto)
+        buttonImage.color = new Color(0, 0, 0, 0);
 
         // Button text
         GameObject textGO = new GameObject("Text");
@@ -286,9 +291,15 @@ public class UIBuilder : EditorWindow
         textRect.sizeDelta = Vector2.zero;
         
         buttonText.text = text;
-        buttonText.fontSize = 36;
-        buttonText.color = new Color(0.53f, 0.53f, 0.53f); // #888888
-        buttonText.alignment = TextAlignmentOptions.Center;
+        buttonText.fontSize = fontSize;
+        buttonText.color = HexToColor("#4e4e4e"); // Idle color
+        buttonText.alignment = TextAlignmentOptions.Left; // Left aligned no Ren'Py
+        
+        // Add hover color change
+        var buttonComponent = buttonGO.AddComponent<ButtonColorChanger>();
+        buttonComponent.textComponent = buttonText;
+        buttonComponent.idleColor = HexToColor("#4e4e4e");
+        buttonComponent.hoverColor = HexToColor("#766249");
     }
 
     void CreateChoiceButtonPrefab()
