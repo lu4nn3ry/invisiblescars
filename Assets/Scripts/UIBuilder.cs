@@ -7,6 +7,15 @@ using UnityEditor;
 
 public class UIBuilder : EditorWindow
 {
+    private static Color HexToColor(string hex)
+    {
+        if (ColorUtility.TryParseHtmlString(hex, out Color color))
+        {
+            return color;
+        }
+        return Color.white; // Default fallback
+    }
+
     [MenuItem("Tools/Build Ren'Py UI")]
     static void Init()
     {
@@ -53,12 +62,37 @@ public class UIBuilder : EditorWindow
             return;
         }
 
+        // Create Main Camera
+        GameObject cameraGO = new GameObject("Main Camera");
+        Camera camera = cameraGO.AddComponent<Camera>();
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = Color.black;
+        camera.orthographic = false;
+        camera.tag = "MainCamera";
+        cameraGO.AddComponent<AudioListener>();
+
+        // Create Directional Light
+        GameObject lightGO = new GameObject("Directional Light");
+        Light light = lightGO.AddComponent<Light>();
+        light.type = LightType.Directional;
+        lightGO.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+
+        // Create EventSystem
+        GameObject eventSystemGO = new GameObject("EventSystem");
+        eventSystemGO.AddComponent<UnityEngine.EventSystems.EventSystem>();
+        eventSystemGO.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+
         // Create Canvas
         GameObject canvasGO = new GameObject("DialogueCanvas");
         Canvas canvas = canvasGO.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvasGO.AddComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        canvasGO.GetComponent<CanvasScaler>().referenceResolution = new Vector2(1920, 1080);
+        
+        CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 0.5f;
+        
         canvasGO.AddComponent<GraphicRaycaster>();
 
         // Background Image
@@ -190,15 +224,46 @@ public class UIBuilder : EditorWindow
             return;
         }
 
+        // Create Main Camera first
+        GameObject cameraGO = new GameObject("Main Camera");
+        Camera camera = cameraGO.AddComponent<Camera>();
+        camera.clearFlags = CameraClearFlags.SolidColor;
+        camera.backgroundColor = Color.black;
+        camera.orthographic = false;
+        camera.fieldOfView = 60f;
+        camera.nearClipPlane = 0.3f;
+        camera.farClipPlane = 1000f;
+        cameraGO.tag = "MainCamera";
+        cameraGO.AddComponent<AudioListener>();
+
+        // Create Directional Light
+        GameObject lightGO = new GameObject("Directional Light");
+        Light light = lightGO.AddComponent<Light>();
+        light.type = LightType.Directional;
+        light.color = Color.white;
+        light.intensity = 1f;
+        lightGO.transform.rotation = Quaternion.Euler(50f, -30f, 0f);
+
+        // Create EventSystem (required for UI interaction)
+        GameObject eventSystemGO = new GameObject("EventSystem");
+        eventSystemGO.AddComponent<UnityEngine.EventSystems.EventSystem>();
+        eventSystemGO.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+
         // Create Canvas
         GameObject canvasGO = new GameObject("MenuCanvas");
         Canvas canvas = canvasGO.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvasGO.AddComponent<CanvasScaler>().uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        canvasGO.GetComponent<CanvasScaler>().referenceResolution = new Vector2(1920, 1080);
+        canvas.sortingOrder = 0;
+        
+        CanvasScaler scaler = canvasGO.AddComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+        scaler.matchWidthOrHeight = 0.5f;
+        
         canvasGO.AddComponent<GraphicRaycaster>();
 
-        // Background
+        // Background (full screen)
         GameObject bgGO = new GameObject("Background");
         bgGO.transform.SetParent(canvasGO.transform, false);
         Image bgImage = bgGO.AddComponent<Image>();
@@ -206,9 +271,22 @@ public class UIBuilder : EditorWindow
         bgRect.anchorMin = Vector2.zero;
         bgRect.anchorMax = Vector2.one;
         bgRect.sizeDelta = Vector2.zero;
+        bgRect.anchoredPosition = Vector2.zero;
         
+        // Try to load main menu background
         Sprite mainMenuBG = Resources.Load<Sprite>("GUI/main_menu");
-        if (mainMenuBG != null) bgImage.sprite = mainMenuBG;
+        if (mainMenuBG != null)
+        {
+            bgImage.sprite = mainMenuBG;
+            bgImage.preserveAspect = false;
+            Debug.Log("✓ Main menu background loaded successfully");
+        }
+        else
+        {
+            // Fallback to solid color if image not found
+            bgImage.color = new Color(0.1f, 0.1f, 0.15f); // Dark blue-gray
+            Debug.LogWarning("⚠ Main menu background not found, using solid color");
+        }
 
         // Title (posição do Ren'Py: x=501, y=225)
         GameObject titleGO = new GameObject("Title");
