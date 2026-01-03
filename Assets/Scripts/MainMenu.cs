@@ -26,6 +26,12 @@ public class MainMenu : MonoBehaviour
             sfxVolumeSlider.value = PlayerPrefs.GetFloat("SFXVolume", 0.7f);
             sfxVolumeSlider.onValueChanged.AddListener(SetSFXVolume);
         }
+
+        // Play main theme
+        if (DialogueManager.Instance != null)
+        {
+            DialogueManager.Instance.PlayMainTheme();
+        }
     }
 
     public void NewGame()

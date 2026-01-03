@@ -27,6 +27,10 @@ public class DialogueManager : MonoBehaviour
     private AudioClip uiCancelClip;
     private AudioClip uiErrorClip;
 
+    private AudioClip mainThemeClip;
+    private AudioClip explorationClip;
+    private AudioClip bossClip;
+
     private DialogueData currentDialogue;
     private int currentLineIndex = 0;
     private bool isTyping = false;
@@ -45,6 +49,11 @@ public class DialogueManager : MonoBehaviour
         uiConfirmClip = Resources.Load<AudioClip>("Audio/UI/ui_confirm");
         uiCancelClip = Resources.Load<AudioClip>("Audio/UI/ui_cancel");
         uiErrorClip = Resources.Load<AudioClip>("Audio/UI/ui_error");
+
+        // Load music clips
+        mainThemeClip = Resources.Load<AudioClip>("Audio/Music/main_theme");
+        explorationClip = Resources.Load<AudioClip>("Audio/Music/exploration");
+        bossClip = Resources.Load<AudioClip>("Audio/Music/boss");
     }
 
     public void StartDialogue(DialogueData dialogueData)
@@ -187,6 +196,36 @@ public class DialogueManager : MonoBehaviour
     public void PlayUIError()
     {
         if (uiErrorClip != null) sfxSource.PlayOneShot(uiErrorClip);
+    }
+
+    public void PlayMainTheme()
+    {
+        if (mainThemeClip != null)
+        {
+            musicSource.clip = mainThemeClip;
+            musicSource.loop = true;
+            musicSource.Play();
+        }
+    }
+
+    public void PlayExplorationMusic()
+    {
+        if (explorationClip != null)
+        {
+            musicSource.clip = explorationClip;
+            musicSource.loop = true;
+            musicSource.Play();
+        }
+    }
+
+    public void PlayBossMusic()
+    {
+        if (bossClip != null)
+        {
+            musicSource.clip = bossClip;
+            musicSource.loop = true;
+            musicSource.Play();
+        }
     }
 
     private void Update()
