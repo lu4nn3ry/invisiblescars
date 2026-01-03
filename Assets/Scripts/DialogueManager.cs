@@ -1,0 +1,170 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+using TMPro;
+
+public class DialogueManager : MonoBehaviour
+{
+    public static DialogueManager Instance;
+
+    [Header("UI References")]
+    public TextMeshProUGUI characterNameText;
+    public TextMeshProUGUI dialogueText;
+    public Image characterPortrait;
+    public Image backgroundImage;
+    public GameObject choiceButtonPrefab;
+    public Transform choiceContainer;
+    public GameObject dialogueBox;
+
+    [Header("Audio")]
+    public AudioSource musicSource;
+    public AudioSource sfxSource;
+
+    private DialogueData currentDialogue;
+    private int currentLineIndex = 0;
+    private bool isTyping = false;
+    private Coroutine typingCoroutine;
+
+    private void Awake()
+    {
+        if (Instance == null)
+            Instance = this;
+        else
+            Destroy(gameObject);
+    }
+
+    public void StartDialogue(DialogueData dialogueData)
+    {
+        currentDialogue = dialogueData;
+        currentLineIndex = 0;
+
+        if (currentDialogue.backgroundMusic != null)
+            PlayMusic(currentDialogue.backgroundMusic);
+
+        if (currentDialogue.backgroundImage != null)
+            backgroundImage.sprite = currentDialogue.backgroundImage;
+
+        dialogueBox.SetActive(true);
+        DisplayNextLine();
+    }
+
+    public void DisplayNextLine()
+    {
+        ClearChoices();
+
+        if (currentLineIndex >= currentDialogue.dialogueLines.Count)
+        {
+            if (currentDialogue.choices.Count > 0)
+            {
+                ShowChoices();
+            }
+            else
+            {
+                EndDialogue();
+            }
+            return;
+        }
+
+        DialogueLine line = currentDialogue.dialogueLines[currentLineIndex];
+        
+        if (line.character != null)
+        {
+            characterNameText.text = line.character.name;
+            characterNameText.color = line.character.textColor;
+            
+            if (line.character.portrait != null)
+                characterPortrait.sprite = line.character.portrait;
+        }
+
+        if (typingCoroutine != null)
+            StopCoroutine(typingCoroutine);
+
+        typingCoroutine = StartCoroutine(TypeText(line));
+        currentLineIndex++;
+    }
+
+    private IEnumerator TypeText(DialogueLine line)
+    {
+        isTyping = true;
+        dialogueText.text = "";
+        
+        int textSpeed = line.character != null ? line.character.textSpeed : 25;
+        float delay = 1f / textSpeed;
+
+        foreach (char letter in line.text)
+        {
+            dialogueText.text += letter;
+            yield return new WaitForSeconds(delay);
+        }
+
+        isTyping = false;
+    }
+
+    private void ShowChoices()
+    {
+        dialogueText.text = "";
+        characterNameText.text = "";
+
+        foreach (Choice choice in currentDialogue.choices)
+        {
+            GameObject button = Instantiate(choiceButtonPrefab, choiceContainer);
+            button.GetComponentInChildren<TextMeshProUGUI>().text = choice.text;
+            button.GetComponent<Button>().onClick.AddListener(() => OnChoiceSelected(choice));
+        }
+    }
+
+    private void OnChoiceSelected(Choice choice)
+    {
+        SaveSystem.Instance.LogDecision(choice.text);
+        // Load next scene or dialogue based on choice
+        if (!string.IsNullOrEmpty(choice.nextSceneName))
+        {
+            UnityEngine.SceneManagement.SceneManager.LoadScene(choice.nextSceneName);
+        }
+    }
+
+    private void ClearChoices()
+    {
+        foreach (Transform child in choiceContainer)
+        {
+            Destroy(child.gameObject);
+        }
+    }
+
+    private void EndDialogue()
+    {
+        dialogueBox.SetActive(false);
+    }
+
+    public void PlayMusic(AudioClip clip)
+    {
+        if (musicSource.clip != clip)
+        {
+            musicSource.clip = clip;
+            musicSource.Play();
+        }
+    }
+
+    public void PlaySFX(AudioClip clip)
+    {
+        sfxSource.PlayOneShot(clip);
+    }
+
+    private void Update()
+    {
+        if (Input.GetMouseButtonDown(0) || Input.GetKeyDown(KeyCode.Space))
+        {
+            if (isTyping)
+            {
+                StopCoroutine(typingCoroutine);
+                dialogueText.text = currentDialogue.dialogueLines[currentLineIndex - 1].text;
+                isTyping = false;
+            }
+            else if (currentLineIndex < currentDialogue.dialogueLines.Count)
+            {
+                DisplayNextLine();
+            }
+        }
+    }
+}
