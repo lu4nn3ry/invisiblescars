@@ -19,16 +19,42 @@ public class GameStats : MonoBehaviour
         }
     }
 
-    // Stats
+    // Core Stats (0-100)
     public int relationshipLevel = 50;
     public int freedomMeter = 50;
     public int resistanceLevel = 0;
     public int ellysaIntervention = 0;
     public int loopCount = 0;
 
+    // Ato 2+ Stats
+    public int allianceStrength = 0;
+    public int empathyLevel = 0;
+    public int globalImpact = 0;
+    public int sacrificeWillingness = 50;
+    public int collaborationStat = 0;
+
+    // Relationship Mechanics (0-100)
+    public int jealousyLevel = 0;
+    public int dependencyLevel = 50;
+    
+    // Hidden Stats
+    public int abuseLevel = 0; // Hidden from HUD initially
+    
+    // Special Stats
+    public int moralWeight = 0; // -100 to +100
+    public int secretsCount = 0; // 0-20
+    public int ellysaMemoryFragments = 0; // 0-20
+    public int entitiesAwareness = 0; // 0-4
+
+    // Route tracking
+    public string ato2Ending = ""; // "submissao", "rebeliao", "terceira_via"
+    public string ato3Stance = ""; // "guerra_total", "negociacao", "redentor"
+    public string ato3Choice = ""; // Key choice from Ato 3
+
     // Player choice
     public string selectedCharacter = ""; // "Mia" or "Fernando"
     public List<string> choiceHistory = new List<string>();
+    public Dictionary<string, int> choicePatterns = new Dictionary<string, int>();
 
     private GameObject hudPanel;
     private Text relationshipText;
@@ -70,6 +96,56 @@ public class GameStats : MonoBehaviour
                 loopCount++;
                 Debug.Log($"Loop Count: {loopCount}");
                 break;
+            case "alliance":
+                allianceStrength = Mathf.Clamp(allianceStrength + value, 0, 100);
+                Debug.Log($"Alliance Strength: {allianceStrength}");
+                break;
+            case "empathy":
+                empathyLevel = Mathf.Clamp(empathyLevel + value, 0, 100);
+                Debug.Log($"Empathy: {empathyLevel}");
+                break;
+            case "collaboration":
+                collaborationStat = Mathf.Clamp(collaborationStat + value, 0, 100);
+                Debug.Log($"Collaboration: {collaborationStat}");
+                break;
+            case "jealousy":
+                jealousyLevel = Mathf.Clamp(jealousyLevel + value, 0, 100);
+                CheckJealousyEffects();
+                Debug.Log($"Jealousy: {jealousyLevel}");
+                break;
+            case "dependency":
+                dependencyLevel = Mathf.Clamp(dependencyLevel + value, 0, 100);
+                Debug.Log($"Dependency: {dependencyLevel}");
+                break;
+            case "abuse":
+                abuseLevel = Mathf.Clamp(abuseLevel + value, 0, 100);
+                if (abuseLevel >= 50) CheckAbuseThreshold();
+                Debug.Log($"[HIDDEN] Abuse Level: {abuseLevel}");
+                break;
+            case "moral":
+                moralWeight = Mathf.Clamp(moralWeight + value, -100, 100);
+                Debug.Log($"Moral Weight: {moralWeight}");
+                break;
+            case "sacrifice":
+                sacrificeWillingness = Mathf.Clamp(sacrificeWillingness + value, 0, 100);
+                Debug.Log($"Sacrifice Willingness: {sacrificeWillingness}");
+                break;
+            case "global":
+                globalImpact = Mathf.Clamp(globalImpact + value, 0, 100);
+                Debug.Log($"Global Impact: {globalImpact}");
+                break;
+            case "secrets":
+                secretsCount = Mathf.Clamp(secretsCount + value, 0, 20);
+                Debug.Log($"Secrets Count: {secretsCount}");
+                break;
+            case "fragment":
+                ellysaMemoryFragments = Mathf.Clamp(ellysaMemoryFragments + value, 0, 20);
+                Debug.Log($"Memory Fragments: {ellysaMemoryFragments}/20");
+                break;
+            case "entities":
+                entitiesAwareness = Mathf.Clamp(entitiesAwareness + value, 0, 4);
+                Debug.Log($"Entities Awareness: {entitiesAwareness}/4");
+                break;
         }
         UpdateHUD();
     }
@@ -88,6 +164,56 @@ public class GameStats : MonoBehaviour
             ellysaIntervention++;
             Debug.Log("⚠️ ELLYSA INTERVENTION TRIGGERED!");
             // Could trigger special scenes here
+        }
+    }
+
+    private void CheckJealousyEffects()
+    {
+        if (jealousyLevel > 60)
+        {
+            // High jealousy affects relationship
+            relationshipLevel = Mathf.Max(relationshipLevel - 2, 0);
+            Debug.Log("⚠️ High jealousy is damaging the relationship!");
+        }
+    }
+
+    private void CheckAbuseThreshold()
+    {
+        if (abuseLevel >= 50 && abuseLevel < 51)
+        {
+            Debug.Log("⚠️⚠️⚠️ ABUSE THRESHOLD CROSSED - Trigger revelation scene!");
+            // This should trigger a special revelation scene
+        }
+    }
+
+    public void SetRouteVariable(string variable, string value)
+    {
+        switch (variable.ToLower())
+        {
+            case "ato2_ending":
+                ato2Ending = value;
+                Debug.Log($"Ato 2 Ending Set: {value}");
+                break;
+            case "ato3_stance":
+                ato3Stance = value;
+                Debug.Log($"Ato 3 Stance Set: {value}");
+                break;
+            case "ato3_choice":
+                ato3Choice = value;
+                Debug.Log($"Ato 3 Choice Set: {value}");
+                break;
+        }
+    }
+
+    public void TrackChoicePattern(string choiceTag)
+    {
+        if (choicePatterns.ContainsKey(choiceTag))
+        {
+            choicePatterns[choiceTag]++;
+        }
+        else
+        {
+            choicePatterns[choiceTag] = 1;
         }
     }
 
@@ -161,7 +287,23 @@ public class GameStats : MonoBehaviour
         resistanceLevel = 0;
         ellysaIntervention = 0;
         loopCount = 0;
+        allianceStrength = 0;
+        empathyLevel = 0;
+        globalImpact = 0;
+        sacrificeWillingness = 50;
+        collaborationStat = 0;
+        jealousyLevel = 0;
+        dependencyLevel = 50;
+        abuseLevel = 0;
+        moralWeight = 0;
+        secretsCount = 0;
+        ellysaMemoryFragments = 0;
+        entitiesAwareness = 0;
+        ato2Ending = "";
+        ato3Stance = "";
+        ato3Choice = "";
         choiceHistory.Clear();
+        choicePatterns.Clear();
         UpdateHUD();
     }
 }
