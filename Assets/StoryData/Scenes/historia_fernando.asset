@@ -1,0 +1,120 @@
+% YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00000000000000000000000000000000, type: 3}
+  m_Name: historia_fernando
+  m_EditorClassIdentifier: 
+  dialogueLines:
+  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Você tá tocando aquela música de novo. Não cansa dela não?  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: É pra você. Como eu poderia cansar?  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Você tá bem? Parece... distante.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Eu? Tô ótima. Só cansada, acho. Esses livros não se leem sozinhos.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Só estou tentando aperfeiçoar a melodia.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: É estranho... Parece que já vivemos isso antes.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Ah, déjà-vu? Acontece. Deve ser o cansaço.  - character:
+      name: Ellysa
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Sempre ao seu lado... mas você me vê?  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Você... ouviu isso?  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Ouviu o quê? Tá tudo silencioso aqui.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Tinha uma voz. Eu juro.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Tá me assustando, Fernando. Vamos embora.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: (Dia 17, 18:34. Sussurro. Sensação de repetição. Mia não ouviu.)  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Nada... Deve ter sido minha imaginação.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Mia, eu vi alguém no reflexo. Uma mulher.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: O quê? Tá brincando, né? Deve ser o cansaço. Você anda estudando demais.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: (Preciso prestar mais atenção nisso.)  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Ei, e aquele experimento de biologia?  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Ah, sim! Eu tava pensando em testar...  - character:
+      name: Ellysa
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Sempre ao seu lado...  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: (Se foi ela que apareceu na sala de música, talvez a melodia a traga de volta.)  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: (22:45. Relógio voltou. Voz. Mulher no quarto? Padrão?)  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: (Preciso contar pra ela. Mas... será que ela vai acreditar?)  - character:
+      name: Ellysa
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Você já me perdeu uma vez. Vai me perder de novo?
+  choices:
+  - text: Perguntar se ela tá bem.
+    nextSceneName:   - text: Insistir que ouviu algo e pedir pra Mia prestar atenção.
+    nextSceneName:   - text: Contar pra Mia sobre o reflexo.
+    nextSceneName:   - text: Tentar tocar o violão pra ver se ela volta.
+    nextSceneName: 
+  backgroundMusic: {fileID: 0}
+  backgroundImage: {fileID: 0}

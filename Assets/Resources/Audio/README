@@ -1,0 +1,234 @@
+Perfeito. Vou te passar **um mapa completo de arquivos de áudio que você pode gerar via código** (procedural / sintético) para *InvisibleScars*, focando em **baixo custo**, **controle narrativo** e **integração com estados psicológicos** — bem alinhado com a ideia de Ellysa e da memória entre jogadas.
+
+---
+
+## 🎧 CATEGORIAS DE ÁUDIO GERÁVEIS VIA CÓDIGO
+
+## 1️⃣ **SFX Procedurais (os mais importantes)**
+
+Esses são ideais para gerar em tempo real ou offline via script.
+
+### 🔹 UI / Sistema
+
+* `ui_click.wav`
+* `ui_hover.wav`
+* `ui_confirm.wav`
+* `ui_cancel.wav`
+* `ui_error.wav`
+
+💡 **Como gerar**
+→ Onda senoidal curta + envelope ADSR
+→ Frequência: 300–1200 Hz
+→ Duração: 50–150 ms
+
+📌 Uso narrativo:
+
+* Ellysa pode alterar o **timbre** conforme o estado emocional do jogo.
+
+---
+
+### 🔹 Transições Narrativas
+
+* `scene_fade_in.wav`
+* `scene_fade_out.wav`
+* `memory_shift.wav`
+* `timeline_break.wav`
+
+💡 Técnicas:
+
+* Ruído branco filtrado
+* Pitch descendente
+* Reverb longo
+
+📌 Ideal para:
+
+* Troca Mia ↔ Fernando
+* Reinício de jogada
+* Revelações meta-narrativas
+
+---
+
+## 2️⃣ **AMBIENTES SONOROS SINTÉTICOS**
+
+Você pode gerar *loops ambientais* sem gravar nada.
+
+### 🔹 Ambientes Emocionais
+
+* `amb_tension_loop.wav`
+* `amb_isolation_loop.wav`
+* `amb_calm_loop.wav`
+* `amb_void_loop.wav`
+
+💡 Técnicas:
+
+* Ondas lentas (LFO)
+* Filtros passa-baixa
+* Modulação leve
+* Delay + reverb
+
+📌 Diferencial:
+
+* Ellysa pode **aumentar a entropia sonora** conforme escolhas ruins.
+
+---
+
+### 🔹 Ambientes Abstratos (InvisibleScars vibe)
+
+* `amb_memory_fragments.wav`
+* `amb_echo_thoughts.wav`
+* `amb_glitch_psy.wav`
+
+💡 Técnicas:
+
+* Granular synthesis (simplificada)
+* Ruído + pitch aleatório
+* Cortes não lineares
+
+📌 Uso:
+
+* Momentos psicológicos
+* Estados de confusão ou negação
+
+---
+
+## 3️⃣ **MÚSICA PROCEDURAL (MINIMALISTA)**
+
+Não é trilha tradicional — é **estado sonoro**.
+
+### 🔹 Faixas Geráveis
+
+* `music_base_state.wav`
+* `music_stress_state.wav`
+* `music_acceptance_state.wav`
+
+💡 Técnicas:
+
+* Escalas menores
+* Intervalos repetitivos
+* BPM baixo (40–70)
+* Geração por seed (decisões do jogador)
+
+📌 Ideia poderosa:
+
+> A mesma música **nunca é igual entre jogadas**, mas reconhecível.
+
+---
+
+## 4️⃣ **VOZES SINTÉTICAS / SUSSURROS**
+
+Sem TTS tradicional — mais artístico.
+
+### 🔹 Sons Vocais Abstratos
+
+* `voice_breath.wav`
+* `voice_whisper_noise.wav`
+* `voice_fragmented.wav`
+
+💡 Técnicas:
+
+* Ruído rosa + formantes
+* Pitch baixo
+* Reverse reverb
+
+📌 Ellysa:
+
+* Pode “falar” sem palavras
+* Sons mudam conforme a memória do jogador
+
+⚠️ Muito forte para momentos de ruptura narrativa.
+
+---
+
+## 5️⃣ **SFX METANARRATIVOS (marca registrada)**
+
+Esses definem *InvisibleScars* como algo diferente.
+
+* `meta_save.wav`
+* `meta_load.wav`
+* `meta_corruption.wav`
+* `meta_truth.wav`
+
+💡 Técnicas:
+
+* Sons digitais simples
+* Bitcrushing
+* Sample rate baixo
+* Pequenos glitches
+
+📌 Uso:
+
+* Salvamento consciente
+* Decisões irreversíveis
+* Descobertas ocultas
+
+---
+
+## 6️⃣ **ESTRUTURA DE PASTAS RECOMENDADA**
+
+```plaintext
+Audio/
+├── UI/
+├── SFX/
+│   ├── Narrative/
+│   ├── Meta/
+├── Ambience/
+│   ├── Emotional/
+│   ├── Abstract/
+├── Music/
+│   ├── Procedural/
+├── Voice/
+│   ├── Synthetic/
+```
+
+---
+
+## 7️⃣ **LINGUAGENS / FERRAMENTAS PARA GERAR**
+
+### 🔹 Python (offline)
+
+* `pydub`
+* `numpy`
+* `scipy`
+* `soundfile`
+
+### 🔹 C# (Unity)
+
+* `OnAudioFilterRead`
+* `AudioClip.Create()`
+
+### 🔹 Godot
+
+* `AudioStreamGenerator`
+
+---
+
+## 8️⃣ **IDEIA AVANÇADA (MUITO INVISIBLESCARS)**
+
+> **Cada decisão altera um vetor emocional → esse vetor altera os parâmetros do áudio procedural.**
+
+Exemplo:
+
+```plaintext
+culpa ↑ → pitch ↓ → reverb ↑ → distorção leve
+negação ↑ → loop instável → glitch randômico
+aceitação ↑ → harmonia estável → menos ruído
+```
+
+Isso transforma o áudio em **memória viva**, não só ambientação.
+
+---
+
+## 🚀 PRÓXIMO PASSO (se quiser)
+
+Posso:
+
+* Criar **código real** (Python ou Unity) para gerar esses WAVs
+* Projetar o **modelo emocional → áudio**
+* Definir **assinatura sonora oficial de Ellysa**
+* Ajudar a decidir **o que gerar em runtime vs offline**
+
+Só me diz:
+👉 *Unity ou Godot?*
+👉 *Quer gerar em tempo real ou pré-renderizado?*
+
+Esse jogo tem potencial de ficar **absurdamente autoral** 🔥

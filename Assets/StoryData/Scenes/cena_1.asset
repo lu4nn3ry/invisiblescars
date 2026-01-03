@@ -1,0 +1,77 @@
+% YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00000000000000000000000000000000, type: 3}
+  m_Name: cena_1
+  m_EditorClassIdentifier: 
+  dialogueLines:
+  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Você tá tocando aquela música de novo. Não cansa dela não?  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: É pra você. Como eu poderia cansar?  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Você tá tocando aquela música de novo. Não cansa dela não?  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: É pra você. Como eu poderia cansar?  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Você tá bem? Parece... distante.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Eu? Tô ótima. Só cansada, acho. Esses livros não se leem sozinhos.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Você tá bem? Parece... distante.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Eu? Tô ótimo. Só cansado, acho. Esses livros não se leem sozinhos.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Só estou tentando aperfeiçoar a melodia.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Só estou tentando aperfeiçoar a melodia.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: É estranho... Parece que já vivemos isso antes.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Ah, déjà-vu? Acontece. Deve ser o cansaço.  - character:
+      name: Mia
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: É estranho... Parece que já vivemos isso antes.  - character:
+      name: Fernando
+      textColor: {r: 1, g: 1, b: 1, a: 1}
+      textSpeed: 25
+    text: Ah, déjà-vu? Acontece. Deve ser o cansaço.
+  choices:
+  - text: Perguntar se ele(a) tá bem.
+    nextSceneName: 
+  backgroundMusic: {fileID: 0}
+  backgroundImage: {fileID: 0}

@@ -1,0 +1,431 @@
+{
+  "scenes": [
+    {
+      "label": "start",
+      "background": "bg",
+      "music": null,
+      "dialogues": [
+        {
+          "character": "Ellysa",
+          "text": "O ciclo reinicia, mas você ainda lembra, não é?"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Escolher Mia",
+          "jump": null,
+          "variables": [
+            {
+              "name": "pov",
+              "value": "mia"
+            }
+          ]
+        },
+        {
+          "text": "Escolher Fernando",
+          "jump": null,
+          "variables": [
+            {
+              "name": "pov",
+              "value": "fernando"
+            }
+          ]
+        }
+      ],
+      "jumps": [
+        "continuar_historia",
+        "continuar_historia"
+      ],
+      "narrator": [
+        "Escolher Mia",
+        "Escolher Fernando"
+      ]
+    },
+    {
+      "label": "continuar_historia",
+      "background": null,
+      "music": null,
+      "dialogues": [],
+      "choices": [],
+      "jumps": [
+        "historia_mia_inicio",
+        "cena_2",
+        "cena_3",
+        "final_ato_1_unico",
+        "historia_fernando_inicio",
+        "cena_2",
+        "cena_3",
+        "final_ato_1_unico"
+      ],
+      "narrator": []
+    },
+    {
+      "label": "historia_mia_inicio",
+      "background": "bg",
+      "music": null,
+      "dialogues": [
+        {
+          "character": "Mia",
+          "text": "Essa sensação de déjà-vu... Algo está errado."
+        }
+      ],
+      "choices": [],
+      "jumps": [
+        "cena_1"
+      ],
+      "narrator": []
+    },
+    {
+      "label": "historia_fernando_inicio",
+      "background": "bg",
+      "music": null,
+      "dialogues": [
+        {
+          "character": "Fernando",
+          "text": "Por que parece que já vivi isso antes? Algo não está certo."
+        }
+      ],
+      "choices": [],
+      "jumps": [
+        "cena_1"
+      ],
+      "narrator": []
+    },
+    {
+      "label": "cena_1",
+      "background": "bg",
+      "music": "bg_music_room",
+      "dialogues": [
+        {
+          "character": "Mia",
+          "text": "Você tá tocando aquela música de novo. Não cansa dela não?"
+        },
+        {
+          "character": "Fernando",
+          "text": "É pra você. Como eu poderia cansar?"
+        },
+        {
+          "character": "Fernando",
+          "text": "Você tá tocando aquela música de novo. Não cansa dela não?"
+        },
+        {
+          "character": "Mia",
+          "text": "É pra você. Como eu poderia cansar?"
+        },
+        {
+          "character": "Fernando",
+          "text": "Você tá bem? Parece... distante."
+        },
+        {
+          "character": "Mia",
+          "text": "Eu? Tô ótima. Só cansada, acho. Esses livros não se leem sozinhos."
+        },
+        {
+          "character": "Mia",
+          "text": "Você tá bem? Parece... distante."
+        },
+        {
+          "character": "Fernando",
+          "text": "Eu? Tô ótimo. Só cansado, acho. Esses livros não se leem sozinhos."
+        },
+        {
+          "character": "Fernando",
+          "text": "Só estou tentando aperfeiçoar a melodia."
+        },
+        {
+          "character": "Mia",
+          "text": "Só estou tentando aperfeiçoar a melodia."
+        },
+        {
+          "character": "Fernando",
+          "text": "É estranho... Parece que já vivemos isso antes."
+        },
+        {
+          "character": "Mia",
+          "text": "Ah, déjà-vu? Acontece. Deve ser o cansaço."
+        },
+        {
+          "character": "Mia",
+          "text": "É estranho... Parece que já vivemos isso antes."
+        },
+        {
+          "character": "Fernando",
+          "text": "Ah, déjà-vu? Acontece. Deve ser o cansaço."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Perguntar se ele(a) tá bem.",
+          "jump": null,
+          "variables": []
+        }
+      ],
+      "jumps": [
+        "cena_2"
+      ],
+      "narrator": [
+        "O som de um violão ecoa pelos corredores vazios da escola ao entardecer.",
+        "Fernando está sentado em uma sala de música abandonada, dedilhando uma melodia simples que ele compôs para Mia.",
+        "Mia está sentada em uma sala de música abandonada, dedilhando uma melodia simples que ela compôs para Fernando.",
+        "A luz alaranjada do sol poente atravessa as janelas empoeiradas, iluminando partículas de poeira que dançam no ar.",
+        "O protagonista parece perdido em pensamentos, mas seus dedos hesitam nas cordas, como se algo o incomodasse.",
+        "Mia entra na sala, carregando uma pilha de livros de biologia e um caderno cheio de anotações.",
+        "Fernando entra na sala, carregando uma pilha de livros de biologia e um caderno cheio de anotações.",
+        "O outro ri, mas o som é cortado por um silêncio estranho. O protagonista sente um arrepio, como se já tivesse vivido essa cena antes.",
+        "Ele(a) olha para o outro, e por um instante, o rosto dele(a) parece tremeluzir — não é uma ilusão de luz, mas algo mais profundo, como uma memória que não encaixa.",
+        "Perguntar se ele(a) tá bem.",
+        "Ela desvia o olhar, e Fernando nota que suas mãos tremem ligeiramente ao ajustar os livros.",
+        "Ele desvia o olhar, e Mia nota que suas mãos tremem ligeiramente ao ajustar os livros.",
+        "Ignorar a sensação e continuar tocando.",
+        "Fernando foca no violão, mas a sensação incômoda continua.",
+        "Mia foca no violão, mas a sensação incômoda continua.",
+        "Dizer que sentiu algo estranho."
+      ]
+    },
+    {
+      "label": "cena_2",
+      "background": "bg",
+      "music": "bg_school_yard",
+      "dialogues": [
+        {
+          "character": "Ellysa",
+          "text": "Sempre ao seu lado... mas você me vê?"
+        },
+        {
+          "character": "Fernando",
+          "text": "Você... ouviu isso?"
+        },
+        {
+          "character": "Mia",
+          "text": "Ouviu o quê? Tá tudo silencioso aqui."
+        },
+        {
+          "character": "Mia",
+          "text": "Você... ouviu isso?"
+        },
+        {
+          "character": "Fernando",
+          "text": "Ouviu o quê? Tá tudo silencioso aqui."
+        },
+        {
+          "character": "Fernando",
+          "text": "Tinha uma voz. Eu juro."
+        },
+        {
+          "character": "Mia",
+          "text": "Tá me assustando, Fernando. Vamos embora."
+        },
+        {
+          "character": "Mia",
+          "text": "Tinha uma voz. Eu juro."
+        },
+        {
+          "character": "Fernando",
+          "text": "Tá me assustando, Mia. Vamos embora."
+        },
+        {
+          "character": "Fernando",
+          "text": "(Dia 17, 18:34. Sussurro. Sensação de repetição. Mia não ouviu.)"
+        },
+        {
+          "character": "Mia",
+          "text": "(Dia 17, 18:34. Sussurro. Sensação de repetição. Fernando não ouviu.)"
+        },
+        {
+          "character": "Fernando",
+          "text": "Nada... Deve ter sido minha imaginação."
+        },
+        {
+          "character": "Mia",
+          "text": "Nada... Deve ter sido minha imaginação."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Insistir que ouviu algo e pedir pra ele(a) prestar atenção.",
+          "jump": null,
+          "variables": []
+        }
+      ],
+      "jumps": [
+        "cena_3"
+      ],
+      "narrator": [
+        "Mais tarde, os dois caminham pelo pátio da escola. O céu está tingido de roxo e laranja, mas há uma quietude anormal — nenhum som de pássaros, nenhum vento.",
+        "Fernando segura a mão de Mia, mas sente um vazio, como se ela estivesse ali fisicamente, mas não de verdade.",
+        "Mia segura a mão de Fernando, mas sente um vazio, como se ele estivesse ali fisicamente, mas não de verdade.",
+        "Insistir que ouviu algo e pedir pra ele(a) prestar atenção.",
+        "Anotar o momento no caderno.",
+        "Fernando anota rapidamente, sentindo um peso no peito, como se estivesse sendo observado.",
+        "Mia anota rapidamente, sentindo um peso no peito, como se estivesse sendo observada.",
+        "Deixar pra lá e seguir andando."
+      ]
+    },
+    {
+      "label": "cena_3",
+      "background": "bg",
+      "music": null,
+      "dialogues": [
+        {
+          "character": "Fernando",
+          "text": "Mia, eu vi alguém no reflexo. Uma mulher."
+        },
+        {
+          "character": "Mia",
+          "text": "O quê? Tá brincando, né? Deve ser o cansaço. Você anda estudando demais."
+        },
+        {
+          "character": "Mia",
+          "text": "Fernando, eu vi alguém no reflexo. Uma mulher."
+        },
+        {
+          "character": "Fernando",
+          "text": "O quê? Tá brincando, né? Deve ser o cansaço. Você anda estudando demais."
+        },
+        {
+          "character": "Fernando",
+          "text": "(Preciso prestar mais atenção nisso.)"
+        },
+        {
+          "character": "Mia",
+          "text": "(Preciso prestar mais atenção nisso.)"
+        },
+        {
+          "character": "Fernando",
+          "text": "Ei, e aquele experimento de biologia?"
+        },
+        {
+          "character": "Mia",
+          "text": "Ah, sim! Eu tava pensando em testar..."
+        },
+        {
+          "character": "Mia",
+          "text": "Ei, e aquele experimento de biologia?"
+        },
+        {
+          "character": "Fernando",
+          "text": "Ah, sim! Eu tava pensando em testar..."
+        }
+      ],
+      "choices": [
+        {
+          "text": "Contar pra ele(a) sobre o reflexo.",
+          "jump": null,
+          "variables": []
+        }
+      ],
+      "jumps": [
+        "cena_4"
+      ],
+      "narrator": [
+        "Eles chegam ao corredor principal da escola. As luzes fluorescentes piscam ocasionalmente, criando um efeito inquietante.",
+        "Fernando para diante de uma janela e vê seu reflexo ao lado de Mia. Mas, por um segundo, há uma terceira figura — uma mulher de cabelos longos, olhos brilhantes e um sorriso enigmático, flutuando entre eles.",
+        "Mia para diante de uma janela e vê seu reflexo ao lado de Fernando. Mas, por um segundo, há uma terceira figura — uma mulher de cabelos longos, olhos brilhantes e um sorriso enigmático, flutuando entre eles.",
+        "Contar pra ele(a) sobre o reflexo.",
+        "Ela ri, mas o tom é forçado, e Fernando percebe que ela aperta o caderno com mais força.",
+        "Ele ri, mas o tom é forçado, e Mia percebe que ele aperta o caderno com mais força.",
+        "Ficar em silêncio e observar mais atentamente depois.",
+        "Mudar de assunto e perguntar sobre o experimento dele(a)."
+      ]
+    },
+    {
+      "label": "cena_4",
+      "background": "black",
+      "music": "bg_night_room",
+      "dialogues": [
+        {
+          "character": "Ellysa",
+          "text": "Sempre ao seu lado..."
+        },
+        {
+          "character": "Fernando",
+          "text": "(Se foi ela que apareceu na sala de música, talvez a melodia a traga de volta.)"
+        },
+        {
+          "character": "Mia",
+          "text": "(Se foi ela que apareceu na sala de música, talvez a melodia a traga de volta.)"
+        },
+        {
+          "character": "Fernando",
+          "text": "(22:45. Relógio voltou. Voz. Mulher no quarto? Padrão?)"
+        },
+        {
+          "character": "Mia",
+          "text": "(22:45. Relógio voltou. Voz. Mulher no quarto? Padrão?)"
+        },
+        {
+          "character": "Fernando",
+          "text": "(Preciso contar pra ela. Mas... será que ela vai acreditar?)"
+        },
+        {
+          "character": "Mia",
+          "text": "(Preciso contar pra ele. Mas... será que ele vai acreditar?)"
+        },
+        {
+          "character": "Ellysa",
+          "text": "Você já me perdeu uma vez. Vai me perder de novo?"
+        }
+      ],
+      "choices": [
+        {
+          "text": "Tentar tocar o violão pra ver se ela volta.",
+          "jump": null,
+          "variables": []
+        }
+      ],
+      "jumps": [],
+      "narrator": [
+        "A noite cai, e Fernando está em seu quarto, revisando equações no laptop. O violão está encostado na parede, e uma foto dele com Mia na escola está sobre a mesa.",
+        "A noite cai, e Mia está em seu quarto, revisando equações no laptop. O violão está encostado na parede, e uma foto dela com Fernando na escola está sobre a mesa.",
+        "O protagonista tenta se concentrar, mas a sensação de 'algo errado' não sai da cabeça.",
+        "De repente, o relógio digital pisca e volta cinco minutos. Ele(a) pisca, confuso(a) — 22:45 vira 22:40.",
+        "Uma luz suave surge no canto do quarto, e a figura da mulher do reflexo aparece por um breve momento — etérea, quase translúcida, com um sorriso que é ao mesmo tempo gentil e perturbador. Ela desaparece antes que ele(a) possa reagir.",
+        "Tentar tocar o violão pra ver se ela volta.",
+        "Fernando toca, mas nada acontece.",
+        "Mia toca, mas nada acontece.",
+        "Anotar tudo e pesquisar sobre loops temporais.",
+        "Ele sublinha 'padrão' várias vezes, determinado a entender o que está acontecendo.",
+        "Ela sublinha 'padrão' várias vezes, determinada a entender o que está acontecendo.",
+        "Ligar pra ele(a) e contar o que viu.",
+        "Fernando pega o celular, mas hesita.",
+        "Mia pega o celular, mas hesita.",
+        "Ele olha para uma foto sua com Mia. Algo está errado. Não é só com ele... é com os dois.",
+        "Ela olha para uma foto sua com Fernando. Algo está errado. Não é só com ela... é com os dois.",
+        "O Ato 1 termina com essa pergunta pairando no ar..."
+      ]
+    },
+    {
+      "label": "final_ato_1_unico",
+      "background": null,
+      "music": null,
+      "dialogues": [
+        {
+          "character": "Fernando",
+          "text": "Tem algo errado. Não é só comigo... é com ela também."
+        },
+        {
+          "character": "Mia",
+          "text": "Tem algo errado. Não é só comigo... é com ele também."
+        },
+        {
+          "character": "Ellysa",
+          "text": "Você já ganhou uma vez. Acha que vai ganhar de novo?"
+        }
+      ],
+      "choices": [],
+      "jumps": [],
+      "narrator": [
+        "Olho pra foto minha e da Mia. Meu coração tá pesado, como se eu estivesse carregando um segredo que nem conheço.",
+        "Murmuro pra mim mesmo:",
+        "Olho pra foto minha e do Fernando. Meu coração tá pesado, como se eu estivesse carregando um segredo que nem conheço.",
+        "Murmuro pra mim mesma:",
+        "A tela escurece, mas antes de tudo sumir, ouço um sussurro, claro demais:"
+      ]
+    }
+  ],
+  "metadata": {
+    "total_scenes": 9,
+    "total_dialogues": 51,
+    "total_choices": 6
+  }
+}
