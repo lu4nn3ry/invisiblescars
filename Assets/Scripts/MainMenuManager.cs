@@ -137,18 +137,22 @@ public class MainMenuManager : MonoBehaviour
         GameObject btnObj = new GameObject("Button_" + buttonText);
         btnObj.transform.SetParent(parent.transform, false);
 
-        // Button visual (transparent background like Ren'Py)
-        Image btnImg = btnObj.AddComponent<Image>();
-        btnImg.color = new Color(0, 0, 0, 0); // Transparent
-        
-        Button btn = btnObj.AddComponent<Button>();
-        RectTransform btnRect = btnObj.GetComponent<RectTransform>();
+        RectTransform btnRect = btnObj.AddComponent<RectTransform>();
         btnRect.sizeDelta = new Vector2(400, 80);
         
         // Add LayoutElement to prevent collapse
         LayoutElement layoutElement = btnObj.AddComponent<LayoutElement>();
         layoutElement.minHeight = 80;
         layoutElement.preferredHeight = 80;
+
+        // Button visual - needs to receive raycasts even when transparent
+        Image btnImg = btnObj.AddComponent<Image>();
+        btnImg.color = new Color(1, 1, 1, 0.01f); // Almost transparent but receives clicks
+        btnImg.raycastTarget = true;
+        
+        Button btn = btnObj.AddComponent<Button>();
+        btn.targetGraphic = btnImg;
+        btn.interactable = true;
 
         // Button text with Ren'Py styling
         GameObject textObj = new GameObject("Text");
@@ -171,50 +175,94 @@ public class MainMenuManager : MonoBehaviour
         textRect.offsetMin = new Vector2(10, 0);
         textRect.offsetMax = new Vector2(-10, 0);
 
-        // Hover effect: change text color to #766249 (marrom)
+        // NO COLOR TRANSITIONS - keep image transparent always
         ColorBlock colors = btn.colors;
-        colors.normalColor = Color.white;
-        colors.highlightedColor = Color.white;
-        colors.pressedColor = Color.white;
-        colors.selectedColor = Color.white;
+        colors.normalColor = new Color(1f, 1f, 1f, 0f);
+        colors.highlightedColor = new Color(1f, 1f, 1f, 0f);
+        colors.pressedColor = new Color(1f, 1f, 1f, 0f);
+        colors.selectedColor = new Color(1f, 1f, 1f, 0f);
+        colors.disabledColor = new Color(0.5f, 0.5f, 0.5f, 0f);
         colors.colorMultiplier = 1f;
+        colors.fadeDuration = 0f;
         btn.colors = colors;
+
+        // Button actions - ADD DIRECTLY, not via variable
+        switch (action)
+        {
+            case "Start":
+                btn.onClick.AddListener(() => {
+                    Debug.Log("=== START BUTTON CLICKED - Starting New Game ===");
+                    SceneManager.LoadScene("GameScene");
+                });
+                break;
+            case "Load":
+                btn.onClick.AddListener(() => {
+                    Debug.Log("=== LOAD BUTTON CLICKED ===");
+                    // Check if save exists first
+                    string savePath = System.IO.Path.Combine(Application.persistentDataPath, "savegame.json");
+                    if (System.IO.File.Exists(savePath))
+                    {
+                        Debug.Log("Save file found, loading...");
+                        try {
+                            SaveSystem.Instance.LoadGame();
+                            SceneManager.LoadScene("GameScene");
+                        } catch (System.Exception e) {
+                            Debug.LogError($"Failed to load save: {e.Message}");
+                            Debug.Log("Starting new game instead");
+                            SceneManager.LoadScene("GameScene");
+                        }
+                    }
+                    else
+                    {
+                        Debug.Log("No save file found - starting new game");
+                        SceneManager.LoadScene("GameScene");
+                    }
+                });
+                break;
+            case "Options":
+                btn.onClick.AddListener(() => {
+                    Debug.Log("=== OPTIONS CLICKED ===");
+                    OpenOptions();
+                });
+                break;
+            case "Help":
+                btn.onClick.AddListener(() => {
+                    Debug.Log("=== HELP CLICKED ===");
+                    ShowHelp();
+                });
+                break;
+            case "About":
+                btn.onClick.AddListener(() => {
+                    Debug.Log("=== ABOUT CLICKED ===");
+                    ShowAbout();
+                });
+                break;
+            case "Quit":
+                btn.onClick.AddListener(() => {
+                    Debug.Log("=== QUIT CLICKED ===");
+                    QuitGame();
+                });
+                break;
+        }
         
-        // Custom hover handler for text color
+        Debug.Log($"Button '{buttonText}' created with action '{action}'");
+
+        // Simple hover effect for text color using EventTrigger
         UnityEngine.EventSystems.EventTrigger trigger = btnObj.AddComponent<UnityEngine.EventSystems.EventTrigger>();
         
         var pointerEnter = new UnityEngine.EventSystems.EventTrigger.Entry();
         pointerEnter.eventID = UnityEngine.EventSystems.EventTriggerType.PointerEnter;
-        pointerEnter.callback.AddListener((data) => { text.color = new Color(0.463f, 0.384f, 0.286f, 1f); }); // #766249
+        pointerEnter.callback.AddListener((data) => { 
+            text.color = new Color(0.463f, 0.384f, 0.286f, 1f); // #766249 hover
+        });
         trigger.triggers.Add(pointerEnter);
         
         var pointerExit = new UnityEngine.EventSystems.EventTrigger.Entry();
         pointerExit.eventID = UnityEngine.EventSystems.EventTriggerType.PointerExit;
-        pointerExit.callback.AddListener((data) => { text.color = new Color(0.306f, 0.306f, 0.306f, 1f); }); // #4e4e4e
+        pointerExit.callback.AddListener((data) => { 
+            text.color = new Color(0.306f, 0.306f, 0.306f, 1f); // #4e4e4e idle
+        });
         trigger.triggers.Add(pointerExit);
-
-        // Button actions
-        switch (action)
-        {
-            case "Start":
-                btn.onClick.AddListener(StartGame);
-                break;
-            case "Load":
-                btn.onClick.AddListener(LoadGame);
-                break;
-            case "Options":
-                btn.onClick.AddListener(OpenOptions);
-                break;
-            case "Help":
-                btn.onClick.AddListener(ShowHelp);
-                break;
-            case "About":
-                btn.onClick.AddListener(ShowAbout);
-                break;
-            case "Quit":
-                btn.onClick.AddListener(QuitGame);
-                break;
-        }
 
         // Add fade-in animation like Ren'Py
         if (animDelay > 0)
@@ -244,13 +292,45 @@ public class MainMenuManager : MonoBehaviour
 
     private void StartGame()
     {
-        SceneManager.LoadScene("CharacterSelect");
+        Debug.Log("StartGame() called - Loading CharacterSelect scene");
+        try
+        {
+            if (Application.CanStreamedLevelBeLoaded("CharacterSelect"))
+            {
+                Debug.Log("CharacterSelect scene is available in build");
+                SceneManager.LoadScene("CharacterSelect");
+            }
+            else
+            {
+                Debug.LogError("CharacterSelect scene is NOT in build settings!");
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Error loading CharacterSelect: {e.Message}");
+        }
     }
 
     private void LoadGame()
     {
-        SaveSystem.Instance.LoadGame();
-        SceneManager.LoadScene("GameScene");
+        Debug.Log("LoadGame() called - Loading saved game");
+        try
+        {
+            SaveSystem.Instance.LoadGame();
+            if (Application.CanStreamedLevelBeLoaded("GameScene"))
+            {
+                Debug.Log("GameScene is available in build");
+                SceneManager.LoadScene("GameScene");
+            }
+            else
+            {
+                Debug.LogError("GameScene is NOT in build settings!");
+            }
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogError($"Error loading GameScene: {e.Message}");
+        }
     }
 
     private void OpenOptions()
