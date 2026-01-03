@@ -8,7 +8,7 @@
 ---
 
 ## 📊 **Current Status**
-- ✅ Ato 1 - Partial implementation (4 scenes: cena1-4 for Mia/Fernando)
+- ✅ Ato 1 - Complete implementation (8 scenes with branching narratives)
 - ❌ Ato 2 - Not implemented
 - ❌ Ato 3 - Not implemented  
 - ❌ Ato 4 - Not implemented
@@ -17,38 +17,17 @@
 
 ---
 
-## 🎭 **ATO 1: AMOR E MISTÉRIO** (Partially Complete)
+## 🎭 **ATO 1: AMOR E MISTÉRIO** (Complete)
 
 ### ✅ Implemented Scenes
 - [x] Cena 1: O Começo Silencioso (Mia/Fernando perspectives)
 - [x] Cena 2: O Primeiro "Erro" 
 - [x] Cena 3: O Reflexo no Vidro
 - [x] Cena 4: O Primeiro Loop
-
-### 🔴 Missing Scenes from Ato 1
-- [ ] **Cena 5: O Diário de Fernando**
-  - [ ] Convert from markdown to Unity DialogueData
-  - [ ] Fernando's mathematical analysis of anomalies
-  - [ ] Pattern recognition mechanic implementation
-  - [ ] Create 3 choice branches with stat effects
-
-- [ ] **Cena 6: Experimentos de Mia**
-  - [ ] Convert from markdown to Unity DialogueData
-  - [ ] Mia's biological/scientific perspective
-  - [ ] Lab scene with biological impossibilities
-  - [ ] Create interactive observation moments
-
-- [ ] **Cena 7: Primeira Manipulação Consciente**
-  - [ ] Ellysa's first conscious intervention scene
-  - [ ] Reality distortion visual effects
-  - [ ] Dialogue with visible Ellysa character
-  - [ ] Multiple reaction choices (fear, curiosity, anger)
-
-- [ ] **Cena 8: Decisão de Confiança**
-  - [ ] Mia/Fernando decide to trust each other
-  - [ ] Critical choice: "Share all information" vs "Keep secrets"
-  - [ ] Sets foundation for relationship_level stat
-  - [ ] Creates branching path for Ato 2
+- [x] **Cena 5: O Diário de Fernando** - Mathematical analysis, pattern recognition, 3 choice branches
+- [x] **Cena 6: Experimentos de Mia** - Biological impossibilities, lab scene, interactive moments
+- [x] **Cena 7: Primeira Manipulação Consciente** - Ellysa's intervention, reality distortion, multiple reactions
+- [x] **Cena 8: Decisão de Confiança** - Critical choice for relationship foundation, branching paths
 
 ### 🟠 Ato 1 Polish & Enhancement
 - [ ] Add proper background transitions for all scenes
