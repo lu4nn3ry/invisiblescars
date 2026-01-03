@@ -19,7 +19,7 @@ InvisibleScars is a visual novel game converted from Ren'Py to Unity 2022.3, fea
 - **Setup Project**: Execute `python3 tools/auto_setup_unity.py` to automatically convert Ren'Py story to JSON and generate Unity assets (scenes, prefabs, DialogueData)
 - **Convert Story**: Run `python3 tools/convert_story.py` to parse .rpy files to JSON; use `JSONStoryImporter.cs` in Unity Editor (Tools → Import Story from JSON) to create DialogueData assets
 - **Run Game**: Open project in Unity 2022.3+, build to target platform using Unity's build settings
-- **Fix Script Errors**: Check `errors.txt`, `log.txt`, `traceback.txt` for issues; ensure JSON structure matches expected DialogueData format
+- **Fix Script Errors**: Check `logs/errors.txt`, `logs/log.txt`, `logs/traceback.txt` for issues; ensure JSON structure matches expected DialogueData format
 
 ## Conventions
 - **Language**: All narrative text in Portuguese; code comments in English
