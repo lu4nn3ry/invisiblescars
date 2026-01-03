@@ -219,7 +219,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Você insiste que há algo errado. Seu parceiro olha ao redor, preocupado.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Por um momento, ambos sentem a mesma coisa: estão sendo observados.", isNarrator = true }
             },
-            nextLabel = "cena3_intro"
+            nextLabel = "cena3"
         };
 
         storyScenes["cena2_choice2"] = new StoryDataEntry
@@ -229,7 +229,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Você grava cada detalhe na memória. Hora, local, sensação. Está construindo um padrão.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Isso será útil. Você sente isso no fundo da alma.", isNarrator = true }
             },
-            nextLabel = "cena3_intro"
+            nextLabel = "cena3"
         };
 
         storyScenes["cena2_choice3"] = new StoryDataEntry
@@ -239,7 +239,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Você decide ignorar. Talvez seja só cansaço mesmo.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas a sensação de vazio não desaparece. Algo observa vocês das sombras.", isNarrator = true }
             },
-            nextLabel = "cena3_intro"
+            nextLabel = "cena3"
         };
 
         // CENA 3 - O Reflexo no Vidro
@@ -269,7 +269,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Você conta sobre o reflexo. Seu parceiro te olha com preocupação.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"'Deve ser o cansaço', dizem. Mas o tom é forçado. Vocês dois sabem que há algo mais.", isNarrator = true }
             },
-            nextLabel = "cena4_intro"
+            nextLabel = "cena4"
         };
 
         storyScenes["cena3_choice2"] = new StoryDataEntry
@@ -279,7 +279,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Você decide observar em silêncio. Coletar evidências. Entender o padrão.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"A figura no reflexo... ela parecia familiar. Muito familiar.", isNarrator = true }
             },
-            nextLabel = "cena4_intro"
+            nextLabel = "cena4"
         };
 
         storyScenes["cena3_choice3"] = new StoryDataEntry
@@ -289,13 +289,13 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Você muda de assunto rapidamente, tentando esquecer o que viu.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas a imagem da mulher não sai da sua cabeça. Quem é ela?", isNarrator = true }
             },
-            nextLabel = "cena4_intro"
+            nextLabel = "cena4"
         };
 
         // CENA 4 - O Primeiro Loop
-        storyScenes["cena4_intro"] = new StoryDataEntry
+        storyScenes["cena4"] = new StoryDataEntry
         {
-            label = "cena4_intro",
+            label = "cena4",
             background = "bg fernando_room_night",
             music = "bg_night_room",
             dialogues = new List<StoryDialogue>
