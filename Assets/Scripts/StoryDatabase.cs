@@ -191,9 +191,9 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // CENA 2 - O Primeiro "Erro"
-        storyScenes["cena2_intro"] = new StoryDataEntry
+        storyScenes["cena2"] = new StoryDataEntry
         {
-            label = "cena2_intro",
+            label = "cena2",
             background = "bg school_yard_evening",
             music = "bg_school_yard",
             dialogues = new List<StoryDialogue>
@@ -214,6 +214,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena2_choice1"] = new StoryDataEntry
         {
+            label = "cena2_choice1",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você insiste que há algo errado. Seu parceiro olha ao redor, preocupado.", isNarrator = true },
@@ -224,6 +225,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena2_choice2"] = new StoryDataEntry
         {
+            label = "cena2_choice2",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você grava cada detalhe na memória. Hora, local, sensação. Está construindo um padrão.", isNarrator = true },
@@ -234,6 +236,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena2_choice3"] = new StoryDataEntry
         {
+            label = "cena2_choice3",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você decide ignorar. Talvez seja só cansaço mesmo.", isNarrator = true },
@@ -243,9 +246,9 @@ public class StoryDatabase : MonoBehaviour
         };
 
         // CENA 3 - O Reflexo no Vidro
-        storyScenes["cena3_intro"] = new StoryDataEntry
+        storyScenes["cena3"] = new StoryDataEntry
         {
-            label = "cena3_intro",
+            label = "cena3",
             background = "bg courtyard",
             dialogues = new List<StoryDialogue>
             {
@@ -264,6 +267,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena3_choice1"] = new StoryDataEntry
         {
+            label = "cena3_choice1",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você conta sobre o reflexo. Seu parceiro te olha com preocupação.", isNarrator = true },
@@ -274,6 +278,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena3_choice2"] = new StoryDataEntry
         {
+            label = "cena3_choice2",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você decide observar em silêncio. Coletar evidências. Entender o padrão.", isNarrator = true },
@@ -284,6 +289,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena3_choice3"] = new StoryDataEntry
         {
+            label = "cena3_choice3",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você muda de assunto rapidamente, tentando esquecer o que viu.", isNarrator = true },
@@ -319,6 +325,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena4_choice1"] = new StoryDataEntry
         {
+            label = "cena4_choice1",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você anota tudo freneticamente. Hora, local, sensações, padrões.", isNarrator = true },
@@ -330,6 +337,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena4_choice2"] = new StoryDataEntry
         {
+            label = "cena4_choice2",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você pega o telefone com mãos trêmulas e liga.", isNarrator = true },
@@ -341,6 +349,7 @@ public class StoryDatabase : MonoBehaviour
 
         storyScenes["cena4_choice3"] = new StoryDataEntry
         {
+            label = "cena4_choice3",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Você decide que é só cansaço. Delírio. Estresse.", isNarrator = true },
@@ -637,7 +646,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Ellysa", text = @"Confiança absoluta. Que vulnerabilidade linda.", color = "#FF1493" },
                 new StoryDialogue { speaker = "Narrador", text = @"FIM DO ATO 1", isNarrator = true }
             },
-            nextLabel = "ato2_lagrimas_gentis_fernando"
+            nextLabel = "end_act1"
         };
 
         storyScenes["ato1_final_segredos"] = new StoryDataEntry
@@ -653,7 +662,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Ellysa", text = @"Segredos. As primeiras rachaduras.", color = "#FF1493" },
                 new StoryDialogue { speaker = "Narrador", text = @"FIM DO ATO 1", isNarrator = true }
             },
-            nextLabel = "ato2_lagrimas_gentis_fernando"
+            nextLabel = "end_act1"
         };
 
         storyScenes["ato1_final_juntos"] = new StoryDataEntry
@@ -867,7 +876,7 @@ public class StoryDatabase : MonoBehaviour
             choices = new List<StoryChoiceEntry>
             {
                 new StoryChoiceEntry { text = @"Compartilhar todas as informações e trabalhar juntos", nextLabel = "ato1_final_confianca", statEffect = "relationship", statChange = 5 },
-                new StoryChoiceEntry { text = @"Guardar alguns segredos para proteger o outro", nextLabel = "ato1_final_segredo", statEffect = "freedom", statChange = 1 }
+                new StoryChoiceEntry { text = @"Guardar alguns segredos para proteger o outro", nextLabel = "ato1_final_segredos", statEffect = "freedom", statChange = 1 }
             }
         };
 
@@ -901,6 +910,18 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"E Ellysa... aproveita-se disso.", isNarrator = true }
             },
             nextLabel = "end_act1"
+        };
+
+        // Fim do Ato 1
+        storyScenes["end_act1"] = new StoryDataEntry
+        {
+            label = "end_act1",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "Narrador", text = @"FIM DO ATO 1 - INVISIBLE SCARS", isNarrator = true },
+                new StoryDialogue { speaker = "Narrador", text = @"Obrigado por jogar! Mais atos em breve.", isNarrator = true }
+            },
+            nextLabel = null
         };
 
     }
