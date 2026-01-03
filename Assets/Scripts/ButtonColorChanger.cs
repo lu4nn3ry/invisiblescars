@@ -6,8 +6,16 @@ using TMPro;
 public class ButtonColorChanger : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 {
     public TextMeshProUGUI textComponent;
-    public Color idleColor = Color.white;
+    public Color normalColor = Color.white;
     public Color hoverColor = Color.yellow;
+
+    private void Start()
+    {
+        if (textComponent != null)
+        {
+            textComponent.color = normalColor;
+        }
+    }
 
     public void OnPointerEnter(PointerEventData eventData)
     {
@@ -21,7 +29,7 @@ public class ButtonColorChanger : MonoBehaviour, IPointerEnterHandler, IPointerE
     {
         if (textComponent != null)
         {
-            textComponent.color = idleColor;
+            textComponent.color = normalColor;
         }
     }
 }
