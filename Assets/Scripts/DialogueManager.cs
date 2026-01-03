@@ -21,6 +21,12 @@ public class DialogueManager : MonoBehaviour
     public AudioSource musicSource;
     public AudioSource sfxSource;
 
+    private AudioClip uiClickClip;
+    private AudioClip uiHoverClip;
+    private AudioClip uiConfirmClip;
+    private AudioClip uiCancelClip;
+    private AudioClip uiErrorClip;
+
     private DialogueData currentDialogue;
     private int currentLineIndex = 0;
     private bool isTyping = false;
@@ -32,6 +38,13 @@ public class DialogueManager : MonoBehaviour
             Instance = this;
         else
             Destroy(gameObject);
+
+        // Load UI audio clips
+        uiClickClip = Resources.Load<AudioClip>("Audio/UI/ui_click");
+        uiHoverClip = Resources.Load<AudioClip>("Audio/UI/ui_hover");
+        uiConfirmClip = Resources.Load<AudioClip>("Audio/UI/ui_confirm");
+        uiCancelClip = Resources.Load<AudioClip>("Audio/UI/ui_cancel");
+        uiErrorClip = Resources.Load<AudioClip>("Audio/UI/ui_error");
     }
 
     public void StartDialogue(DialogueData dialogueData)
@@ -149,6 +162,31 @@ public class DialogueManager : MonoBehaviour
     public void PlaySFX(AudioClip clip)
     {
         sfxSource.PlayOneShot(clip);
+    }
+
+    public void PlayUIClick()
+    {
+        if (uiClickClip != null) sfxSource.PlayOneShot(uiClickClip);
+    }
+
+    public void PlayUIHover()
+    {
+        if (uiHoverClip != null) sfxSource.PlayOneShot(uiHoverClip);
+    }
+
+    public void PlayUIConfirm()
+    {
+        if (uiConfirmClip != null) sfxSource.PlayOneShot(uiConfirmClip);
+    }
+
+    public void PlayUICancel()
+    {
+        if (uiCancelClip != null) sfxSource.PlayOneShot(uiCancelClip);
+    }
+
+    public void PlayUIError()
+    {
+        if (uiErrorClip != null) sfxSource.PlayOneShot(uiErrorClip);
     }
 
     private void Update()
