@@ -16,7 +16,7 @@ SCENE_PATH = os.path.join(PROJECT_ROOT, "Assets", "Scenes", "start3d.unity")
 BACKUP_PATH = os.path.join(PROJECT_ROOT, "Assets", "Scenes", "start3d.unity.backup")
 
 # GUID do script Start3DProceduralSetup (do arquivo .meta)
-SETUP_SCRIPT_GUID = "c4d5e6f78901234start3dproceduralsetup"
+SETUP_SCRIPT_GUID = "c9e32cc78c0d437683887ff0e414ea05"
 
 def generate_file_id():
     """Gera um fileID único para Unity"""

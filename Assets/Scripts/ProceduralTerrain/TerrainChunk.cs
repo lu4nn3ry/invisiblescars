@@ -2,15 +2,15 @@ using UnityEngine;
 using System.Collections.Generic;
 
 /// <summary>
-/// Manages a single chunk of procedural terrain
-/// Generates mesh with vertex colors for lowpoly style
+/// Terrain Chunk - Genshin Impact style
+/// Smooth mesh with soft vertex colors and organic decorations
 /// </summary>
 public class TerrainChunk : MonoBehaviour
 {
-    private ProceduralTerrainGenerator generator;
-    private Vector2Int chunkCoord;
-    private int chunkSize;
-    private float blockSize;
+    private ProceduralTerrainGenerator gen;
+    private Vector2Int coord;
+    private int size;
+    private float scale;
     
     private MeshFilter meshFilter;
     private MeshRenderer meshRenderer;
@@ -18,255 +18,357 @@ public class TerrainChunk : MonoBehaviour
     
     private List<GameObject> decorations = new List<GameObject>();
     
-    public void Initialize(ProceduralTerrainGenerator gen, Vector2Int coord, int size, float block)
+    public void Initialize(ProceduralTerrainGenerator generator, Vector2Int chunkCoord, int chunkSize, float terrainScale)
     {
-        generator = gen;
-        chunkCoord = coord;
-        chunkSize = size;
-        blockSize = block;
+        gen = generator;
+        coord = chunkCoord;
+        size = chunkSize;
+        scale = terrainScale;
         
-        // Add mesh components
         meshFilter = gameObject.AddComponent<MeshFilter>();
         meshRenderer = gameObject.AddComponent<MeshRenderer>();
         meshCollider = gameObject.AddComponent<MeshCollider>();
         
-        // Generate the terrain mesh
         GenerateMesh();
-        
-        // Add decorations
+        GenerateWater();
         GenerateDecorations();
     }
     
     void GenerateMesh()
     {
-        List<Vector3> vertices = new List<Vector3>();
-        List<int> triangles = new List<int>();
-        List<Color> colors = new List<Color>();
+        int resolution = size + 1;
+        Vector3[] vertices = new Vector3[resolution * resolution];
+        Color[] colors = new Color[resolution * resolution];
+        int[] triangles = new int[size * size * 6];
+        Vector2[] uvs = new Vector2[resolution * resolution];
         
-        // Generate heightmap for this chunk
-        float[,] heightMap = new float[chunkSize + 1, chunkSize + 1];
-        
-        for (int z = 0; z <= chunkSize; z++)
+        // Generate vertices with smooth height
+        for (int z = 0; z < resolution; z++)
         {
-            for (int x = 0; x <= chunkSize; x++)
+            for (int x = 0; x < resolution; x++)
             {
-                float worldX = transform.position.x + x * blockSize;
-                float worldZ = transform.position.z + z * blockSize;
-                heightMap[x, z] = generator.GetHeightAtPosition(worldX, worldZ);
+                int i = z * resolution + x;
+                
+                float worldX = transform.position.x + x * scale;
+                float worldZ = transform.position.z + z * scale;
+                float height = gen.GetHeight(worldX, worldZ);
+                
+                vertices[i] = new Vector3(x * scale, height, z * scale);
+                colors[i] = gen.GetTerrainColor(height, worldX, worldZ);
+                uvs[i] = new Vector2((float)x / size, (float)z / size);
             }
         }
         
-        // Generate mesh - lowpoly style with flat shading
-        for (int z = 0; z < chunkSize; z++)
+        // Generate triangles
+        int tri = 0;
+        for (int z = 0; z < size; z++)
         {
-            for (int x = 0; x < chunkSize; x++)
+            for (int x = 0; x < size; x++)
             {
-                // Get heights for this quad
-                float h00 = heightMap[x, z];
-                float h10 = heightMap[x + 1, z];
-                float h01 = heightMap[x, z + 1];
-                float h11 = heightMap[x + 1, z + 1];
+                int i = z * resolution + x;
                 
-                // Average height for color
-                float avgHeight = (h00 + h10 + h01 + h11) / 4f;
-                Color quadColor = generator.GetColorForHeight(avgHeight);
+                triangles[tri] = i;
+                triangles[tri + 1] = i + resolution;
+                triangles[tri + 2] = i + 1;
                 
-                // Add slight color variation for visual interest
-                float variation = 0.05f;
-                quadColor.r += Random.Range(-variation, variation);
-                quadColor.g += Random.Range(-variation, variation);
-                quadColor.b += Random.Range(-variation, variation);
+                triangles[tri + 3] = i + 1;
+                triangles[tri + 4] = i + resolution;
+                triangles[tri + 5] = i + resolution + 1;
                 
-                // Create two triangles for each quad (flat shading - separate vertices)
-                Vector3 v00 = new Vector3(x * blockSize, h00, z * blockSize);
-                Vector3 v10 = new Vector3((x + 1) * blockSize, h10, z * blockSize);
-                Vector3 v01 = new Vector3(x * blockSize, h01, (z + 1) * blockSize);
-                Vector3 v11 = new Vector3((x + 1) * blockSize, h11, (z + 1) * blockSize);
-                
-                int vertIndex = vertices.Count;
-                
-                // Triangle 1
-                vertices.Add(v00);
-                vertices.Add(v01);
-                vertices.Add(v10);
-                colors.Add(quadColor);
-                colors.Add(quadColor);
-                colors.Add(quadColor);
-                triangles.Add(vertIndex);
-                triangles.Add(vertIndex + 1);
-                triangles.Add(vertIndex + 2);
-                
-                // Triangle 2
-                vertIndex = vertices.Count;
-                vertices.Add(v10);
-                vertices.Add(v01);
-                vertices.Add(v11);
-                colors.Add(quadColor);
-                colors.Add(quadColor);
-                colors.Add(quadColor);
-                triangles.Add(vertIndex);
-                triangles.Add(vertIndex + 1);
-                triangles.Add(vertIndex + 2);
+                tri += 6;
             }
         }
         
-        // Create mesh
         Mesh mesh = new Mesh();
-        mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32; // Support larger meshes
-        mesh.vertices = vertices.ToArray();
-        mesh.triangles = triangles.ToArray();
-        mesh.colors = colors.ToArray();
+        mesh.indexFormat = UnityEngine.Rendering.IndexFormat.UInt32;
+        mesh.vertices = vertices;
+        mesh.triangles = triangles;
+        mesh.colors = colors;
+        mesh.uv = uvs;
         mesh.RecalculateNormals();
         mesh.RecalculateBounds();
         
         meshFilter.mesh = mesh;
         meshCollider.sharedMesh = mesh;
         
-        // Use vertex color material
-        Material mat = new Material(Shader.Find("Standard"));
-        mat.SetFloat("_Glossiness", 0f);
-        mat.SetFloat("_Metallic", 0f);
-        // Enable vertex colors
-        meshRenderer.material = CreateVertexColorMaterial();
-        
-        // Generate water plane if needed
-        GenerateWaterPlane();
+        // Create material that shows vertex colors
+        Material mat = CreateVertexColorMaterial();
+        meshRenderer.material = mat;
     }
     
     Material CreateVertexColorMaterial()
     {
-        // Create a material that uses vertex colors
-        Material mat = new Material(Shader.Find("Standard"));
-        mat.SetFloat("_Glossiness", 0.1f);
+        // Try to find a shader that supports vertex colors
+        Shader shader = Shader.Find("Particles/Standard Unlit");
+        if (shader == null)
+            shader = Shader.Find("Standard");
+        
+        Material mat = new Material(shader);
+        mat.SetFloat("_Glossiness", 0.15f);
         mat.SetFloat("_Metallic", 0f);
-        mat.EnableKeyword("_VERTEXCOLOR");
-        
-        // For vertex colors to work properly, we need a shader that supports it
-        // We'll use a custom approach - create a shader at runtime or use the vertex lit shader
-        
-        // Alternative: Use the particles shader which supports vertex colors well
-        Shader vertexColorShader = Shader.Find("Particles/Standard Unlit");
-        if (vertexColorShader != null)
-        {
-            mat = new Material(vertexColorShader);
-            mat.SetFloat("_Mode", 0); // Opaque
-        }
-        else
-        {
-            // Fallback - set color to white so lighting works
-            mat.color = Color.white;
-        }
         
         return mat;
     }
     
-    void GenerateWaterPlane()
+    void GenerateWater()
     {
-        float waterLevel = generator.GetWaterLevel();
+        float waterLevel = gen.GetWaterLevel();
         
-        // Create water plane
-        GameObject waterPlane = GameObject.CreatePrimitive(PrimitiveType.Plane);
-        waterPlane.name = "WaterPlane";
-        waterPlane.transform.SetParent(transform);
-        waterPlane.transform.localPosition = new Vector3(
-            chunkSize * blockSize / 2f,
-            waterLevel,
-            chunkSize * blockSize / 2f
-        );
-        waterPlane.transform.localScale = new Vector3(
-            chunkSize * blockSize / 10f,
-            1,
-            chunkSize * blockSize / 10f
-        );
+        GameObject water = GameObject.CreatePrimitive(PrimitiveType.Plane);
+        water.name = "Water";
+        water.transform.SetParent(transform);
+        water.transform.localPosition = new Vector3(size * scale / 2f, waterLevel, size * scale / 2f);
+        water.transform.localScale = new Vector3(size * scale / 10f, 1, size * scale / 10f);
         
-        // Remove collider from water
-        Destroy(waterPlane.GetComponent<Collider>());
+        Destroy(water.GetComponent<Collider>());
+        water.GetComponent<Renderer>().material = gen.GetWaterMaterial();
         
-        // Apply water material
-        waterPlane.GetComponent<Renderer>().material = generator.GetWaterMaterial();
-        
-        // Add simple water animation
-        WaterAnimation waterAnim = waterPlane.AddComponent<WaterAnimation>();
-        waterAnim.waveHeight = 0.1f;
-        waterAnim.waveSpeed = 1f;
+        // Add wave animation
+        water.AddComponent<WaterWave>();
     }
     
     void GenerateDecorations()
     {
-        float waterLevel = generator.GetWaterLevel();
-        float grassLevel = generator.GetGrassLevel();
+        System.Random rng = new System.Random(coord.x * 10000 + coord.y);
         
-        System.Random rng = new System.Random(chunkCoord.x * 1000 + chunkCoord.y);
+        float waterLevel = gen.GetWaterLevel();
+        float beachLevel = gen.GetBeachLevel();
+        float grassLevel = gen.GetGrassLevel();
         
-        for (int z = 0; z < chunkSize; z += 2) // Skip some positions for performance
+        int step = 3; // Sample every 3 units
+        
+        for (int z = 0; z < size; z += step)
         {
-            for (int x = 0; x < chunkSize; x += 2)
+            for (int x = 0; x < size; x += step)
             {
-                float worldX = transform.position.x + x * blockSize;
-                float worldZ = transform.position.z + z * blockSize;
-                float height = generator.GetHeightAtPosition(worldX, worldZ);
+                float worldX = transform.position.x + x * scale;
+                float worldZ = transform.position.z + z * scale;
+                float height = gen.GetHeight(worldX, worldZ);
                 
-                // Only place decorations above water and below high altitude
-                if (height <= waterLevel || height > grassLevel) continue;
+                // Only decorate grass areas
+                if (height <= beachLevel || height > grassLevel) continue;
                 
-                float randValue = (float)rng.NextDouble();
+                float rand = (float)rng.NextDouble();
                 
                 // Trees
-                if (randValue < generator.GetTreeChance())
+                if (rand < gen.GetTreeDensity())
                 {
-                    SpawnDecoration(generator.GetTreePrefab(), worldX, height, worldZ);
+                    SpawnTree(worldX, height, worldZ);
                 }
                 // Rocks
-                else if (randValue < generator.GetTreeChance() + generator.GetRockChance())
+                else if (rand < gen.GetTreeDensity() + gen.GetRockDensity())
                 {
-                    SpawnDecoration(generator.GetRockPrefab(), worldX, height, worldZ);
+                    SpawnRock(worldX, height, worldZ);
                 }
                 // Flowers
-                else if (randValue < generator.GetTreeChance() + generator.GetRockChance() + generator.GetFlowerChance())
+                else if (rand < gen.GetTreeDensity() + gen.GetRockDensity() + gen.GetFlowerDensity())
                 {
-                    SpawnDecoration(generator.GetFlowerPrefab(), worldX, height, worldZ);
+                    SpawnFlower(worldX, height, worldZ);
+                }
+                // Grass tufts
+                else if (rand < gen.GetTreeDensity() + gen.GetRockDensity() + gen.GetFlowerDensity() + gen.GetGrassDensity())
+                {
+                    SpawnGrassTuft(worldX, height, worldZ);
                 }
             }
         }
     }
     
-    void SpawnDecoration(GameObject prefab, float x, float y, float z)
+    void SpawnTree(float x, float y, float z)
     {
-        if (prefab == null) return;
+        GameObject tree = new GameObject("Tree");
+        tree.transform.SetParent(transform);
+        tree.transform.position = new Vector3(x, y, z);
+        tree.transform.rotation = Quaternion.Euler(0, Random.Range(0, 360), 0);
         
-        GameObject decoration = Instantiate(prefab);
-        decoration.SetActive(true);
-        decoration.transform.SetParent(transform);
-        decoration.transform.position = new Vector3(x, y, z);
-        decoration.transform.rotation = Quaternion.Euler(0, Random.Range(0, 360), 0);
+        float treeScale = Random.Range(0.8f, 1.3f);
         
-        // Random scale variation
-        float scaleVariation = Random.Range(0.8f, 1.2f);
-        decoration.transform.localScale = Vector3.one * scaleVariation;
+        // Trunk - cylinder
+        GameObject trunk = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        trunk.name = "Trunk";
+        trunk.transform.SetParent(tree.transform);
+        trunk.transform.localPosition = new Vector3(0, 2f * treeScale, 0);
+        trunk.transform.localScale = new Vector3(0.4f * treeScale, 2f * treeScale, 0.4f * treeScale);
         
-        decorations.Add(decoration);
+        Material trunkMat = new Material(Shader.Find("Standard"));
+        trunkMat.color = new Color(0.4f, 0.28f, 0.15f);
+        trunkMat.SetFloat("_Glossiness", 0.1f);
+        trunk.GetComponent<Renderer>().material = trunkMat;
+        Destroy(trunk.GetComponent<Collider>());
+        
+        // Leaves - multiple spheres for Genshin-like foliage
+        Material leafMat = new Material(Shader.Find("Standard"));
+        Color leafColor = new Color(
+            Random.Range(0.25f, 0.4f),
+            Random.Range(0.55f, 0.75f),
+            Random.Range(0.2f, 0.35f)
+        );
+        leafMat.color = leafColor;
+        leafMat.SetFloat("_Glossiness", 0.2f);
+        
+        // Main canopy
+        CreateLeafCluster(tree.transform, new Vector3(0, 5f * treeScale, 0), 2.5f * treeScale, leafMat);
+        CreateLeafCluster(tree.transform, new Vector3(0.8f, 4.5f * treeScale, 0.8f), 1.8f * treeScale, leafMat);
+        CreateLeafCluster(tree.transform, new Vector3(-0.8f, 4.5f * treeScale, -0.8f), 1.8f * treeScale, leafMat);
+        CreateLeafCluster(tree.transform, new Vector3(0.8f, 4.5f * treeScale, -0.8f), 1.6f * treeScale, leafMat);
+        CreateLeafCluster(tree.transform, new Vector3(-0.8f, 4.5f * treeScale, 0.8f), 1.6f * treeScale, leafMat);
+        
+        // Trunk collider
+        BoxCollider col = tree.AddComponent<BoxCollider>();
+        col.center = new Vector3(0, 2.5f * treeScale, 0);
+        col.size = new Vector3(0.8f * treeScale, 5f * treeScale, 0.8f * treeScale);
+        
+        decorations.Add(tree);
+    }
+    
+    void CreateLeafCluster(Transform parent, Vector3 pos, float size, Material mat)
+    {
+        GameObject leaf = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        leaf.name = "Leaves";
+        leaf.transform.SetParent(parent);
+        leaf.transform.localPosition = pos;
+        leaf.transform.localScale = Vector3.one * size;
+        leaf.GetComponent<Renderer>().material = mat;
+        Destroy(leaf.GetComponent<Collider>());
+    }
+    
+    void SpawnRock(float x, float y, float z)
+    {
+        GameObject rock = new GameObject("Rock");
+        rock.transform.SetParent(transform);
+        rock.transform.position = new Vector3(x, y, z);
+        rock.transform.rotation = Quaternion.Euler(0, Random.Range(0, 360), Random.Range(-10, 10));
+        
+        Material rockMat = new Material(Shader.Find("Standard"));
+        rockMat.color = new Color(
+            Random.Range(0.4f, 0.55f),
+            Random.Range(0.4f, 0.52f),
+            Random.Range(0.42f, 0.55f)
+        );
+        rockMat.SetFloat("_Glossiness", 0.15f);
+        
+        // Main rock body
+        float rockScale = Random.Range(0.5f, 1.2f);
+        
+        GameObject main = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        main.name = "RockMain";
+        main.transform.SetParent(rock.transform);
+        main.transform.localPosition = new Vector3(0, 0.3f * rockScale, 0);
+        main.transform.localScale = new Vector3(1f * rockScale, 0.6f * rockScale, 0.8f * rockScale);
+        main.GetComponent<Renderer>().material = rockMat;
+        
+        // Additional rock parts
+        if (Random.value > 0.5f)
+        {
+            GameObject extra = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+            extra.name = "RockExtra";
+            extra.transform.SetParent(rock.transform);
+            extra.transform.localPosition = new Vector3(0.3f * rockScale, 0.2f * rockScale, 0.2f * rockScale);
+            extra.transform.localScale = new Vector3(0.5f * rockScale, 0.4f * rockScale, 0.5f * rockScale);
+            extra.GetComponent<Renderer>().material = rockMat;
+            Destroy(extra.GetComponent<Collider>());
+        }
+        
+        decorations.Add(rock);
+    }
+    
+    void SpawnFlower(float x, float y, float z)
+    {
+        GameObject flower = new GameObject("Flower");
+        flower.transform.SetParent(transform);
+        flower.transform.position = new Vector3(x, y, z);
+        
+        // Stem
+        GameObject stem = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+        stem.name = "Stem";
+        stem.transform.SetParent(flower.transform);
+        stem.transform.localPosition = new Vector3(0, 0.15f, 0);
+        stem.transform.localScale = new Vector3(0.03f, 0.15f, 0.03f);
+        
+        Material stemMat = new Material(Shader.Find("Standard"));
+        stemMat.color = new Color(0.3f, 0.55f, 0.25f);
+        stem.GetComponent<Renderer>().material = stemMat;
+        Destroy(stem.GetComponent<Collider>());
+        
+        // Flower head
+        Color[] flowerColors = {
+            new Color(1f, 0.4f, 0.5f),     // Pink
+            new Color(1f, 0.85f, 0.3f),    // Yellow
+            new Color(0.7f, 0.4f, 0.9f),   // Purple
+            new Color(1f, 0.6f, 0.4f),     // Orange
+            new Color(0.5f, 0.7f, 1f)      // Light blue
+        };
+        
+        Material petalMat = new Material(Shader.Find("Standard"));
+        petalMat.color = flowerColors[Random.Range(0, flowerColors.Length)];
+        petalMat.SetFloat("_Glossiness", 0.3f);
+        
+        GameObject head = GameObject.CreatePrimitive(PrimitiveType.Sphere);
+        head.name = "FlowerHead";
+        head.transform.SetParent(flower.transform);
+        head.transform.localPosition = new Vector3(0, 0.35f, 0);
+        head.transform.localScale = new Vector3(0.12f, 0.08f, 0.12f);
+        head.GetComponent<Renderer>().material = petalMat;
+        Destroy(head.GetComponent<Collider>());
+        
+        decorations.Add(flower);
+    }
+    
+    void SpawnGrassTuft(float x, float y, float z)
+    {
+        GameObject grass = new GameObject("GrassTuft");
+        grass.transform.SetParent(transform);
+        grass.transform.position = new Vector3(x, y, z);
+        grass.transform.rotation = Quaternion.Euler(0, Random.Range(0, 360), 0);
+        
+        Material grassMat = new Material(Shader.Find("Standard"));
+        grassMat.color = new Color(
+            Random.Range(0.3f, 0.45f),
+            Random.Range(0.6f, 0.75f),
+            Random.Range(0.25f, 0.35f)
+        );
+        grassMat.SetFloat("_Glossiness", 0.1f);
+        
+        // Multiple grass blades
+        int blades = Random.Range(3, 6);
+        for (int i = 0; i < blades; i++)
+        {
+            GameObject blade = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            blade.name = "Blade";
+            blade.transform.SetParent(grass.transform);
+            
+            float angle = i * (360f / blades);
+            float dist = Random.Range(0.02f, 0.08f);
+            float height = Random.Range(0.15f, 0.3f);
+            
+            blade.transform.localPosition = new Vector3(
+                Mathf.Cos(angle * Mathf.Deg2Rad) * dist,
+                height / 2,
+                Mathf.Sin(angle * Mathf.Deg2Rad) * dist
+            );
+            blade.transform.localScale = new Vector3(0.02f, height, 0.01f);
+            blade.transform.localRotation = Quaternion.Euler(Random.Range(-15, 15), angle, Random.Range(-10, 10));
+            
+            blade.GetComponent<Renderer>().material = grassMat;
+            Destroy(blade.GetComponent<Collider>());
+        }
+        
+        decorations.Add(grass);
     }
     
     void OnDestroy()
     {
-        // Clean up decorations
-        foreach (var dec in decorations)
-        {
-            if (dec != null)
-                Destroy(dec);
-        }
+        foreach (var d in decorations)
+            if (d != null) Destroy(d);
         decorations.Clear();
     }
 }
 
 /// <summary>
-/// Simple water animation component
+/// Simple water wave animation
 /// </summary>
-public class WaterAnimation : MonoBehaviour
+public class WaterWave : MonoBehaviour
 {
-    public float waveHeight = 0.1f;
-    public float waveSpeed = 1f;
-    
     private Vector3 startPos;
     
     void Start()
@@ -276,7 +378,7 @@ public class WaterAnimation : MonoBehaviour
     
     void Update()
     {
-        float y = startPos.y + Mathf.Sin(Time.time * waveSpeed) * waveHeight;
+        float y = startPos.y + Mathf.Sin(Time.time * 0.5f) * 0.1f;
         transform.localPosition = new Vector3(startPos.x, y, startPos.z);
     }
 }
