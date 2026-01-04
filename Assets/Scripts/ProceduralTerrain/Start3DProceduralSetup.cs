@@ -163,36 +163,38 @@ public class Start3DProceduralSetup : MonoBehaviour
         
         // Configure terrain settings
         terrain.worldSeed = worldSeed;
-        terrain.chunkSize = 16;
-        terrain.blockSize = 1f;
+        terrain.chunkSize = 32;
+        terrain.terrainScale = 1f;
         terrain.maxHeight = maxTerrainHeight;
         terrain.viewDistanceInChunks = viewDistance;
         
         // Terrain noise
-        terrain.noiseScale = 0.03f;
+        terrain.noiseScale = 0.02f;
         terrain.octaves = 5;
-        terrain.persistence = 0.45f;
+        terrain.persistence = 0.4f;
         terrain.lacunarity = 2.2f;
         
         // Biome levels
-        terrain.waterLevel = 4f;
-        terrain.sandLevel = 6f;
-        terrain.grassLevel = 18f;
-        terrain.stoneLevel = 28f;
+        terrain.waterLevel = 5f;
+        terrain.beachLevel = 7f;
+        terrain.grassLevel = 20f;
+        terrain.rockLevel = 28f;
         
         // Genshin-style colors
-        terrain.waterColor = new Color(0.2f, 0.55f, 0.85f, 0.85f);
-        terrain.sandColor = new Color(0.95f, 0.88f, 0.7f);
-        terrain.grassColor = new Color(0.35f, 0.75f, 0.35f);
-        terrain.grassColor2 = new Color(0.25f, 0.65f, 0.3f);
-        terrain.dirtColor = new Color(0.55f, 0.4f, 0.25f);
-        terrain.stoneColor = new Color(0.55f, 0.55f, 0.58f);
+        terrain.deepWaterColor = new Color(0.15f, 0.35f, 0.65f, 0.9f);
+        terrain.shallowWaterColor = new Color(0.3f, 0.6f, 0.85f, 0.8f);
+        terrain.sandColor = new Color(0.95f, 0.9f, 0.75f);
+        terrain.grassColor1 = new Color(0.4f, 0.75f, 0.35f);
+        terrain.grassColor2 = new Color(0.35f, 0.65f, 0.3f);
+        terrain.grassColor3 = new Color(0.5f, 0.8f, 0.4f);
+        terrain.rockColor = new Color(0.55f, 0.52f, 0.5f);
         terrain.snowColor = new Color(0.95f, 0.97f, 1f);
         
         // Decorations
-        terrain.treeChance = 0.025f;
-        terrain.rockChance = 0.015f;
-        terrain.flowerChance = 0.06f;
+        terrain.treeDensity = 0.015f;
+        terrain.rockDensity = 0.008f;
+        terrain.flowerDensity = 0.04f;
+        terrain.grassDensity = 0.06f;
         
         Debug.Log("🏔️ Terrain generator configured");
     }
@@ -237,7 +239,7 @@ public class Start3DProceduralSetup : MonoBehaviour
         controller.jumpHeight = 2.5f;
         controller.cameraDistance = 7f;
         controller.cameraHeight = 2.5f;
-        controller.playerColor = new Color(0.54f, 0.17f, 0.89f); // Purple - Mia's color
+        controller.outfitColor = new Color(0.54f, 0.17f, 0.89f); // Purple - Mia's color
         
         Debug.Log("🧑 Player created and configured");
     }
