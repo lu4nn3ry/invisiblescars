@@ -352,26 +352,39 @@ public class Start3DProceduralSetup : MonoBehaviour
         {
             cc = playerObject.AddComponent<CharacterController>();
             cc.height = 2f;
-            cc.radius = 0.4f;
+            cc.radius = 0.35f;
             cc.center = new Vector3(0, 1f, 0);
         }
         
-        // Add player controller
-        ProceduralPlayerController controller = playerObject.GetComponent<ProceduralPlayerController>();
-        if (controller == null)
+        // Remove old controller if exists
+        ProceduralPlayerController oldController = playerObject.GetComponent<ProceduralPlayerController>();
+        if (oldController != null)
         {
-            controller = playerObject.AddComponent<ProceduralPlayerController>();
+            Destroy(oldController);
         }
         
-        // Configure controller
-        controller.walkSpeed = 5f;
-        controller.runSpeed = 10f;
-        controller.jumpHeight = 2.5f;
-        controller.cameraDistance = 7f;
-        controller.cameraHeight = 2.5f;
-        controller.outfitColor = new Color(0.54f, 0.17f, 0.89f); // Purple - Mia's color
+        // Add Ellysa controller
+        EllysaPlayerController ellysa = playerObject.GetComponent<EllysaPlayerController>();
+        if (ellysa == null)
+        {
+            ellysa = playerObject.AddComponent<EllysaPlayerController>();
+        }
         
-        Debug.Log("🧑 Player created and configured - olhando para a vila");
+        // Configure Ellysa
+        ellysa.walkSpeed = 5f;
+        ellysa.runSpeed = 10f;
+        ellysa.jumpHeight = 2.5f;
+        ellysa.cameraDistance = 5f;
+        ellysa.cameraHeight = 2f;
+        ellysa.createDefaultModel = true;
+        
+        // Ellysa's signature colors
+        ellysa.primaryColor = new Color(1f, 0.08f, 0.58f);      // Deep Pink #FF1493
+        ellysa.secondaryColor = new Color(0.95f, 0.5f, 0.8f);   // Light Pink
+        ellysa.hairColor = new Color(0.95f, 0.75f, 0.9f);       // Platinum Pink
+        ellysa.glowColor = new Color(1f, 0.4f, 0.8f);           // Glow
+        
+        Debug.Log("💖 Ellysa criada e configurada - olhando para a vila");
     }
     
     [ContextMenu("Randomize Seed")]

@@ -50,6 +50,8 @@ namespace ProceduralWorld.Buildings
         // Defesa
         WatchTower,         // Torre de vigia
         Fortress,           // Fortaleza
+        Castle,             // Castelo
+        Palace,             // Palácio
         CastleWall,         // Muro de castelo
         CastleTower,        // Torre de castelo
         Gate,               // Portão
@@ -62,7 +64,9 @@ namespace ProceduralWorld.Buildings
         Bridge,             // Ponte
         Fountain,           // Fonte
         Statue,             // Estátua
-        Monument            // Monumento
+        Monument,           // Monumento
+        Storage,            // Armazém
+        Ruins               // Ruínas
     }
     
     /// <summary>
