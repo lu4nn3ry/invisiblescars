@@ -64,7 +64,7 @@ public class SimpleGameStarter : MonoBehaviour
         
         Text titleText = titleObj.AddComponent<Text>();
         titleText.text = "INVISIBLE SCARS - GAME SCENE";
-        titleText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        titleText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         titleText.fontSize = 40;
         titleText.fontStyle = FontStyle.Bold;
         titleText.color = new Color(0.463f, 0.384f, 0.286f, 1f);
@@ -79,7 +79,7 @@ public class SimpleGameStarter : MonoBehaviour
         
         Text infoText = infoObj.AddComponent<Text>();
         infoText.text = "Esta é a cena do jogo.\n\nO DialogueManager será implementado aqui.\n\nPor enquanto, é uma tela de placeholder.";
-        infoText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        infoText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         infoText.fontSize = 28;
         infoText.color = Color.white;
         infoText.alignment = TextAnchor.MiddleCenter;
@@ -120,7 +120,7 @@ public class SimpleGameStarter : MonoBehaviour
         
         Text text = textObj.AddComponent<Text>();
         text.text = "VOLTAR AO MENU";
-        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         text.fontSize = 30;
         text.fontStyle = FontStyle.Bold;
         text.color = Color.white;

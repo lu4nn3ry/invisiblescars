@@ -107,7 +107,7 @@ public class DialogueSystem : MonoBehaviour
         nameRect.sizeDelta = Vector2.zero;
         
         speakerNameText = nameObj.AddComponent<Text>();
-        speakerNameText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        speakerNameText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         speakerNameText.fontSize = 32;
         speakerNameText.fontStyle = FontStyle.Bold;
         speakerNameText.color = Color.white;
@@ -122,7 +122,7 @@ public class DialogueSystem : MonoBehaviour
         textRect.sizeDelta = Vector2.zero;
         
         dialogueText = textObj.AddComponent<Text>();
-        dialogueText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        dialogueText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         dialogueText.fontSize = 28;
         dialogueText.color = Color.white;
         dialogueText.alignment = TextAnchor.UpperLeft;
@@ -215,7 +215,7 @@ public class DialogueSystem : MonoBehaviour
         
         Text btnText = textObj.AddComponent<Text>();
         btnText.text = text;
-        btnText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        btnText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         btnText.fontSize = 32;
         btnText.fontStyle = FontStyle.Bold;
         btnText.color = Color.white;

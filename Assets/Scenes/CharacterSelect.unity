@@ -217,7 +217,7 @@ GameObject:
   - component: {fileID: 1234567891}
   - component: {fileID: 1234567892}
   m_Layer: 0
-  m_Name: GameManager
+  m_Name: CharacterSelectManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -246,6 +246,6 @@ MonoBehaviour:
   m_GameObject: {fileID: 1234567890}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d3df3b09b97e822318f11858057d9822, type: 3}
+  m_Script: {fileID: 11500000, guid: abc123def456789012345678901234ab, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 

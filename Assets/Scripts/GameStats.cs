@@ -253,7 +253,7 @@ public class GameStats : MonoBehaviour
         
         Text text = statObj.AddComponent<Text>();
         text.text = $"{label}: {value}";
-        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
         text.fontSize = 18;
         text.fontStyle = FontStyle.Bold;
         text.color = color;

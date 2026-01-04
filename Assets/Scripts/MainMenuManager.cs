@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
-using TMPro;
 using System.Collections;
 
 public class MainMenuManager : MonoBehaviour
@@ -101,7 +100,9 @@ public class MainMenuManager : MonoBehaviour
         titleText.color = new Color(0.463f, 0.384f, 0.286f, 1f); // #766249
         titleText.alignment = TextAnchor.MiddleCenter;
         titleText.fontStyle = FontStyle.Bold;
-        titleText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        Font titleFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (titleFont == null) titleFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        if (titleFont != null) titleText.font = titleFont;
         RectTransform titleRect = titleObj.GetComponent<RectTransform>();
         titleRect.anchoredPosition = new Vector2(501 - 960, 540 - 225); // Convert to Unity coords
         titleRect.sizeDelta = new Vector2(400, 100);
@@ -162,7 +163,9 @@ public class MainMenuManager : MonoBehaviour
         text.fontSize = 45;
         text.alignment = TextAnchor.MiddleLeft;
         text.fontStyle = FontStyle.Bold;
-        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        Font btnFont = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (btnFont == null) btnFont = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        if (btnFont != null) text.font = btnFont;
         text.raycastTarget = false;
         
         // Ren'Py idle color: #4e4e4e (cinza escuro)
@@ -191,8 +194,8 @@ public class MainMenuManager : MonoBehaviour
         {
             case "Start":
                 btn.onClick.AddListener(() => {
-                    Debug.Log("=== START BUTTON CLICKED - Starting New Game ===");
-                    SceneManager.LoadScene("GameScene");
+                    Debug.Log("=== START BUTTON CLICKED - Going to Character Select ===");
+                    SceneManager.LoadScene("CharacterSelect");
                 });
                 break;
             case "Load":
@@ -481,7 +484,8 @@ DICAS:
 • Cada personagem tem sua própria perspectiva
 • Ellysa aprende com suas decisões";
         
-        helpText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        helpText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (helpText.font == null) helpText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         helpText.fontSize = 22;
         helpText.color = new Color(0.9f, 0.9f, 0.9f, 1f);
         helpText.alignment = TextAnchor.UpperLeft;
@@ -550,7 +554,8 @@ FEATURES:
 © 2024 Invisible Scars
 Todos os direitos reservados.";
         
-        aboutText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        aboutText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (aboutText.font == null) aboutText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         aboutText.fontSize = 22;
         aboutText.color = new Color(0.9f, 0.9f, 0.9f, 1f);
         aboutText.alignment = TextAnchor.UpperLeft;
@@ -571,7 +576,8 @@ Todos os direitos reservados.";
         
         Text title = titleObj.AddComponent<Text>();
         title.text = titleText;
-        title.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        title.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (title.font == null) title.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         title.fontSize = 48;
         title.fontStyle = FontStyle.Bold;
         title.color = new Color(0.463f, 0.384f, 0.286f, 1f); // #766249
@@ -607,7 +613,8 @@ Todos os direitos reservados.";
         
         Text text = textObj.AddComponent<Text>();
         text.text = "CLOSE";
-        text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        text.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (text.font == null) text.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         text.fontSize = 30;
         text.fontStyle = FontStyle.Bold;
         text.color = Color.white;
@@ -634,7 +641,8 @@ Todos os direitos reservados.";
         
         Text labelText = labelObj.AddComponent<Text>();
         labelText.text = label;
-        labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        labelText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (labelText.font == null) labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         labelText.fontSize = 24;
         labelText.color = Color.white;
         labelText.alignment = TextAnchor.MiddleLeft;
@@ -723,7 +731,8 @@ Todos os direitos reservados.";
         
         Text labelText = labelObj.AddComponent<Text>();
         labelText.text = label;
-        labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+        labelText.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        if (labelText.font == null) labelText.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
         labelText.fontSize = 24;
         labelText.color = Color.white;
         labelText.alignment = TextAnchor.MiddleLeft;
