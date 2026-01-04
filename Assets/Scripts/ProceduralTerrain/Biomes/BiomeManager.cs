@@ -14,12 +14,12 @@ namespace ProceduralWorld.Biomes
         public int worldSeed = 12345;
         
         [Header("Biome Generation")]
-        [Range(0.001f, 0.05f)] public float temperatureScale = 0.008f;
-        [Range(0.001f, 0.05f)] public float humidityScale = 0.01f;
-        [Range(0.001f, 0.05f)] public float elevationScale = 0.005f;
+        [Range(0.001f, 0.1f)] public float temperatureScale = 0.025f;  // Maior = biomas mudam mais rápido
+        [Range(0.001f, 0.1f)] public float humidityScale = 0.03f;      // Maior = biomas mudam mais rápido
+        [Range(0.001f, 0.1f)] public float elevationScale = 0.015f;    // Maior = variação de elevação mais frequente
         
         [Header("Biome Blending")]
-        [Range(0, 20)] public float blendRadius = 8f;
+        [Range(0, 20)] public float blendRadius = 4f;  // Menor = transições mais rápidas entre biomas
         
         // Cache de biomas disponíveis
         private BiomeData[] allBiomes;

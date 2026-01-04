@@ -12,18 +12,18 @@ namespace ProceduralWorld.Climate
         public static ClimateManager Instance { get; private set; }
         
         [Header("Time Settings")]
-        public float gameTimeScale = 60f; // 1 segundo real = 60 segundos no jogo
-        public float currentGameHour = 12f; // Hora atual (0-24)
+        public float gameTimeScale = 300f; // 1 segundo real = 5 minutos no jogo (ciclo dia/noite mais rápido)
+        public float currentGameHour = 8f; // Hora atual (0-24) - começa de manhã
         public int currentDay = 1;
         
         [Header("Season Settings")]
         public Season currentSeason = Season.Spring;
-        public int daysPerSeason = 30;
+        public int daysPerSeason = 5;  // Estações mudam a cada 5 dias de jogo
         
         [Header("Weather Settings")]
         public WeatherType currentWeather = WeatherType.Clear;
         [Range(0, 1)] public float weatherIntensity = 0f;
-        public float weatherChangeCooldown = 300f; // segundos de jogo
+        public float weatherChangeCooldown = 60f; // segundos de jogo - clima muda a cada 1 minuto
         
         [Header("Environment References")]
         public Light sunLight;

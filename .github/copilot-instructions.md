@@ -1,94 +1,97 @@
 # InvisibleScars - AI Coding Agent Instructions
-Use only CLI commands and code relevant to the InvisibleScars project without need a Unity Editor.
-
-Toda vez que puder migre ate ficar com  essa estrutura base de pastas e arquivos:
-Assets/Scripts/
-├── _Bootstrap/                      # Inicialização do jogo
-│   └── GameBootstrapper.cs          # Ponto de entrada único
-│
-├── Services/                        # Serviços globais (Singletons organizados)
-│   ├── ServiceLocator.cs            # Registro central de serviços
-│   ├── SaveService.cs               # Persistência
-│   ├── AudioService.cs              # Áudio centralizado
-│   └── SceneService.cs              # Transições de cena
-│
-├── Features/                        # Agrupado por funcionalidade
-│   ├── Dialogue/
-│   │   ├── DialogueController.cs    # Lógica de fluxo
-│   │   ├── DialogueUI.cs            # Apenas renderização
-│   │   └── DialogueData.cs          # ScriptableObject
-│   │
-│   ├── Terrain/
-│   │   ├── TerrainGenerator.cs      # Apenas geração de altura
-│   │   ├── TerrainMesher.cs         # Apenas criação de mesh
-│   │   ├── TerrainDecorator.cs      # Apenas decorações
-│   │   └── ChunkManager.cs          # Apenas gerenciamento de chunks
-│   │
-│   ├── Character/
-│   │   ├── CharacterController.cs
-│   │   ├── CharacterData.cs
-│   │   └── CharacterSelect/
-│   │
-│   └── Combat/                      # (Colossus, etc)
-│       ├── ColossusController.cs
-│       └── WeakPointSystem.cs
-│
-├── Shared/                          # Utilitários reutilizáveis
-│   ├── Extensions/
-│   ├── Events/                      # Sistema de eventos
-│   └── Utils/
-│
-└── Data/                            # ScriptableObjects e configs
-    ├── Characters/
-    ├── Dialogues/
-    └── Settings/
-
 
 ## Project Overview
-InvisibleScars is a visual novel game converted from Ren'Py to Unity 2022.3, featuring branching narratives with character perspectives (Mia/Fernando) and adaptive AI (Ellysa) that modifies story based on player history. The game explores psychological themes through cumulative decision-making across playthroughs.
+Unity 2022.3 visual novel + procedural 3D world. Two systems: **Visual Novel** (Ren'Py converted) with Mia/Fernando perspectives and adaptive AI (Ellysa), and **Procedural Terrain** (Genshin Impact-style) with biomes, climate, cities, and buildings.
 
 ## Architecture
-- **Unity Core**: `Assets/` directory contains scripts, scenes, and story data. Main gameplay in `GameScene.unity`
-- **Story Data**: `Assets/StoryData/` contains original Ren'Py scripts and converted JSON. Converted to `DialogueData` ScriptableObjects with `DialogueLine` lists, `Choice` options, and media references
-- **Data Flow**: Player choices update persistent `SaveData` (JSON with `CharacterStatus` for Mia/Fernando progress/decisions; `ellysaHistory` list); Unity handles UI rendering via `DialogueManager` and save system via `SaveSystem`
-- **Ellysa Integration**: Decisions logged to `ellysaHistory` in save JSON; history read via `SaveSystem.GetEllysaHistory()` for adaptive storytelling
+
+### Core Singletons (DontDestroyOnLoad)
+- `SaveSystem.Instance` - JSON persistence at `Application.persistentDataPath/savegame.json`
+- `GameStats.Instance` - Runtime stats (relationshipLevel, freedomMeter, loopCount, 20+ tracked vars)
+- `DialogueManager.Instance` - Dialogue UI with typewriter effect
+- `BiomeManager.Instance`, `ClimateManager.Instance`, `CityManager.Instance` - Procedural world systems
+
+### Data Flow
+```
+SaveData ←→ SaveSystem ←→ GameStats (runtime sync)
+                ↓
+        DialogueManager → SceneManager.LoadScene(choice.nextSceneName)
+```
+
+### Directory Structure
+```
+Assets/Scripts/
+├── DialogueManager.cs, SaveSystem.cs, GameStats.cs  # Core systems
+├── DialogueData.cs                                   # ScriptableObject: dialogueLines, choices
+├── ProceduralTerrain/                               # 3D world generation
+│   ├── Biomes/ (BiomeManager, BiomeTypes - 20+ biomes)
+│   ├── Climate/ (ClimateManager - weather, day/night, seasons)
+│   ├── Cities/ (CityManager - settlements, roads)
+│   ├── Buildings/ (BuildingGenerator - 40+ types)
+│   └── Structures/ (StructureGenerator - trees, rocks, 25+ types)
+└── ProceduralTerrainGenerator.cs                    # Chunk-based terrain with noise
+```
+
+### Scenes
+- `MainMenu.unity` → `CharacterSelect.unity` → `GameScene.unity` (visual novel)
+- `start3d.unity` (procedural 3D world with `Start3DProceduralSetup.cs`)
 
 ## Key Patterns
-- **Character Definition**: In Ren'Py: `define m = Character('Mia', color="#8A2BE2")`; In Unity: `Character` ScriptableObjects with name, `textColor` (Mia: #8A2BE2 purple, Fernando: #00BFFF blue, Ellysa: #FF1493 pink), portrait Sprite, `textSpeed`
-- **Persistent State**: Track progress/decisions in `SaveData` JSON with keys: "progresso", "decisoes", "ellysaHistory"; accessed via `SaveSystem.Instance.GetMiaStatus().progresso`
-- **Navigation**: In Ren'Py: `jump` for scene transitions, `menu` for choices; In Unity: `DialogueManager.StartDialogue(DialogueData)` handles progression; choices load scenes via `SceneManager.LoadScene(choice.nextSceneName)`
-- **Ellysa Adaptation**: Log decisions with `SaveSystem.Instance.LogDecision(choice.text)` on choice selection; history influences future narratives (implementation pending)
-- **Unity Dialogue**: Create `DialogueData` assets with `dialogueLines` (character + text), `choices` (text + nextSceneName), `backgroundMusic`/`backgroundImage` references from `Resources/`
+
+### Dialogue System
+```csharp
+// DialogueData.cs - Create via Assets → Create → Visual Novel → Dialogue Data
+dialogueLines: [{character: {name, textColor, textSpeed}, text}]
+choices: [{text, nextSceneName}]
+backgroundMusic, backgroundImage  // from Resources/
+```
+
+### Save System Integration
+```csharp
+SaveSystem.Instance.LogDecision(choice.text);  // Logs to ellysaHistory + choiceHistory
+GameStats.Instance.ModifyStat("freedom", +10); // Auto-syncs on save
+```
+
+### Procedural World Usage
+```csharp
+BiomeData biome = BiomeManager.Instance.GetBiome(x, z, height);
+WeatherType weather = ClimateManager.Instance.currentWeather;
+CityManager.Instance.GenerateWorld();  // Generates all settlements + roads
+```
 
 ## Development Workflows
-- **Setup Project**: Execute `python3 tools/auto_setup_unity.py` to automatically convert Ren'Py story to JSON, generate Unity assets (scenes, prefabs, DialogueData), and create meta files (no Unity Editor needed)
-- **Convert Story**: Run `python3 tools/convert_story.py` to parse .rpy files to JSON in `Assets/StoryData/Converted/`; use `RenpyStoryImporter.cs` in Unity Editor (Tools → Import Ren'Py Story) to create DialogueData assets
-- **Run Game**: Open project in Unity 2022.3+, build to target platform using Unity's build settings or `./tools/build_linux.sh` for Linux standalone
-- **Fix Script Errors**: Check `logs/errors.txt`, `logs/log.txt`, `logs/traceback.txt` for issues; ensure JSON structure matches expected DialogueData format (e.g., character names match defined Characters)
-- **Build via CLI**: Use Unity batch mode: `Unity -quit -batchmode -projectPath . -buildLinux64Player Build/Linux/InvisibleScars.x86_64`
+
+### CLI Commands (No Unity Editor Required)
+```bash
+python3 tools/auto_setup_unity.py    # Full setup: converts story, creates assets/scenes
+python3 tools/convert_story.py       # Ren'Py .rpy → JSON in StoryData/Converted/
+./tools/build_linux.sh               # Linux build via Unity batch mode
+```
+
+### Unity Editor
+- **Import Story**: Tools → Import Ren'Py Story (uses `RenpyStoryImporter.cs`)
+- **Create Dialogue**: Assets → Create → Visual Novel → Dialogue Data
 
 ## Conventions
-- **Language**: All narrative text in Portuguese; code comments in English
-- **File Naming**: Story scripts prefixed by character (e.g., `script_mia.rpy`); Unity scripts PascalCase (e.g., `DialogueManager.cs`); DialogueData assets named after labels (e.g., `start.asset`)
-- **Audio**: Defined in Ren'Py as `define bg_music_room = "audio/music_room.mp3"`; in Unity loaded from `Assets/Resources/Audio/` via `Resources.Load<AudioClip>()`
-- **Profiles**: Character profiles use traits for decision weighting (e.g., "impulsivo", "reflexivo", "evasivo") stored in persistent variables
-- **JSON Structure**: Save file at `Application.persistentDataPath/savegame.json` with `SaveData` containing `miaStatus`/`fernandoStatus` (each with `progresso` int, `decisoes` List<string>), `ellysaHistory` List<string>
+- **Language**: Narrative in Portuguese, code comments in English
+- **Character Colors**: Mia=#8A2BE2 (purple), Fernando=#00BFFF (blue), Ellysa=#FF1493 (pink)
+- **Audio Paths**: `Resources/Audio/Music/`, `Resources/Audio/UI/` for `Resources.Load<AudioClip>()`
+- **Namespaces**: `ProceduralWorld.Biomes`, `ProceduralWorld.Cities`, `ProceduralWorld.Buildings`
 
 ## Common Pitfalls
-- Persistent assignments must be within python blocks or labels (now handled via `SaveSystem.cs` JSON persistence)
-- Choice menus need consistent jump targets across perspectives (ensure `Choice.nextSceneName` links correctly in DialogueData)
-- Unity `DialogueData` must match character definitions for proper color/speed display (create Character assets first)
-- Test saves across restarts to verify Ellysa adaptation logic (check `ellysaHistory` in save JSON)
-- Audio clips must be in `Resources/Audio/` subfolders (e.g., `Audio/Music/`, `Audio/UI/`) for `Resources.Load()` to work
-- Typewriter effect skips on click/space only if not typing; ensure `Update()` handles input correctly
+- **Meta files**: Always create `.meta` for new scripts (use GUID generator or let Unity create)
+- **Resources.Load**: Paths relative to `Resources/` folder, no extension (e.g., `"Audio/Music/main_theme"`)
+- **Singleton access**: Check `Instance != null` before accessing (may not exist in all scenes)
+- **SaveData sync**: Call `SaveSystem.Instance.SaveGame()` after stat changes to persist
+- **Chunk coordinates**: Use `Vector2Int` for chunk grid, `Vector3` for world positions
 
-## Key Files
-- `Assets/StoryData/script.rpy`: Main logic, character select, progress loading (369 lines)
-- `Assets/StoryData/script_mia.rpy`/`script_fernando.rpy`: Perspective-specific narratives (157/116 lines)
-- `Assets/Scripts/DialogueManager.cs`: Unity dialogue UI controller with typewriter effect, choice handling, audio management
-- `Assets/Scripts/SaveSystem.cs`: Cross-platform save handling with JSON persistence, Ellysa history logging
-- `Assets/Scripts/DialogueData.cs`: ScriptableObject for dialogue content, characters, choices
-- `tools/convert_story.py`: Python script for Ren'Py to JSON conversion (parses labels, dialogues, menus)
-- `tools/auto_setup_unity.py`: Automated Unity project setup script (generates assets, scenes, prefabs, meta files)
-- `tools/build_linux.sh`: CLI build script using Unity batch mode</content>
+## Key Files Reference
+| File | Purpose |
+|------|---------|
+| [SaveSystem.cs](Assets/Scripts/SaveSystem.cs) | JSON save/load, Ellysa history, GameStats sync |
+| [GameStats.cs](Assets/Scripts/GameStats.cs) | 20+ tracked stats, ModifyStat() API |
+| [DialogueManager.cs](Assets/Scripts/DialogueManager.cs) | UI, typewriter, choice handling |
+| [ProceduralTerrainGenerator.cs](Assets/Scripts/ProceduralTerrain/ProceduralTerrainGenerator.cs) | Chunk-based terrain, noise generation |
+| [CityManager.cs](Assets/Scripts/ProceduralTerrain/Cities/CityManager.cs) | Settlement generation, road networks |
+| [tools/auto_setup_unity.py](tools/auto_setup_unity.py) | CLI project setup without Unity Editor |</content>
 <parameter name="filePath">/home/luann/Documentos/GitHub/invisiblescars/.github/copilot-instructions.md
