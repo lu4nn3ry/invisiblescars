@@ -12,6 +12,12 @@ EditorBuildSettings:
     path: Assets/Scenes/CharacterSelect.unity
     guid: cb9ec94e0bf57ea72fcc279e20022045
   - enabled: 1
+    path: Assets/Scenes/EllysaModeSelect.unity
+    guid: 65135fee6dcd44859574e2c0c14473d3
+  - enabled: 1
     path: Assets/Scenes/GameScene.unity
     guid: 2cda990e2423bbf4594d915f9bf2c7bd
+  - enabled: 1
+    path: Assets/Scenes/start3d.unity
+    guid: 822dec691fdb4165b16eb48da2128a97
   m_configObjects: {}

@@ -123,7 +123,7 @@ public class CharacterSelectManager : MonoBehaviour
         CreateCharacterCard(charContainer, "ELLYSA", 
             "IA adaptativa que molda a narrativa baseada em suas escolhas",
             new Color(1f, 0.078f, 0.576f, 1f), // Pink #FF1493
-            "start3d", "ellysa");
+            "EllysaModeSelect", "ellysa");
     }
 
     private void CreateCharacterCard(GameObject parent, string charName, string description, Color accentColor, string sceneName, string characterId)

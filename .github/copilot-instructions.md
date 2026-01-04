@@ -1,4 +1,48 @@
 # InvisibleScars - AI Coding Agent Instructions
+Use only CLI commands and code relevant to the InvisibleScars project without need a Unity Editor.
+
+Toda vez que puder migre ate ficar com  essa estrutura base de pastas e arquivos:
+Assets/Scripts/
+├── _Bootstrap/                      # Inicialização do jogo
+│   └── GameBootstrapper.cs          # Ponto de entrada único
+│
+├── Services/                        # Serviços globais (Singletons organizados)
+│   ├── ServiceLocator.cs            # Registro central de serviços
+│   ├── SaveService.cs               # Persistência
+│   ├── AudioService.cs              # Áudio centralizado
+│   └── SceneService.cs              # Transições de cena
+│
+├── Features/                        # Agrupado por funcionalidade
+│   ├── Dialogue/
+│   │   ├── DialogueController.cs    # Lógica de fluxo
+│   │   ├── DialogueUI.cs            # Apenas renderização
+│   │   └── DialogueData.cs          # ScriptableObject
+│   │
+│   ├── Terrain/
+│   │   ├── TerrainGenerator.cs      # Apenas geração de altura
+│   │   ├── TerrainMesher.cs         # Apenas criação de mesh
+│   │   ├── TerrainDecorator.cs      # Apenas decorações
+│   │   └── ChunkManager.cs          # Apenas gerenciamento de chunks
+│   │
+│   ├── Character/
+│   │   ├── CharacterController.cs
+│   │   ├── CharacterData.cs
+│   │   └── CharacterSelect/
+│   │
+│   └── Combat/                      # (Colossus, etc)
+│       ├── ColossusController.cs
+│       └── WeakPointSystem.cs
+│
+├── Shared/                          # Utilitários reutilizáveis
+│   ├── Extensions/
+│   ├── Events/                      # Sistema de eventos
+│   └── Utils/
+│
+└── Data/                            # ScriptableObjects e configs
+    ├── Characters/
+    ├── Dialogues/
+    └── Settings/
+
 
 ## Project Overview
 InvisibleScars is a visual novel game converted from Ren'Py to Unity 2022.3, featuring branching narratives with character perspectives (Mia/Fernando) and adaptive AI (Ellysa) that modifies story based on player history. The game explores psychological themes through cumulative decision-making across playthroughs.
