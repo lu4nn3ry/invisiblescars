@@ -41,6 +41,7 @@ Assets/Scripts/
 │   ├── ShopUI.cs                                    # Shop interface with buy/sell
 │   ├── MinecraftInventoryUI.cs                      # Minecraft-style grid inventory (9x4)
 │   ├── GTAMinimapUI.cs                              # GTA SA-style circular minimap
+│   ├── MobileTouchControls.cs                       # Virtual joystick + action buttons
 │   └── GameUISetup.cs                               # Auto-setup for inventory + minimap
 ├── ProceduralTerrain/                               # 3D world generation
 │   ├── Biomes/ (BiomeManager, BiomeTypes - 20+ biomes)
@@ -129,6 +130,11 @@ GTAMinimapUI.Instance.ZoomIn();  // +/- keys
 python3 tools/auto_setup_unity.py    # Full setup: converts story, creates assets/scenes
 python3 tools/convert_story.py       # Ren'Py .rpy → JSON in StoryData/Converted/
 ./tools/build_linux.sh               # Linux build via Unity batch mode
+./tools/build_android.sh             # Android APK/AAB build (menu interativo)
+./tools/build_android.sh --dev       # Build APK desenvolvimento
+./tools/build_android.sh --release   # Build APK release
+./tools/build_android.sh --aab       # Build AAB (Google Play)
+./tools/build_android.sh --install   # Instalar APK no dispositivo
 ```
 
 ### Unity Editor

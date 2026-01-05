@@ -53,6 +53,7 @@ public class Start3DProceduralSetup : MonoBehaviour
     [Header("UI Systems")]
     public bool createMinimapUI = true;
     public bool createInventoryUI = true;
+    public bool createTouchControls = true;
     
     [Header("Terrain Settings")]
     public int worldSeed = 12345;
@@ -898,6 +899,32 @@ public class Start3DProceduralSetup : MonoBehaviour
                 inventoryUI = inventoryObj.AddComponent<MinecraftInventoryUI>();
                 
                 Debug.Log("🎒 Minecraft-style Inventory created (Press 'I' to open)");
+            }
+        }
+        
+        // Create Mobile Touch Controls
+        if (createTouchControls)
+        {
+            MobileTouchControls touchControls = FindObjectOfType<MobileTouchControls>();
+            if (touchControls == null)
+            {
+                bool isMobile = Application.platform == RuntimePlatform.Android ||
+                               Application.platform == RuntimePlatform.IPhonePlayer;
+                
+                // Create touch controls (visible only on mobile by default)
+                GameObject touchObj = new GameObject("MobileTouchControls");
+                touchControls = touchObj.AddComponent<MobileTouchControls>();
+                touchControls.enableTouchControls = true;
+                touchControls.showOnDesktop = false; // Only show on mobile
+                
+                if (isMobile)
+                {
+                    Debug.Log("📱 Mobile Touch Controls created (joystick + buttons)");
+                }
+                else
+                {
+                    Debug.Log("📱 Mobile Touch Controls ready (hidden on desktop)");
+                }
             }
         }
         
