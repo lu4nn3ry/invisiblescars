@@ -5,6 +5,7 @@ using ProceduralWorld.Structures;
 using ProceduralWorld.Buildings;
 using ProceduralWorld.Cities;
 using ProceduralWorld.Core;
+using ProceduralWorld.NPCs;
 
 /// <summary>
 /// Sets up the Start3D scene with procedural terrain and player
@@ -25,9 +26,14 @@ public class Start3DProceduralSetup : MonoBehaviour
     public bool enableStructures = true;
     public bool enableCities = true;
     public bool enableStarterVillage = true;
+    public bool enableNPCs = true;
     
     [Header("Spawn Settings")]
     public Vector3 playerSpawnPosition = new Vector3(0, 25, 0);
+    public bool spawnColossus = true;
+    public Vector3 colossusOffset = new Vector3(30, 0, 15);
+    public bool spawnCollectibles = true;
+    public int collectiblesCount = 10;
     
     [Header("Terrain Settings")]
     public int worldSeed = 12345;
@@ -47,6 +53,7 @@ public class Start3DProceduralSetup : MonoBehaviour
     private StarterVillageGenerator villageGenerator;
     private SpawnMarker spawnMarker;
     private DynamicSettlementGenerator dynamicSettlements;
+    private NPCGenerator npcGenerator;
     
     void Awake()
     {
@@ -92,6 +99,18 @@ public class Start3DProceduralSetup : MonoBehaviour
             {
                 terrain.player = playerObject.transform;
             }
+        }
+        
+        // Spawn colossus
+        if (spawnColossus)
+        {
+            SpawnColossus();
+        }
+        
+        // Spawn collectibles
+        if (spawnCollectibles)
+        {
+            SpawnCollectibles();
         }
         
         Debug.Log("✅ Scene setup complete!");
@@ -196,6 +215,31 @@ public class Start3DProceduralSetup : MonoBehaviour
         dynamicSettlements.generationRadius = 150f;  // Gera vilas a 150m do player
         dynamicSettlements.checkInterval = 2f;       // Checa a cada 2 segundos
         Debug.Log("🏘️ DynamicSettlementGenerator initialized - vilas aparecem conforme explora");
+        
+        // NPC Generator - Gera NPCs nas casas e edifícios
+        if (enableNPCs)
+        {
+            npcGenerator = FindObjectOfType<NPCGenerator>();
+            if (npcGenerator == null)
+            {
+                GameObject npcObj = new GameObject("NPCGenerator");
+                npcGenerator = npcObj.AddComponent<NPCGenerator>();
+            }
+            npcGenerator.worldSeed = worldSeed;
+            npcGenerator.autoGenerateNPCs = true;
+            npcGenerator.generationRadius = 100f;
+            npcGenerator.showDebug = true;
+            Debug.Log("👥 NPCGenerator initialized - NPCs serão gerados nas casas");
+            
+            // NPC Interaction UI
+            NPCInteractionUI interactionUI = FindObjectOfType<NPCInteractionUI>();
+            if (interactionUI == null)
+            {
+                GameObject uiObj = new GameObject("NPCInteractionUI");
+                uiObj.AddComponent<NPCInteractionUI>();
+            }
+            Debug.Log("💬 NPCInteractionUI initialized - UI de interação com NPCs");
+        }
     }
     
     void SetupLighting()
@@ -385,6 +429,90 @@ public class Start3DProceduralSetup : MonoBehaviour
         ellysa.glowColor = new Color(1f, 0.4f, 0.8f);           // Glow
         
         Debug.Log("💖 Ellysa criada e configurada - olhando para a vila");
+    }
+    
+    void SpawnColossus()
+    {
+        GameObject colossusObj = new GameObject("Colossus");
+        Vector3 spawnPos = playerSpawnPosition + colossusOffset;
+        
+        // Spawn no chão - raycast para encontrar altura do terreno
+        RaycastHit hit;
+        if (Physics.Raycast(spawnPos + Vector3.up * 100f, Vector3.down, out hit, 200f))
+        {
+            spawnPos.y = hit.point.y + 1f;
+        }
+        else
+        {
+            spawnPos.y = playerSpawnPosition.y;
+        }
+        
+        colossusObj.transform.position = spawnPos;
+        
+        ColossusEnemy colossus = colossusObj.AddComponent<ColossusEnemy>();
+        colossus.scale = 10f;
+        colossus.patrolRadius = 30f;
+        colossus.moveSpeed = 2f;
+        colossus.isHostile = true; // Ataca NPCs e player
+        colossus.createDefaultModel = true;
+        colossus.maxHealth = 500f;
+        colossus.currentHealth = 500f;
+        
+        // Add collider
+        CapsuleCollider col = colossusObj.AddComponent<CapsuleCollider>();
+        col.height = 20f;
+        col.radius = 3f;
+        col.center = new Vector3(0, 10f, 0);
+        
+        Debug.Log($"⚔️ Colossus spawned at {spawnPos}");
+    }
+    
+    void SpawnCollectibles()
+    {
+        for (int i = 0; i < collectiblesCount; i++)
+        {
+            GameObject itemObj = new GameObject($"Collectible_{i}");
+            
+            // Random position around player
+            Vector2 randomCircle = Random.insideUnitCircle * 15f;
+            Vector3 spawnPos = playerSpawnPosition + new Vector3(randomCircle.x, 1f, randomCircle.y);
+            itemObj.transform.position = spawnPos;
+            
+            CollectibleItem item = itemObj.AddComponent<CollectibleItem>();
+            
+            // Random item type
+            int typeRoll = Random.Range(0, 3);
+            switch (typeRoll)
+            {
+                case 0:
+                    item.itemType = CollectibleItem.CollectibleType.Resource;
+                    item.itemName = "Recurso";
+                    item.itemColor = Color.yellow;
+                    break;
+                case 1:
+                    item.itemType = CollectibleItem.CollectibleType.Ammo;
+                    item.itemName = "Munição";
+                    item.itemColor = Color.green;
+                    item.value = 10;
+                    break;
+                case 2:
+                    item.itemType = CollectibleItem.CollectibleType.Health;
+                    item.itemName = "Vida";
+                    item.itemColor = Color.red;
+                    break;
+            }
+            
+            item.createVisual = true;
+            
+            // Add collider
+            SphereCollider col = itemObj.AddComponent<SphereCollider>();
+            col.radius = 0.5f;
+            col.isTrigger = true;
+            
+            itemObj.tag = "Collectible";
+        }
+        
+        Debug.Log($"✨ {collectiblesCount} coletáveis spawned");
     }
     
     [ContextMenu("Randomize Seed")]

@@ -10,6 +10,9 @@ Unity 2022.3 visual novel + procedural 3D world. Two systems: **Visual Novel** (
 - `GameStats.Instance` - Runtime stats (relationshipLevel, freedomMeter, loopCount, 20+ tracked vars)
 - `DialogueManager.Instance` - Dialogue UI with typewriter effect
 - `BiomeManager.Instance`, `ClimateManager.Instance`, `CityManager.Instance` - Procedural world systems
+- `PlayerInventory.Instance` - Player items, equipment, gold
+- `MinecraftInventoryUI.Instance` - Minecraft-style inventory grid UI
+- `GTAMinimapUI.Instance` - GTA SA-style circular minimap
 
 ### Data Flow
 ```
@@ -23,12 +26,29 @@ SaveData ←→ SaveSystem ←→ GameStats (runtime sync)
 Assets/Scripts/
 ├── DialogueManager.cs, SaveSystem.cs, GameStats.cs  # Core systems
 ├── DialogueData.cs                                   # ScriptableObject: dialogueLines, choices
+├── AI/                                              # LLM Integration
+│   └── OllamaClient.cs                              # Ollama gemma3:1b for NPC dialogues
+├── Inventory/                                       # Item/inventory system
+│   ├── InventorySystem.cs                           # Player inventory + equipment
+│   └── ItemDatabase.cs                              # All items (weapons, armor, potions, clues)
+├── NPCs/                                            # NPC Shopkeepers
+│   ├── NPCShopkeeper.cs                             # Base shopkeeper with LLM dialogues
+│   ├── SpecializedShopkeepers.cs                    # Blacksmith, Armorer, Tailor, Alchemist, Informant
+│   └── NPCShopSpawner.cs                            # Spawns NPCs in settlements
+├── Player/
+│   └── PlayerNPCInteraction.cs                      # Player-NPC interaction system
+├── UI/
+│   ├── ShopUI.cs                                    # Shop interface with buy/sell
+│   ├── MinecraftInventoryUI.cs                      # Minecraft-style grid inventory (9x4)
+│   ├── GTAMinimapUI.cs                              # GTA SA-style circular minimap
+│   └── GameUISetup.cs                               # Auto-setup for inventory + minimap
 ├── ProceduralTerrain/                               # 3D world generation
 │   ├── Biomes/ (BiomeManager, BiomeTypes - 20+ biomes)
 │   ├── Climate/ (ClimateManager - weather, day/night, seasons)
 │   ├── Cities/ (CityManager - settlements, roads)
 │   ├── Buildings/ (BuildingGenerator - 40+ types)
-│   └── Structures/ (StructureGenerator - trees, rocks, 25+ types)
+│   ├── Structures/ (StructureGenerator - trees, rocks, 25+ types)
+│   └── ColossusEnemy.cs                             # Giant enemy boss
 └── ProceduralTerrainGenerator.cs                    # Chunk-based terrain with noise
 ```
 
@@ -59,6 +79,49 @@ WeatherType weather = ClimateManager.Instance.currentWeather;
 CityManager.Instance.GenerateWorld();  // Generates all settlements + roads
 ```
 
+### NPC Shop System (LLM Dialogues)
+```csharp
+// Requires: ollama pull gemma3:1b && ollama serve
+// NPCs auto-spawn in settlements with LLM-generated dialogues
+
+// Manual NPC interaction
+NPCShopkeeper npc = NPCShopSpawner.Instance.GetNearestNPC(position, 5f);
+npc.Interact();  // Opens shop UI
+
+// Buy/Sell items
+npc.TryBuyItem(itemData);  // Checks gold, generates dialogue
+npc.TrySellItem(itemData);
+
+// Ask for gossip/quests
+npc.AskForGossip();  // LLM generates rumors/clues
+npc.AskForQuest();
+
+// Inventory management
+PlayerInventory.Instance.AddItem(item, 1);
+PlayerInventory.Instance.SpendGold(100);
+PlayerInventory.Instance.EquipItem(weapon);
+```
+
+### UI Systems (Inventory & Minimap)
+```csharp
+// Minecraft-style Inventory (Press I to toggle)
+MinecraftInventoryUI.Instance.OpenInventory();
+MinecraftInventoryUI.Instance.RefreshInventory();
+MinecraftInventoryUI.Instance.SelectHotbarSlot(0);  // 1-9 keys
+InventoryItem item = MinecraftInventoryUI.Instance.GetSelectedHotbarItem();
+
+// GTA SA-style Minimap (always visible)
+GTAMinimapUI.Instance.SetPlayer(playerTransform);
+GTAMinimapUI.Instance.SetColossusTarget(colossusTransform);
+GTAMinimapUI.Instance.TrackObject(npc.transform, Color.green, IconShape.Circle);
+GTAMinimapUI.Instance.SetLocationName("DARK FOREST");
+GTAMinimapUI.Instance.UpdateHealthBar(0.75f);  // 75% health
+GTAMinimapUI.Instance.ZoomIn();  // +/- keys
+
+// Quick setup (add GameUISetup to scene)
+// Automatically creates inventory + minimap and finds player/colossus
+```
+
 ## Development Workflows
 
 ### CLI Commands (No Unity Editor Required)
@@ -76,7 +139,9 @@ python3 tools/convert_story.py       # Ren'Py .rpy → JSON in StoryData/Convert
 - **Language**: Narrative in Portuguese, code comments in English
 - **Character Colors**: Mia=#8A2BE2 (purple), Fernando=#00BFFF (blue), Ellysa=#FF1493 (pink)
 - **Audio Paths**: `Resources/Audio/Music/`, `Resources/Audio/UI/` for `Resources.Load<AudioClip>()`
-- **Namespaces**: `ProceduralWorld.Biomes`, `ProceduralWorld.Cities`, `ProceduralWorld.Buildings`
+- **Namespaces**: `ProceduralWorld.Biomes`, `ProceduralWorld.Cities`, `ProceduralWorld.Buildings`, `InvisibleScars.AI`, `InvisibleScars.NPCs`, `InvisibleScars.Inventory`, `InvisibleScars.UI`
+- **NPC Shop Types**: `Weapons`, `Armor`, `Clothing`, `Potions`, `Clues`, `General`, `Magic`, `Food`
+- **Item Rarities**: `Common` (white), `Uncommon` (green), `Rare` (blue), `Epic` (purple), `Legendary` (gold)
 
 ## Common Pitfalls
 - **Meta files**: Always create `.meta` for new scripts (use GUID generator or let Unity create)

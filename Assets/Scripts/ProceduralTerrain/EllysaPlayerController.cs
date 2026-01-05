@@ -1,5 +1,9 @@
 using UnityEngine;
 using System.Collections.Generic;
+using ProceduralWorld.NPCs;
+using InvisibleScars.NPCs;
+using InvisibleScars.UI;
+using InvisibleScars.Inventory;
 
 /// <summary>
 /// Ellysa Character Controller - IA assistente no mundo 3D
@@ -47,8 +51,13 @@ public class EllysaPlayerController : MonoBehaviour
     
     [Header("Interaction")]
     public float interactionRadius = 3f;
+    public float collectRadius = 2f;
     public KeyCode interactKey = KeyCode.E;
     public KeyCode emoteKey = KeyCode.Q;
+    
+    [Header("Player Stats")]
+    public float maxHealth = 100f;
+    public float currentHealth = 100f;
     
     [Header("Controls")]
     public KeyCode runKey = KeyCode.LeftShift;
@@ -102,6 +111,15 @@ public class EllysaPlayerController : MonoBehaviour
     // Interaction
     private GameObject nearestInteractable;
     private bool canInteract;
+    private NPCController nearestNPC;
+    private NPCShopkeeper nearestShopkeeper;
+    
+    // Inventory
+    private int resourceCount = 0;
+    private int ammoCount = 0;
+    
+    // Weapon
+    private WeaponController weapon;
     
     void Awake()
     {
@@ -131,6 +149,9 @@ public class EllysaPlayerController : MonoBehaviour
             waterLevel = terrain.waterLevel;
         
         nextBlinkTime = Time.time + Random.Range(2f, 5f);
+        
+        // Add weapon
+        weapon = gameObject.AddComponent<WeaponController>();
     }
     
     void CreateEllysaModel()
@@ -163,39 +184,131 @@ public class EllysaPlayerController : MonoBehaviour
         CreatePart("SkirtInner", skirt, new Vector3(0, -0.05f, 0), new Vector3(0.5f, 0.2f, 0.35f), darkMat);
         
         // === HEAD ===
-        head = CreatePart("Head", playerModel, new Vector3(0, 1.72f, 0), new Vector3(0.36f, 0.4f, 0.35f), skinMat).transform;
+        // Cabeça menor em Z para não cobrir o rosto
+        head = CreatePart("Head", playerModel, new Vector3(0, 1.72f, 0), new Vector3(0.36f, 0.4f, 0.28f), skinMat).transform;
         
-        // Face details
-        CreatePart("Nose", head, new Vector3(0, -0.02f, 0.17f), new Vector3(0.04f, 0.06f, 0.04f), skinMat);
-        CreatePart("Cheeks", head, new Vector3(-0.11f, -0.05f, 0.12f), new Vector3(0.06f, 0.04f, 0.02f), 
-            CreateMat(new Color(1f, 0.7f, 0.75f), 0.2f)); // Blush
-        CreatePart("Cheeks", head, new Vector3(0.11f, -0.05f, 0.12f), new Vector3(0.06f, 0.04f, 0.02f), 
-            CreateMat(new Color(1f, 0.7f, 0.75f), 0.2f));
+        // Face plate (base do rosto - fica na frente da cabeça)
+        CreatePart("FacePlate", head, new Vector3(0, 0, 0.12f), new Vector3(0.34f, 0.38f, 0.08f), skinMat);
         
-        // Lips
-        CreatePart("Lips", head, new Vector3(0, -0.1f, 0.16f), new Vector3(0.08f, 0.02f, 0.02f), 
-            CreateMat(new Color(1f, 0.5f, 0.6f), 0.5f));
+        // Face structure
+        CreatePart("Forehead", head, new Vector3(0, 0.12f, 0.16f), new Vector3(0.30f, 0.1f, 0.05f), skinMat);
+        CreatePart("Chin", head, new Vector3(0, -0.18f, 0.14f), new Vector3(0.14f, 0.08f, 0.08f), skinMat);
+        CreatePart("Jaw", head, new Vector3(0, -0.12f, 0.1f), new Vector3(0.28f, 0.1f, 0.15f), skinMat);
         
-        // === EYES ===
-        // Eye whites
-        CreatePart("EyeWhiteL", head, new Vector3(-0.08f, 0.03f, 0.15f), new Vector3(0.08f, 0.09f, 0.03f), whiteMat);
-        CreatePart("EyeWhiteR", head, new Vector3(0.08f, 0.03f, 0.15f), new Vector3(0.08f, 0.09f, 0.03f), whiteMat);
+        // Ears
+        Material earMat = CreateMat(new Color(skinColor.r * 0.95f, skinColor.g * 0.9f, skinColor.b * 0.9f), 0.3f);
+        CreatePart("EarL", head, new Vector3(-0.19f, 0.02f, 0), new Vector3(0.04f, 0.1f, 0.06f), earMat);
+        CreatePart("EarR", head, new Vector3(0.19f, 0.02f, 0), new Vector3(0.04f, 0.1f, 0.06f), earMat);
+        CreatePart("EarLobeL", head, new Vector3(-0.19f, -0.03f, 0.01f), new Vector3(0.03f, 0.04f, 0.04f), earMat);
+        CreatePart("EarLobeR", head, new Vector3(0.19f, -0.03f, 0.01f), new Vector3(0.03f, 0.04f, 0.04f), earMat);
         
-        // Irises (emissive)
-        leftEye = CreatePart("EyeL", head, new Vector3(-0.08f, 0.03f, 0.165f), new Vector3(0.055f, 0.07f, 0.02f), eyeMat).transform;
-        rightEye = CreatePart("EyeR", head, new Vector3(0.08f, 0.03f, 0.165f), new Vector3(0.055f, 0.07f, 0.02f), eyeMat).transform;
+        // Earrings (glowing)
+        CreatePart("EarringL", head, new Vector3(-0.20f, -0.05f, 0.01f), new Vector3(0.025f, 0.025f, 0.025f), glowMat);
+        CreatePart("EarringR", head, new Vector3(0.20f, -0.05f, 0.01f), new Vector3(0.025f, 0.025f, 0.025f), glowMat);
         
-        // Pupils
-        CreatePart("PupilL", leftEye, new Vector3(0, 0, 0.01f), new Vector3(0.5f, 0.55f, 0.5f), darkMat);
-        CreatePart("PupilR", rightEye, new Vector3(0, 0, 0.01f), new Vector3(0.5f, 0.55f, 0.5f), darkMat);
+        // Nose (mais à frente)
+        CreatePart("NoseBridge", head, new Vector3(0, 0.02f, 0.19f), new Vector3(0.035f, 0.08f, 0.04f), skinMat);
+        CreatePart("NoseTip", head, new Vector3(0, -0.03f, 0.21f), new Vector3(0.05f, 0.045f, 0.04f), skinMat);
+        CreatePart("NostrilL", head, new Vector3(-0.018f, -0.045f, 0.20f), new Vector3(0.022f, 0.018f, 0.02f), 
+            CreateMat(skinColor * 0.85f, 0.2f));
+        CreatePart("NostrilR", head, new Vector3(0.018f, -0.045f, 0.20f), new Vector3(0.022f, 0.018f, 0.02f), 
+            CreateMat(skinColor * 0.85f, 0.2f));
         
-        // Eye highlights
-        CreatePart("HighlightL", leftEye, new Vector3(0.012f, 0.015f, 0.015f), new Vector3(0.25f, 0.25f, 0.2f), whiteMat);
-        CreatePart("HighlightR", rightEye, new Vector3(0.012f, 0.015f, 0.015f), new Vector3(0.25f, 0.25f, 0.2f), whiteMat);
+        // Cheeks (blush - mais visíveis)
+        Material blushMat = CreateMat(new Color(1f, 0.7f, 0.75f), 0.2f);
+        CreatePart("CheekL", head, new Vector3(-0.10f, -0.04f, 0.15f), new Vector3(0.08f, 0.06f, 0.04f), blushMat);
+        CreatePart("CheekR", head, new Vector3(0.10f, -0.04f, 0.15f), new Vector3(0.08f, 0.06f, 0.04f), blushMat);
         
-        // Eyelids
-        leftEyelid = CreatePart("EyelidL", head, new Vector3(-0.08f, 0.08f, 0.155f), new Vector3(0.09f, 0.02f, 0.04f), skinMat).transform;
-        rightEyelid = CreatePart("EyelidR", head, new Vector3(0.08f, 0.08f, 0.155f), new Vector3(0.09f, 0.02f, 0.04f), skinMat).transform;
+        // Mouth area
+        CreatePart("PhiltrumArea", head, new Vector3(0, -0.065f, 0.19f), new Vector3(0.04f, 0.03f, 0.02f), skinMat);
+        
+        // Lips (mais à frente e visíveis)
+        Material lipMat = CreateMat(new Color(1f, 0.5f, 0.6f), 0.6f);
+        CreatePart("UpperLip", head, new Vector3(0, -0.085f, 0.195f), new Vector3(0.08f, 0.022f, 0.03f), lipMat);
+        CreatePart("LowerLip", head, new Vector3(0, -0.105f, 0.19f), new Vector3(0.075f, 0.025f, 0.03f), lipMat);
+        CreatePart("LipCornerL", head, new Vector3(-0.038f, -0.093f, 0.185f), new Vector3(0.018f, 0.015f, 0.018f), lipMat);
+        CreatePart("LipCornerR", head, new Vector3(0.038f, -0.093f, 0.185f), new Vector3(0.018f, 0.015f, 0.018f), lipMat);
+        
+        // Mouth line (subtle)
+        CreatePart("MouthLine", head, new Vector3(0, -0.095f, 0.20f), new Vector3(0.055f, 0.004f, 0.01f), 
+            CreateMat(new Color(0.8f, 0.4f, 0.5f), 0.3f));
+        
+        // === EYEBROWS === (mais à frente)
+        Material browMat = CreateMat(hairColor * 0.7f, 0.3f);
+        CreatePart("EyebrowL", head, new Vector3(-0.08f, 0.10f, 0.185f), new Vector3(0.075f, 0.018f, 0.025f), browMat);
+        CreatePart("EyebrowR", head, new Vector3(0.08f, 0.10f, 0.185f), new Vector3(0.075f, 0.018f, 0.025f), browMat);
+        CreatePart("EyebrowInnerL", head, new Vector3(-0.05f, 0.098f, 0.188f), new Vector3(0.028f, 0.015f, 0.018f), browMat);
+        CreatePart("EyebrowInnerR", head, new Vector3(0.05f, 0.098f, 0.188f), new Vector3(0.028f, 0.015f, 0.018f), browMat);
+        CreatePart("EyebrowOuterL", head, new Vector3(-0.115f, 0.095f, 0.18f), new Vector3(0.025f, 0.012f, 0.018f), browMat);
+        CreatePart("EyebrowOuterR", head, new Vector3(0.115f, 0.095f, 0.18f), new Vector3(0.025f, 0.012f, 0.018f), browMat);
+        
+        // === EYES === (muito mais à frente)
+        // Eye sockets (subtle depth)
+        CreatePart("EyeSocketL", head, new Vector3(-0.08f, 0.03f, 0.155f), new Vector3(0.11f, 0.12f, 0.04f), 
+            CreateMat(skinColor * 0.92f, 0.2f));
+        CreatePart("EyeSocketR", head, new Vector3(0.08f, 0.03f, 0.155f), new Vector3(0.11f, 0.12f, 0.04f), 
+            CreateMat(skinColor * 0.92f, 0.2f));
+        
+        // Eye whites (maiores e mais à frente)
+        CreatePart("EyeWhiteL", head, new Vector3(-0.08f, 0.03f, 0.18f), new Vector3(0.09f, 0.10f, 0.04f), whiteMat);
+        CreatePart("EyeWhiteR", head, new Vector3(0.08f, 0.03f, 0.18f), new Vector3(0.09f, 0.10f, 0.04f), whiteMat);
+        
+        // Irises (emissive - maiores e mais à frente)
+        leftEye = CreatePart("EyeL", head, new Vector3(-0.08f, 0.03f, 0.20f), new Vector3(0.06f, 0.08f, 0.025f), eyeMat).transform;
+        rightEye = CreatePart("EyeR", head, new Vector3(0.08f, 0.03f, 0.20f), new Vector3(0.06f, 0.08f, 0.025f), eyeMat).transform;
+        
+        // Iris detail rings
+        CreatePart("IrisRingL", leftEye, new Vector3(0, 0, 0.008f), new Vector3(0.85f, 0.85f, 0.5f), 
+            CreateEmissiveMat(eyeColor * 1.3f, 0.8f));
+        CreatePart("IrisRingR", rightEye, new Vector3(0, 0, 0.008f), new Vector3(0.85f, 0.85f, 0.5f), 
+            CreateEmissiveMat(eyeColor * 1.3f, 0.8f));
+        
+        // Pupils (maiores)
+        CreatePart("PupilL", leftEye, new Vector3(0, 0, 0.012f), new Vector3(0.45f, 0.5f, 0.5f), darkMat);
+        CreatePart("PupilR", rightEye, new Vector3(0, 0, 0.012f), new Vector3(0.45f, 0.5f, 0.5f), darkMat);
+        
+        // Eye highlights (múltiplos para realismo - mais à frente)
+        CreatePart("HighlightL1", leftEye, new Vector3(0.012f, 0.018f, 0.018f), new Vector3(0.28f, 0.28f, 0.2f), whiteMat);
+        CreatePart("HighlightR1", rightEye, new Vector3(0.012f, 0.018f, 0.018f), new Vector3(0.28f, 0.28f, 0.2f), whiteMat);
+        CreatePart("HighlightL2", leftEye, new Vector3(-0.01f, -0.012f, 0.018f), new Vector3(0.15f, 0.15f, 0.15f), whiteMat);
+        CreatePart("HighlightR2", rightEye, new Vector3(-0.01f, -0.012f, 0.018f), new Vector3(0.15f, 0.15f, 0.15f), whiteMat);
+        
+        // Eyelids (mais à frente)
+        leftEyelid = CreatePart("EyelidL", head, new Vector3(-0.08f, 0.085f, 0.19f), new Vector3(0.10f, 0.025f, 0.05f), skinMat).transform;
+        rightEyelid = CreatePart("EyelidR", head, new Vector3(0.08f, 0.085f, 0.19f), new Vector3(0.10f, 0.025f, 0.05f), skinMat).transform;
+        
+        // Lower eyelids
+        CreatePart("LowerEyelidL", head, new Vector3(-0.08f, -0.02f, 0.185f), new Vector3(0.095f, 0.018f, 0.04f), skinMat);
+        CreatePart("LowerEyelidR", head, new Vector3(0.08f, -0.02f, 0.185f), new Vector3(0.095f, 0.018f, 0.04f), skinMat);
+        
+        // Eyelashes (upper - mais visíveis)
+        Material lashMat = CreateMat(new Color(0.1f, 0.05f, 0.1f), 0.2f);
+        CreatePart("LashUpperL", head, new Vector3(-0.08f, 0.08f, 0.205f), new Vector3(0.095f, 0.015f, 0.02f), lashMat);
+        CreatePart("LashUpperR", head, new Vector3(0.08f, 0.08f, 0.205f), new Vector3(0.095f, 0.015f, 0.02f), lashMat);
+        
+        // Individual upper lash strands (mais visíveis)
+        for (int i = 0; i < 5; i++)
+        {
+            float xOffset = -0.035f + i * 0.0175f;
+            float angle = -20f + i * 10f;
+            GameObject lashL = CreatePart($"LashStrandL{i}", head, 
+                new Vector3(-0.08f + xOffset, 0.085f, 0.21f), new Vector3(0.005f, 0.025f, 0.005f), lashMat);
+            lashL.transform.localRotation = Quaternion.Euler(angle, 0, -12);
+            
+            GameObject lashR = CreatePart($"LashStrandR{i}", head, 
+                new Vector3(0.08f - xOffset, 0.085f, 0.21f), new Vector3(0.005f, 0.025f, 0.005f), lashMat);
+            lashR.transform.localRotation = Quaternion.Euler(angle, 0, 12);
+        }
+        
+        // Lower lashes (subtle)
+        CreatePart("LashLowerL", head, new Vector3(-0.08f, -0.025f, 0.195f), new Vector3(0.07f, 0.01f, 0.012f), lashMat);
+        CreatePart("LashLowerR", head, new Vector3(0.08f, -0.025f, 0.195f), new Vector3(0.07f, 0.01f, 0.012f), lashMat);
+        
+        // Inner eye corners (tear ducts)
+        CreatePart("TearDuctL", head, new Vector3(-0.04f, 0.02f, 0.185f), new Vector3(0.018f, 0.022f, 0.018f), 
+            CreateMat(new Color(1f, 0.85f, 0.85f), 0.4f));
+        CreatePart("TearDuctR", head, new Vector3(0.04f, 0.02f, 0.185f), new Vector3(0.018f, 0.022f, 0.018f), 
+            CreateMat(new Color(1f, 0.85f, 0.85f), 0.4f));
         
         // === HAIR ===
         // Main hair volume
@@ -375,6 +488,7 @@ public class EllysaPlayerController : MonoBehaviour
         
         CheckSwimming();
         CheckInteraction();
+        CheckCollectibles();
         AnimateEllysa();
     }
     
@@ -405,6 +519,7 @@ public class EllysaPlayerController : MonoBehaviour
         
         lastMousePosition = Input.mousePosition;
         
+        // Controle de câmera - Mouse + Teclado
         if (Input.GetKey(KeyCode.RightArrow)) mouseX += 2f;
         if (Input.GetKey(KeyCode.LeftArrow)) mouseX -= 2f;
         if (Input.GetKey(KeyCode.UpArrow)) mouseY += 2f;
@@ -499,8 +614,30 @@ public class EllysaPlayerController : MonoBehaviour
     {
         Collider[] colliders = Physics.OverlapSphere(transform.position, interactionRadius);
         nearestInteractable = null;
+        nearestNPC = null;
+        nearestShopkeeper = null;
         canInteract = false;
         
+        // Verifica NPCs de loja próximos (prioridade)
+        if (NPCShopSpawner.Instance != null)
+        {
+            nearestShopkeeper = NPCShopSpawner.Instance.GetNearestNPC(transform.position, interactionRadius);
+            if (nearestShopkeeper != null)
+            {
+                canInteract = true;
+            }
+        }
+        
+        // Verifica NPCs genéricos
+        if (nearestShopkeeper == null && NPCGenerator.Instance != null)
+        {
+            nearestNPC = NPCGenerator.Instance.GetNearestNPC(transform.position, interactionRadius);
+            if (nearestNPC != null)
+            {
+                canInteract = true;
+            }
+        }
+
         foreach (var col in colliders)
         {
             if (col.CompareTag("Interactable"))
@@ -519,6 +656,20 @@ public class EllysaPlayerController : MonoBehaviour
     
     void Interact()
     {
+        // Prioridade para NPCs de loja
+        if (nearestShopkeeper != null)
+        {
+            InteractWithShopkeeper(nearestShopkeeper);
+            return;
+        }
+        
+        // Depois NPCs genéricos
+        if (nearestNPC != null)
+        {
+            InteractWithNPC(nearestNPC);
+            return;
+        }
+        
         if (nearestInteractable == null) return;
         
         // Trigger interaction animation
@@ -526,6 +677,83 @@ public class EllysaPlayerController : MonoBehaviour
         currentEmote = 1;
         
         Debug.Log($"💖 Ellysa interagiu com: {nearestInteractable.name}");
+    }
+    
+    void InteractWithShopkeeper(NPCShopkeeper shopkeeper)
+    {
+        // Abre a UI de loja
+        shopkeeper.Interact();
+        
+        if (ShopUI.Instance != null)
+        {
+            ShopUI.Instance.OpenShop(shopkeeper);
+        }
+        
+        // Animação de interação
+        emoteTimer = 1.5f;
+        currentEmote = 2;
+        
+        Debug.Log($"💖 Ellysa visita a loja de {shopkeeper.npcName}");
+    }
+    
+    void InteractWithNPC(NPCController npc)
+    {
+        // Inicia interação com o NPC
+        npc.StartInteraction(transform);
+        
+        // Animação de interação
+        emoteTimer = 1.5f;
+        currentEmote = 2;
+        
+        // Mostra UI de diálogo
+        if (NPCInteractionUI.Instance != null)
+        {
+            NPCInteractionUI.Instance.StartConversation(npc);
+        }
+        
+        // Log da interação
+        Debug.Log($"💖 Ellysa fala com {npc.data.displayName}");
+    }
+    
+    void CheckCollectibles()
+    {
+        Collider[] colliders = Physics.OverlapSphere(transform.position, collectRadius);
+        
+        foreach (var col in colliders)
+        {
+            // Check for CollectibleItem component directly instead of tag
+            CollectibleItem item = col.GetComponent<CollectibleItem>();
+            if (item != null)
+            {
+                CollectItem(item);
+            }
+        }
+    }
+    
+    void CollectItem(CollectibleItem item)
+    {
+        switch (item.itemType)
+        {
+            case CollectibleItem.CollectibleType.Resource:
+                resourceCount += item.value;
+                break;
+            case CollectibleItem.CollectibleType.Ammo:
+                ammoCount += item.value;
+                if (weapon != null)
+                {
+                    weapon.currentAmmo = Mathf.Min(weapon.currentAmmo + item.value, weapon.maxAmmo);
+                }
+                break;
+            case CollectibleItem.CollectibleType.Health:
+                // Could add health system here
+                break;
+        }
+        
+        item.Collect();
+        
+        // Play collect animation
+        emoteTimer = 0.5f;
+        currentEmote = 1;
     }
     
     void TriggerEmote()
@@ -708,13 +936,14 @@ public class EllysaPlayerController : MonoBehaviour
             
             if (leftEyelid != null && rightEyelid != null)
             {
-                float eyelidY = 0.08f - blinkAmount * 0.06f;
-                float eyelidScale = 0.02f + blinkAmount * 0.08f;
+                // Posições atualizadas para o novo rosto
+                float eyelidY = 0.085f - blinkAmount * 0.07f;
+                float eyelidScale = 0.025f + blinkAmount * 0.09f;
                 
-                leftEyelid.localPosition = new Vector3(-0.08f, eyelidY, 0.155f);
-                rightEyelid.localPosition = new Vector3(0.08f, eyelidY, 0.155f);
-                leftEyelid.localScale = new Vector3(0.09f, eyelidScale, 0.04f);
-                rightEyelid.localScale = new Vector3(0.09f, eyelidScale, 0.04f);
+                leftEyelid.localPosition = new Vector3(-0.08f, eyelidY, 0.19f);
+                rightEyelid.localPosition = new Vector3(0.08f, eyelidY, 0.19f);
+                leftEyelid.localScale = new Vector3(0.10f, eyelidScale, 0.05f);
+                rightEyelid.localScale = new Vector3(0.10f, eyelidScale, 0.05f);
             }
         }
     }
@@ -837,11 +1066,44 @@ public class EllysaPlayerController : MonoBehaviour
         style.normal.textColor = new Color(1, 1, 1, 0.8f);
         
         GUI.color = new Color(0, 0, 0, 0.4f);
-        GUI.Box(new Rect(8, Screen.height - 65, 220, 58), "");
+        GUI.Box(new Rect(8, Screen.height - 90, 300, 83), "");
         GUI.color = Color.white;
         
-        GUI.Label(new Rect(15, Screen.height - 60, 220, 60),
-            "WASD - Mover | Shift - Correr\nSpace - Pular | Q - Emote\nE - Interagir | TAB - Cursor | ESC - Menu", style);
+        GUI.Label(new Rect(15, Screen.height - 85, 300, 80),
+            "WASD - Mover | Shift - Correr\nSpace - Pular | Q - Emote\nE - Interagir | Mouse/Setas - Câmera\nMouse1/RCtrl - Atirar | R - Recarregar\nTAB - Cursor | ESC - Menu", style);
+        
+        // Health bar
+        GUI.color = new Color(0, 0, 0, 0.4f);
+        GUI.Box(new Rect(8, 50, 200, 60), "");
+        GUI.color = Color.white;
+        
+        style.fontSize = 14;
+        style.fontStyle = FontStyle.Bold;
+        GUI.Label(new Rect(15, 55, 190, 25), "💖 ELLYSA", style);
+        
+        // Health bar background
+        GUI.color = new Color(0.3f, 0, 0, 0.8f);
+        GUI.Box(new Rect(15, 80, 180, 20), "");
+        
+        // Health bar fill
+        float healthPercent = currentHealth / maxHealth;
+        GUI.color = healthPercent > 0.5f ? new Color(0.2f, 0.8f, 0.2f) : (healthPercent > 0.25f ? new Color(0.8f, 0.8f, 0.2f) : new Color(0.8f, 0.2f, 0.2f));
+        GUI.Box(new Rect(15, 80, 180 * healthPercent, 20), "");
+        
+        GUI.color = Color.white;
+        style.fontSize = 12;
+        style.alignment = TextAnchor.MiddleCenter;
+        GUI.Label(new Rect(15, 80, 180, 20), $"{Mathf.Ceil(currentHealth)}/{maxHealth} HP", style);
+        style.alignment = TextAnchor.UpperLeft;
+        
+        // Inventory display
+        GUI.color = new Color(0, 0, 0, 0.4f);
+        GUI.Box(new Rect(8, 115, 200, 45), "");
+        GUI.color = Color.white;
+        
+        style.fontSize = 12;
+        GUI.Label(new Rect(15, 120, 190, 40),
+            $"💎 Recursos: {resourceCount}\n💊 Munição: {ammoCount}", style);
         
         // Interaction prompt
         if (canInteract)
