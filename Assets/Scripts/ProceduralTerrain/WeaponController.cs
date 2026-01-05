@@ -22,6 +22,7 @@ public class WeaponController : MonoBehaviour
     public KeyCode reloadKey = KeyCode.R;
     public KeyCode zoomKey = KeyCode.Mouse1;
     public bool autoFire = false;
+    public bool isZoomedMobile = false; // For mobile touch controls
     
     [Header("Visual")]
     public bool createWeaponModel = true;
@@ -175,18 +176,15 @@ public class WeaponController : MonoBehaviour
             );
         }
         
-        // Zoom
-        if (Input.GetKey(zoomKey) && !isZoomed)
+        // Zoom - keyboard or mobile
+        bool wantsZoom = Input.GetKey(zoomKey) || isZoomedMobile;
+        if (wantsZoom && !isZoomed)
         {
             isZoomed = true;
-            if (playerCamera != null)
-                playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, zoomFOV, Time.deltaTime * 10f);
         }
-        else if (!Input.GetKey(zoomKey) && isZoomed)
+        else if (!wantsZoom && isZoomed)
         {
             isZoomed = false;
-            if (playerCamera != null)
-                playerCamera.fieldOfView = Mathf.Lerp(playerCamera.fieldOfView, normalFOV, Time.deltaTime * 10f);
         }
         
         // Apply zoom smoothly
@@ -313,7 +311,7 @@ public class WeaponController : MonoBehaviour
         Debug.Log($"🎯 Sniper disparou! Munição: {currentAmmo}/{maxAmmo}");
     }
     
-    void Reload()
+    public void Reload()
     {
         if (currentAmmo < maxAmmo)
         {

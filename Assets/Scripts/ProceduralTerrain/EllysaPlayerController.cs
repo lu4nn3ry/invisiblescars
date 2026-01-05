@@ -557,6 +557,21 @@ public class EllysaPlayerController : MonoBehaviour
                 weapon.TryShoot();
             }
         }
+        
+        // Zoom button (held for continuous zoom)
+        if (weapon != null)
+        {
+            weapon.isZoomedMobile = touchControls.ZoomHeld;
+        }
+        
+        // Reload button
+        if (touchControls.ReloadPressed)
+        {
+            if (weapon != null)
+            {
+                weapon.Reload();
+            }
+        }
     }
     
     void PerformInteraction()
