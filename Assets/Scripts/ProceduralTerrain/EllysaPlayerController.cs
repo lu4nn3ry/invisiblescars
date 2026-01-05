@@ -44,6 +44,11 @@ public class EllysaPlayerController : MonoBehaviour
     public Color ribbonColor = new Color(0.85f, 0.4f, 0.7f);       // Pink ribbon
     public bool createDefaultModel = true;
     
+    [Header("3D Model Settings")]
+    public string gltfModelPath = "Characters/Ellysa3D/scene";     // Path to GLTF model in Resources
+    public bool useGLTFModel = true;                                // Try to load GLTF model first
+    public GameObject externalModel;                                // Drag prefab here if available
+    
     [Header("Animation Settings")]
     public float breathingSpeed = 2f;
     public float breathingAmount = 0.02f;
@@ -188,6 +193,85 @@ public class EllysaPlayerController : MonoBehaviour
     }
     
     void CreateEllysaModel()
+    {
+        // Try to load external/prefab model first
+        if (externalModel != null)
+        {
+            GameObject model = Instantiate(externalModel, transform);
+            model.name = "EllysaModel";
+            model.transform.localPosition = Vector3.zero;
+            model.transform.localRotation = Quaternion.identity;
+            model.transform.localScale = Vector3.one;
+            playerModel = model.transform;
+            SetupLoadedModel();
+            Debug.Log("💖 Ellysa loaded from external prefab!");
+            return;
+        }
+        
+        // Try to load GLTF model from Resources
+        if (useGLTFModel)
+        {
+            GameObject gltfPrefab = Resources.Load<GameObject>(gltfModelPath);
+            if (gltfPrefab != null)
+            {
+                GameObject model = Instantiate(gltfPrefab, transform);
+                model.name = "EllysaModel";
+                model.transform.localPosition = new Vector3(0, 0, 0);
+                model.transform.localRotation = Quaternion.identity;
+                model.transform.localScale = Vector3.one * 1f; // Adjust scale as needed
+                playerModel = model.transform;
+                SetupLoadedModel();
+                Debug.Log("💖 Ellysa loaded from GLTF model!");
+                return;
+            }
+            else
+            {
+                Debug.LogWarning("GLTF model not found at: " + gltfModelPath + ", falling back to procedural model");
+            }
+        }
+        
+        // Fallback to procedural model
+        CreateProceduralModel();
+    }
+    
+    void SetupLoadedModel()
+    {
+        // Find body parts in loaded model for animation
+        head = playerModel.Find("Head") ?? playerModel.Find("head") ?? FindDeepChild(playerModel, "Head");
+        body = playerModel.Find("Body") ?? playerModel.Find("body") ?? FindDeepChild(playerModel, "Body");
+        
+        // Find hair parts
+        hairBack = FindDeepChild(playerModel, "Back_Hair") ?? FindDeepChild(playerModel, "Hair");
+        hairLeft = FindDeepChild(playerModel, "HairSideL") ?? FindDeepChild(playerModel, "Front_Hair");
+        hairRight = FindDeepChild(playerModel, "HairSideR");
+        
+        // Add glow light to loaded model
+        GameObject glowObj = new GameObject("EllysaGlow");
+        glowObj.transform.SetParent(playerModel);
+        glowObj.transform.localPosition = new Vector3(0, 1.1f, 0.2f);
+        ellysaGlow = glowObj.AddComponent<Light>();
+        ellysaGlow.type = LightType.Point;
+        ellysaGlow.color = glowColor;
+        ellysaGlow.intensity = 0.5f;
+        ellysaGlow.range = 3f;
+        
+        Debug.Log("💖 Model setup complete - head: " + (head != null) + ", body: " + (body != null));
+    }
+    
+    Transform FindDeepChild(Transform parent, string name)
+    {
+        foreach (Transform child in parent)
+        {
+            if (child.name.Contains(name))
+                return child;
+            Transform found = FindDeepChild(child, name);
+            if (found != null)
+                return found;
+        }
+        return null;
+    }
+    
+    void CreateProceduralModel()
     {
         playerModel = new GameObject("EllysaModel").transform;
         playerModel.SetParent(transform);

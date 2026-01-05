@@ -4,6 +4,10 @@
 TagManager:
   serializedVersion: 2
   tags:
+  - HorseCart
+  - CoconutTree
+  - Interactable
+  - Player
   - Animal
   - Collectible
   - NPC
