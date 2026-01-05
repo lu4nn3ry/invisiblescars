@@ -70,16 +70,16 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena1_mia"] = new StoryDataEntry
         {
             label = "cena1_mia",
-            background = "Backgrounds/bg_sunset_music_room",
+            background = "Images/bg_sunset_music_room",
             music = "bg_music_room",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"O som de um violão ecoa pelos corredores vazios da escola ao entardecer.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mia está sentada em uma sala de música abandonada, dedilhando uma melodia simples que ela compôs para Fernando.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"A luz alaranjada do sol poente atravessa as janelas empoeiradas, iluminando partículas de poeira que dançam no ar.", isNarrator = true },
-                new StoryDialogue { speaker = "Narrador", text = @"Fernando entra na sala, carregando uma pilha de livros de biologia e um caderno cheio de anotações.", isNarrator = true, sprite = "Characters/Fernando/fernando_neutral" },
-                new StoryDialogue { speaker = "Fernando", text = @"Você tá tocando aquela música de novo. Não cansa dela não?", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
-                new StoryDialogue { speaker = "Mia", text = @"É pra você. Como eu poderia cansar?", color = "#8A2BE2", sprite = "Characters/Mia/mia_neutral" },
+                new StoryDialogue { speaker = "Narrador", text = @"Fernando entra na sala, carregando uma pilha de livros de biologia e um caderno cheio de anotações.", isNarrator = true, sprite = "fernando" },
+                new StoryDialogue { speaker = "Fernando", text = @"Você tá tocando aquela música de novo. Não cansa dela não?", color = "#00BFFF", sprite = "fernando" },
+                new StoryDialogue { speaker = "Mia", text = @"É pra você. Como eu poderia cansar?", color = "#8A2BE2", sprite = "mia" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele ri, mas o som é cortado por um silêncio estranho. Mia sente um arrepio, como se já tivesse vivido essa cena antes.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Ela olha para Fernando, e por um instante, o rosto dele parece tremeluzir — não é uma ilusão de luz, mas algo mais profundo, como uma memória que não encaixa.", isNarrator = true },
             },
@@ -97,8 +97,8 @@ public class StoryDatabase : MonoBehaviour
             label = "cena1_mia_choice1",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Mia", text = @"Você tá bem? Parece... distante.", color = "#8A2BE2", sprite = "Characters/Mia/mia_neutral" },
-                new StoryDialogue { speaker = "Fernando", text = @"Eu? Tô ótimo. Só cansado, acho. Esses livros não se leem sozinhos.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Mia", text = @"Você tá bem? Parece... distante.", color = "#8A2BE2", sprite = "mia" },
+                new StoryDialogue { speaker = "Fernando", text = @"Eu? Tô ótimo. Só cansado, acho. Esses livros não se leem sozinhos.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele desvia o olhar, e Mia nota que suas mãos tremem ligeiramente ao ajustar os livros.", isNarrator = true }
             },
             nextLabel = "cena2"
@@ -110,7 +110,7 @@ public class StoryDatabase : MonoBehaviour
             label = "cena1_mia_choice2",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Mia", text = @"Só estou tentando aperfeiçoar a melodia.", color = "#8A2BE2", sprite = "Characters/Mia/mia_neutral" },
+                new StoryDialogue { speaker = "Mia", text = @"Só estou tentando aperfeiçoar a melodia.", color = "#8A2BE2", sprite = "mia" },
                 new StoryDialogue { speaker = "Narrador", text = @"Mia foca no violão, mas a sensação incômoda continua. Algo não está certo.", isNarrator = true }
             },
             nextLabel = "cena2"
@@ -122,8 +122,8 @@ public class StoryDatabase : MonoBehaviour
             label = "cena1_mia_choice3",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Mia", text = @"É estranho... Parece que já vivemos isso antes.", color = "#8A2BE2", sprite = "Characters/Mia/mia_neutral" },
-                new StoryDialogue { speaker = "Fernando", text = @"Ah, déjà-vu? Acontece. Deve ser o cansaço.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Mia", text = @"É estranho... Parece que já vivemos isso antes.", color = "#8A2BE2", sprite = "mia" },
+                new StoryDialogue { speaker = "Fernando", text = @"Ah, déjà-vu? Acontece. Deve ser o cansaço.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas Mia sente que é mais do que isso. Muito mais.", isNarrator = true }
             },
             nextLabel = "cena2"
@@ -133,16 +133,16 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena1_fernando"] = new StoryDataEntry
         {
             label = "cena1_fernando",
-            background = "Backgrounds/bg_sunset_music_room",
+            background = "Images/bg_sunset_music_room",
             music = "bg_music_room",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"O som de um violão ecoa pelos corredores vazios da escola ao entardecer.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Fernando está sentado em uma sala de música abandonada, dedilhando uma melodia simples que ele compôs para Mia.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"A luz alaranjada do sol poente atravessa as janelas empoeiradas, iluminando partículas de poeira que dançam no ar.", isNarrator = true },
-                new StoryDialogue { speaker = "Narrador", text = @"Mia entra na sala, carregando uma pilha de livros de biologia e um caderno cheio de anotações.", isNarrator = true, sprite = "Characters/Mia/mia_neutral" },
-                new StoryDialogue { speaker = "Mia", text = @"Você tá tocando aquela música de novo. Não cansa dela não?", color = "#8A2BE2", sprite = "Characters/Mia/mia_neutral" },
-                new StoryDialogue { speaker = "Fernando", text = @"É pra você. Como eu poderia cansar?", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Narrador", text = @"Mia entra na sala, carregando uma pilha de livros de biologia e um caderno cheio de anotações.", isNarrator = true, sprite = "mia" },
+                new StoryDialogue { speaker = "Mia", text = @"Você tá tocando aquela música de novo. Não cansa dela não?", color = "#8A2BE2", sprite = "mia" },
+                new StoryDialogue { speaker = "Fernando", text = @"É pra você. Como eu poderia cansar?", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ela ri, mas o som é cortado por um silêncio estranho. Fernando sente um arrepio, como se já tivesse vivido essa cena antes.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele olha para Mia, e por um instante, o rosto dela parece tremeluzir — não é uma ilusão de luz, mas algo mais profundo, como uma memória que não encaixa.", isNarrator = true },
             },
@@ -160,8 +160,8 @@ public class StoryDatabase : MonoBehaviour
             label = "cena1_fernando_choice1",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Fernando", text = @"Você tá bem? Parece... distante.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
-                new StoryDialogue { speaker = "Mia", text = @"Eu? Tô ótima. Só cansada, acho. Esses livros não se leem sozinhos.", color = "#8A2BE2", sprite = "Characters/Mia/mia_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"Você tá bem? Parece... distante.", color = "#00BFFF", sprite = "fernando" },
+                new StoryDialogue { speaker = "Mia", text = @"Eu? Tô ótima. Só cansada, acho. Esses livros não se leem sozinhos.", color = "#8A2BE2", sprite = "mia" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ela desvia o olhar, e Fernando nota que suas mãos tremem ligeiramente ao ajustar os livros.", isNarrator = true }
             },
             nextLabel = "cena2"
@@ -172,7 +172,7 @@ public class StoryDatabase : MonoBehaviour
             label = "cena1_fernando_choice2",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Fernando", text = @"Só estou tentando aperfeiçoar a melodia.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"Só estou tentando aperfeiçoar a melodia.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Fernando foca no violão, mas a sensação incômoda continua. Ele é matemático, acostumado a padrões, e isso o incomoda profundamente.", isNarrator = true }
             },
             nextLabel = "cena2"
@@ -183,8 +183,8 @@ public class StoryDatabase : MonoBehaviour
             label = "cena1_fernando_choice3",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Fernando", text = @"É estranho... Parece que já vivemos isso antes.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
-                new StoryDialogue { speaker = "Mia", text = @"Ah, déjà-vu? Acontece. Deve ser o cansaço.", color = "#8A2BE2", sprite = "Characters/Mia/mia_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"É estranho... Parece que já vivemos isso antes.", color = "#00BFFF", sprite = "fernando" },
+                new StoryDialogue { speaker = "Mia", text = @"Ah, déjà-vu? Acontece. Deve ser o cansaço.", color = "#8A2BE2", sprite = "mia" },
                 new StoryDialogue { speaker = "Narrador", text = @"Fernando sabe que não é só déjà-vu. Há um padrão aqui. Ele só precisa descobrir qual.", isNarrator = true }
             },
             nextLabel = "cena2"
@@ -194,15 +194,19 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena2"] = new StoryDataEntry
         {
             label = "cena2",
-            background = "Backgrounds/bg_school_yard_evening",
+            background = "Images/bg_school_yard_evening",
             music = "bg_school_yard",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Mais tarde, os dois caminham pelo pátio da escola.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"O céu está tingido de roxo e laranja, mas há uma quietude anormal — nenhum som de pássaros, nenhum vento.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Há um vazio no ar, como se ela estivesse ali fisicamente, mas não de verdade.", isNarrator = true },
+                new StoryDialogue { speaker = "Aya", text = @"Ei, vocês viram o professor hoje? Ele não apareceu na aula.", color = "#FF69B4", sprite = "Aya_normal" },
+                new StoryDialogue { speaker = "Ren", text = @"Não, deve estar doente. Vamos para a biblioteca?", color = "#000080", sprite = "Ren_normal" },
+                new StoryDialogue { speaker = "Sylvie", text = @"Prefiro ficar aqui fora. Está um dia tão bonito.", color = "#008000", sprite = "Sylvie_normal" },
+                new StoryDialogue { speaker = "Narrador", text = @"Alguns estudantes passam por vocês, conversando animadamente.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"De repente, um sussurro — baixo, quase inaudível, como uma voz feminina distante:", isNarrator = true },
-                new StoryDialogue { speaker = "???", text = @"Sempre ao seu lado... mas você me vê?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "???", text = @"Sempre ao seu lado... mas você me vê?", color = "#FF1493", sprite = "ellysa" },
             },
             choices = new List<StoryChoiceEntry>
             {
@@ -249,13 +253,13 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena3"] = new StoryDataEntry
         {
             label = "cena3",
-            background = "Backgrounds/bg_schoolhall",
+            background = "Images/bg_schoolhall",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Os dois chegam ao corredor principal da escola. As luzes fluorescentes piscam ocasionalmente.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Você para diante de uma janela e vê seu reflexo ao lado do seu parceiro.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas, por um segundo, há uma terceira figura — uma mulher de cabelos longos, olhos brilhantes e um sorriso enigmático.", isNarrator = true },
-                new StoryDialogue { speaker = "Narrador", text = @"Ela está flutuando entre vocês dois. Você pisca, e ela desaparece.", isNarrator = true, sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Narrador", text = @"Ela está flutuando entre vocês dois. Você pisca, e ela desaparece.", isNarrator = true, sprite = "ellysa" }
             },
             choices = new List<StoryChoiceEntry>
             {
@@ -302,7 +306,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena4"] = new StoryDataEntry
         {
             label = "cena4",
-            background = "Backgrounds/bg_fernando_room_night",
+            background = "Images/bg_fernando_room_night",
             music = "bg_night_room",
             dialogues = new List<StoryDialogue>
             {
@@ -311,8 +315,8 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"De repente, o relógio digital pisca e volta cinco minutos. 22:45 vira 22:40.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Seu coração acelera. Isso não é normal. Isso não é possível.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Uma luz suave surge no canto do quarto.", isNarrator = true },
-                new StoryDialogue { speaker = "Narrador", text = @"E então você a vê — a mulher do reflexo. Etérea, translúcida, com um sorriso perturbador.", isNarrator = true, sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Sempre ao seu lado...", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Narrador", text = @"E então você a vê — a mulher do reflexo. Etérea, translúcida, com um sorriso perturbador.", isNarrator = true, sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Sempre ao seu lado...", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ela desaparece antes que você possa reagir.", isNarrator = true }
             },
             choices = new List<StoryChoiceEntry>
@@ -355,7 +359,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Você decide que é só cansaço. Delírio. Estresse.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Vai dormir e esquecer tudo pela manhã.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas enquanto você fecha os olhos, ouve o sussurro uma última vez:", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Você já me perdeu uma vez. Vai me perder de novo?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Você já me perdeu uma vez. Vai me perder de novo?", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato1_final"
         };
@@ -364,12 +368,12 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato1_final"] = new StoryDataEntry
         {
             label = "ato1_final",
-            background = "Backgrounds/bg_sunset_music_room",
+            background = "Images/bg_sunset_music_room",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Tem algo errado. Não é só com você... é com vocês dois.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"E essa mulher... Ellysa... quem é ela? O que ela quer?", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"O ciclo está apenas começando... Novamente.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"O ciclo está apenas começando... Novamente.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"FIM DO ATO 1", isNarrator = true }
             },
             nextLabel = "ato1_cena5_diario"
@@ -383,24 +387,24 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato1_cena5_diario"] = new StoryDataEntry
         {
             label = "ato1_cena5_diario",
-            background = "Backgrounds/bg_fernando_room_night",
+            background = "Images/bg_fernando_room_night",
             music = "bg_night_room",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Fernando está em seu quarto, cercado por papéis com equações e diagramas.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele criou uma verdadeira investigação matemática dos eventos impossíveis.", isNarrator = true },
-                new StoryDialogue { speaker = "Fernando", text = @"Tem que haver um padrão. Sempre há um padrão.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"Tem que haver um padrão. Sempre há um padrão.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Na parede, ele colou um mapa temporal: cada evento estranho marcado com hora, data e intensidade.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Os pontos formam uma curva. Uma progressão. Algo está escalando.", isNarrator = true },
-                new StoryDialogue { speaker = "Fernando", text = @"Começou pequeno. Déjà-vus. Depois os sussurros. Agora... loops temporais.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
-                new StoryDialogue { speaker = "Fernando", text = @"Se isso continuar nessa taxa... em uma semana, algo muito maior vai acontecer.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"Começou pequeno. Déjà-vus. Depois os sussurros. Agora... loops temporais.", color = "#00BFFF", sprite = "fernando" },
+                new StoryDialogue { speaker = "Fernando", text = @"Se isso continuar nessa taxa... em uma semana, algo muito maior vai acontecer.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele olha para suas anotações sobre Mia. Ela também está sendo afetada.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas os padrões dela são diferentes. Biológicos. Químicos.", isNarrator = true },
-                new StoryDialogue { speaker = "Fernando", text = @"É como se... fossem dois lados da mesma moeda.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"É como se... fossem dois lados da mesma moeda.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"De repente, uma equação se completa sozinha no papel.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele não escreveu aquilo.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"A equação descreve... um loop fechado. Um ciclo que se repete infinitamente.", isNarrator = true },
-                new StoryDialogue { speaker = "???", text = @"Você está começando a entender, matemático.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "???", text = @"Você está começando a entender, matemático.", color = "#FF1493", sprite = "ellysa" }
             },
             choices = new List<StoryChoiceEntry>
             {
@@ -415,10 +419,10 @@ public class StoryDatabase : MonoBehaviour
             label = "ato1_c5_analisar",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Fernando", text = @"Não. Eu preciso entender isso.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"Não. Eu preciso entender isso.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele estuda a equação. É complexa. Elegante. Perfeita.", isNarrator = true },
-                new StoryDialogue { speaker = "Fernando", text = @"Essa equação... ela descreve duas variáveis entrelaçadas.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
-                new StoryDialogue { speaker = "Fernando", text = @"Quando uma muda, a outra compensa. Como... como duas pessoas em um relacionamento.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"Essa equação... ela descreve duas variáveis entrelaçadas.", color = "#00BFFF", sprite = "fernando" },
+                new StoryDialogue { speaker = "Fernando", text = @"Quando uma muda, a outra compensa. Como... como duas pessoas em um relacionamento.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Um fragmento de memória surge. Uma memória de Ellysa.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"+1 Fragmento de Memória (1/20)", isNarrator = true }
             },
@@ -430,11 +434,11 @@ public class StoryDatabase : MonoBehaviour
             label = "ato1_c5_destruir",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Fernando", text = @"Não! Eu não quero saber! Não quero fazer parte disso!", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"Não! Eu não quero saber! Não quero fazer parte disso!", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele rasga os papéis freneticamente. Apaga o quadro.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas quando termina... os papéis estão de volta. Intactos.", isNarrator = true },
-                new StoryDialogue { speaker = "???", text = @"Você não pode fugir do conhecimento, Fernando.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "???", text = @"Apenas pode decidir o que fazer com ele.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "???", text = @"Você não pode fugir do conhecimento, Fernando.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "???", text = @"Apenas pode decidir o que fazer com ele.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato1_cena6_experimentos"
         };
@@ -444,10 +448,10 @@ public class StoryDatabase : MonoBehaviour
             label = "ato1_c5_mia",
             dialogues = new List<StoryDialogue>
             {
-                new StoryDialogue { speaker = "Fernando", text = @"Mia precisa ver isso. Agora.", color = "#00BFFF", sprite = "Characters/Fernando/fernando_neutral" },
+                new StoryDialogue { speaker = "Fernando", text = @"Mia precisa ver isso. Agora.", color = "#00BFFF", sprite = "fernando" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele pega seu caderno e corre para fora.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas quando chega à casa de Mia...", isNarrator = true },
-                new StoryDialogue { speaker = "Narrador", text = @"Ela já está esperando na porta. Com seu próprio caderno.", isNarrator = true, sprite = "Characters/Mia/mia_neutral" },
+                new StoryDialogue { speaker = "Narrador", text = @"Ela já está esperando na porta. Com seu próprio caderno.", isNarrator = true, sprite = "mia" },
                 new StoryDialogue { speaker = "Mia", text = @"Fernando? Eu ia te ligar. Preciso te mostrar algo.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"Eles se olham. E sabem. Ambos descobriram algo.", isNarrator = true }
             },
@@ -458,7 +462,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato1_cena6_experimentos"] = new StoryDataEntry
         {
             label = "ato1_cena6_experimentos",
-            background = "Backgrounds/bg_lab",
+            background = "Images/bg_lab",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Laboratório da escola. Tarde da noite.", isNarrator = true },
@@ -534,7 +538,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato1_cena7_manipulacao"] = new StoryDataEntry
         {
             label = "ato1_cena7_manipulacao",
-            background = "Backgrounds/bg_void_space",
+            background = "Images/bg_void_space",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"O mundo PARA.", isNarrator = true },
@@ -543,16 +547,16 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Mia e Fernando se encontram num espaço que não é lugar nenhum.", isNarrator = true },
                 new StoryDialogue { speaker = "Fernando", text = @"Mia? Como você chegou aqui?", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Mia", text = @"Eu... eu não sei. Eu estava no laboratório e...", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Narrador", text = @"Ellysa se materializa entre eles. Pela primeira vez, completamente sólida.", isNarrator = true, sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Olá, meus queridos experimentos.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês têm sido muito ocupados. Investigando. Descobrindo.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Impressionante. A maioria desiste muito antes disso.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Narrador", text = @"Ellysa se materializa entre eles. Pela primeira vez, completamente sólida.", isNarrator = true, sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Olá, meus queridos experimentos.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês têm sido muito ocupados. Investigando. Descobrindo.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Impressionante. A maioria desiste muito antes disso.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Quem é você? O que quer conosco?", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Sou Ellysa. Quanto ao que quero...", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Sou Ellysa. Quanto ao que quero...", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ela estende a mão. A realidade ao redor se distorce.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Imagens surgem: Mia e Fernando em mil realidades diferentes.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Juntos. Separados. Felizes. Destruídos.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Quero saber se o amor de vocês pode sobreviver... a mim.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Quero saber se o amor de vocês pode sobreviver... a mim.", color = "#FF1493", sprite = "ellysa" }
             },
             choices = new List<StoryChoiceEntry>
             {
@@ -569,10 +573,10 @@ public class StoryDatabase : MonoBehaviour
             {
                 new StoryDialogue { speaker = "Fernando", text = @"VOCÊ NÃO TEM DIREITO!", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ele tenta alcançá-la, mas sua mão passa através dela.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Ah, coragem. Adoro isso.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Mas você vai precisar de mais que coragem, querido.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Ah, coragem. Adoro isso.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas você vai precisar de mais que coragem, querido.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ela toca a testa dele. Dor. Memórias se embaralham.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vê? Isso é o que posso fazer. E faço por amor.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Vê? Isso é o que posso fazer. E faço por amor.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato1_cena8_decisao"
         };
@@ -584,10 +588,10 @@ public class StoryDatabase : MonoBehaviour
             {
                 new StoryDialogue { speaker = "Mia", text = @"Por quê? Por que está fazendo isso conosco?", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa para. Algo muda em sua expressão.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Porque... porque eu já fui como vocês.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Humana. Apaixonada. E perdi tudo.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Porque... porque eu já fui como vocês.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Humana. Apaixonada. E perdi tudo.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"E agora faz outros sofrerem?", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Não. Agora tento entender. Se o amor vale a dor.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Não. Agora tento entender. Se o amor vale a dor.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"+1 Fragmento de Memória (3/20)", isNarrator = true }
             },
             nextLabel = "ato1_cena8_decisao"
@@ -601,9 +605,9 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Fernando", text = @"Mia, fica atrás de mim!", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Mia", text = @"Fernando, não!", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"Eles se protegem mutuamente. Unidos.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Ah... isso. Isso é lindo.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"É por isso que escolhi vocês. Esse amor inabalável.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vamos ver quanto tempo ele dura.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Ah... isso. Isso é lindo.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"É por isso que escolhi vocês. Esse amor inabalável.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vamos ver quanto tempo ele dura.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato1_cena8_decisao"
         };
@@ -612,7 +616,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato1_cena8_decisao"] = new StoryDataEntry
         {
             label = "ato1_cena8_decisao",
-            background = "Backgrounds/bg_school_yard_evening",
+            background = "Images/bg_school_yard_evening",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"A realidade volta. Eles estão no pátio da escola.", isNarrator = true },
@@ -685,7 +689,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena5_diario_fernando"] = new StoryDataEntry
         {
             label = "cena5_diario_fernando",
-            background = "Backgrounds/bg_fernando_room_night",
+            background = "Images/bg_fernando_room_night",
             music = "bg_night_room",
             dialogues = new List<StoryDialogue>
             {
@@ -741,7 +745,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena6_experimentos_mia"] = new StoryDataEntry
         {
             label = "cena6_experimentos_mia",
-            background = "Backgrounds/bg_lab",
+            background = "Images/bg_lab",
             music = "bg_lab",
             dialogues = new List<StoryDialogue>
             {
@@ -796,7 +800,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena7_manipulacao_ellysa"] = new StoryDataEntry
         {
             label = "cena7_manipulacao_ellysa",
-            background = "Backgrounds/bg_schoolhall",
+            background = "Images/bg_schoolhall",
             music = "bg_suspense",
             dialogues = new List<StoryDialogue>
             {
@@ -806,9 +810,9 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Mia", text = @"Nem você.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"De repente, o corredor distorce.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Paredes se curvam, luzes piscam erraticamente.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês estão se aproximando demais da verdade.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês estão se aproximando demais da verdade.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa aparece, sólida e ameaçadora.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Mas ainda não estão prontos.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas ainda não estão prontos.", color = "#FF1493", sprite = "ellysa" }
             },
             choices = new List<StoryChoiceEntry>
             {
@@ -826,8 +830,8 @@ public class StoryDatabase : MonoBehaviour
             {
                 new StoryDialogue { speaker = "Mia", text = @"O que... o que você é?", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Fernando", text = @"Isso não pode ser real.", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Medo é uma reação compreensível.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Mas ele os torna vulneráveis.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Medo é uma reação compreensível.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas ele os torna vulneráveis.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "cena8_decisao_confianca"
         };
@@ -839,9 +843,9 @@ public class StoryDatabase : MonoBehaviour
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Fernando", text = @"Quem é você? Por que está fazendo isso?", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Interessante. Vocês perguntam em vez de fugir.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Eu sou Ellysa. Deusa do Amor e Destino.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"E vocês são meu... experimento.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Interessante. Vocês perguntam em vez de fugir.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu sou Ellysa. Deusa do Amor e Destino.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"E vocês são meu... experimento.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "cena8_decisao_confianca"
         };
@@ -853,8 +857,8 @@ public class StoryDatabase : MonoBehaviour
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Fernando", text = @"Pare com isso! Saia das nossas vidas!", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Raiva. Uma emoção poderosa.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Mas vocês ainda não entendem o jogo.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Raiva. Uma emoção poderosa.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas vocês ainda não entendem o jogo.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "cena8_decisao_confianca"
         };
@@ -863,7 +867,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["cena8_decisao_confianca"] = new StoryDataEntry
         {
             label = "cena8_decisao_confianca",
-            background = "Backgrounds/bg_school_courtyard",
+            background = "Images/bg_school_courtyard",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa desaparece, deixando Mia e Fernando sozinhos.", isNarrator = true },
@@ -932,7 +936,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato2_cena1_lagrimas"] = new StoryDataEntry
         {
             label = "ato2_cena1_lagrimas",
-            background = "Backgrounds/bg_library",
+            background = "Images/bg_library",
             music = "bg_suspense",
             dialogues = new List<StoryDialogue>
             {
@@ -1000,21 +1004,21 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato2_cena2_aparicao"] = new StoryDataEntry
         {
             label = "ato2_cena2_aparicao",
-            background = "Backgrounds/bg_school_yard_evening",
+            background = "Images/bg_school_yard_evening",
             music = "bg_ellysa_theme",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Pátio da escola. Ao entardecer.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mia e Fernando decidem confrontar o fenômeno.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"E então... ela aparece.", isNarrator = true },
-                new StoryDialogue { speaker = "Narrador", text = @"Completamente visível. Completamente real.", isNarrator = true, sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Finalmente... vocês pararam de fingir que não me veem.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Narrador", text = @"Completamente visível. Completamente real.", isNarrator = true, sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Finalmente... vocês pararam de fingir que não me veem.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Mia", text = @"Quem é você? O que quer conosco?", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Eu sou alguém que entende de amor.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"E vocês dois... são meu experimento mais interessante.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu sou alguém que entende de amor.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"E vocês dois... são meu experimento mais interessante.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Experimento? Que tipo de experimento?", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"O tipo que responde à pergunta:", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"O amor verdadeiro pode resistir à manipulação do destino?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"O tipo que responde à pergunta:", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"O amor verdadeiro pode resistir à manipulação do destino?", color = "#FF1493", sprite = "ellysa" }
             },
             choices = new List<StoryChoiceEntry>
             {
@@ -1030,9 +1034,9 @@ public class StoryDatabase : MonoBehaviour
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Fernando", text = @"Você não tem o direito de brincar com nossas vidas!", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Direito? Eu tenho todo o poder necessário.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Direito? Eu tenho todo o poder necessário.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"O ar fica pesado. A realidade treme.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Mas admiro sua coragem. Poucos ousam me desafiar.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas admiro sua coragem. Poucos ousam me desafiar.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato2_cena3_regras"
         };
@@ -1044,8 +1048,8 @@ public class StoryDatabase : MonoBehaviour
             {
                 new StoryDialogue { speaker = "Mia", text = @"Por que você faz isso? Qual é o seu objetivo real?", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"Algo muda no rosto de Ellysa. Uma sombra de humanidade.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Porque... eu preciso saber se vale a pena.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"O amor. O sofrimento. Se um justifica o outro.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Porque... eu preciso saber se vale a pena.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"O amor. O sofrimento. Se um justifica o outro.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"+1 Fragmento de Memória", isNarrator = true }
             },
             nextLabel = "ato2_cena3_regras"
@@ -1058,8 +1062,8 @@ public class StoryDatabase : MonoBehaviour
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Mia e Fernando se aproximam instintivamente.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mãos dadas. Unidos contra a ameaça.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Ah... isso. Esse instinto de proteção.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"É exatamente por isso que escolhi vocês.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Ah... isso. Esse instinto de proteção.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"É exatamente por isso que escolhi vocês.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato2_cena3_regras"
         };
@@ -1068,19 +1072,19 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato2_cena3_regras"] = new StoryDataEntry
         {
             label = "ato2_cena3_regras",
-            background = "Backgrounds/bg_void_space",
+            background = "Images/bg_void_space",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"O mundo ao redor se dissolve. Eles estão num espaço entre realidades.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Deixe-me explicar as regras.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês têm livre arbítrio... dentro dos limites que eu estabeleço.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Cada escolha que fazem cria uma nova realidade.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Algumas eu permito. Outras... não.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Deixe-me explicar as regras.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês têm livre arbítrio... dentro dos limites que eu estabeleço.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Cada escolha que fazem cria uma nova realidade.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Algumas eu permito. Outras... não.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Por que está fazendo isso?", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Porque eu já amei como vocês amam.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"E preciso saber se vale a pena.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Porque eu já amei como vocês amam.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"E preciso saber se vale a pena.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Mia", text = @"Você manipulou outros antes de nós?", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Muitos. Mas vocês são os únicos que conseguiram me questionar de volta.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Muitos. Mas vocês são os únicos que conseguiram me questionar de volta.", color = "#FF1493", sprite = "ellysa" }
             },
             choices = new List<StoryChoiceEntry>
             {
@@ -1099,8 +1103,8 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa estende a mão. Imagens surgem no vazio.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Casais. Dezenas. Centenas.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Alguns felizes. Muitos destruídos.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Alguns resistiram. Outros se quebraram.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"E vocês... onde vão parar?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Alguns resistiram. Outros se quebraram.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"E vocês... onde vão parar?", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"+1 Fragmento de Memória", isNarrator = true }
             },
             nextLabel = "ato2_cena4_resistencia"
@@ -1113,9 +1117,9 @@ public class StoryDatabase : MonoBehaviour
             {
                 new StoryDialogue { speaker = "Fernando", text = @"PARE! Você não pode fazer isso com as pessoas!", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Narrador", text = @"A voz dele ecoa no vazio. Poderosa. Determinada.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"...", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Fascinante. Você realmente acredita que pode me impedir.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vamos ver.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"...", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Fascinante. Você realmente acredita que pode me impedir.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vamos ver.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato2_cena4_resistencia"
         };
@@ -1126,11 +1130,11 @@ public class StoryDatabase : MonoBehaviour
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Mia", text = @"E se... chegássemos a um acordo?", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Um acordo? Interessante.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Um acordo? Interessante.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Mia", text = @"Você quer respostas sobre o amor. Nós queremos liberdade.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Mia", text = @"Talvez possamos ajudar um ao outro.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa considera. Pela primeira vez, ela parece... interessada.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Talvez. Mas primeiro... vocês precisam me provar algo.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Talvez. Mas primeiro... vocês precisam me provar algo.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato2_cena4_resistencia"
         };
@@ -1139,7 +1143,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato2_cena4_resistencia"] = new StoryDataEntry
         {
             label = "ato2_cena4_resistencia",
-            background = "Backgrounds/bg_sunset_music_room",
+            background = "Images/bg_sunset_music_room",
             music = "bg_music_room",
             dialogues = new List<StoryDialogue>
             {
@@ -1170,9 +1174,9 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Narrador", text = @"A dor é imediata. Violenta.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"O tempo tenta voltar atrás, mas não consegue completamente.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Objetos distorcem. Luzes piscam.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês não entendem o que estão fazendo!", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês não entendem o que estão fazendo!", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Entendemos perfeitamente. Estamos escolhendo.", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Escolher errado tem consequências.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Escolher errado tem consequências.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"As marcas nos braços deles se intensificam.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas eles resistem. Juntos.", isNarrator = true }
             },
@@ -1187,7 +1191,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Mia", text = @"A dor... é demais. Precisamos parar.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Fernando", text = @"Você tem razão. Por enquanto.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Narrador", text = @"A realidade se estabiliza. A dor diminui.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Sábia decisão. Por enquanto.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Sábia decisão. Por enquanto.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas algo mudou. Eles viram que resistência é possível.", isNarrator = true }
             },
             nextLabel = "ato2_final"
@@ -1199,10 +1203,10 @@ public class StoryDatabase : MonoBehaviour
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Mia", text = @"Ellysa, espera. Isso não precisa ser uma guerra.", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Ellysa", text = @"O que você propõe?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"O que você propõe?", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Mia", text = @"Cooperação. Você nos mostra o que quer. Nós tentamos ajudar.", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Interessante abordagem, bióloga.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Talvez vocês sejam mais úteis vivos e colaborando.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" }
+                new StoryDialogue { speaker = "Ellysa", text = @"Interessante abordagem, bióloga.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Talvez vocês sejam mais úteis vivos e colaborando.", color = "#FF1493", sprite = "ellysa" }
             },
             nextLabel = "ato2_final"
         };
@@ -1211,16 +1215,16 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato2_final"] = new StoryDataEntry
         {
             label = "ato2_final",
-            background = "Backgrounds/bg_void_space",
+            background = "Images/bg_void_space",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa mostra uma visão final.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Outros casais. Ao longo dos séculos.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Alguns conseguiram ser felizes. Outros... não tiveram tanta sorte.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês podem ter sua liberdade...", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Mas ela vem com um preço que talvez não estejam dispostos a pagar.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês podem ter sua liberdade...", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas ela vem com um preço que talvez não estejam dispostos a pagar.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Mia", text = @"Que preço?", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Ellysa", text = @"A possibilidade de perder um ao outro para sempre.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"A possibilidade de perder um ao outro para sempre.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"FIM DO ATO 2", isNarrator = true }
             },
             choices = new List<StoryChoiceEntry>
@@ -1239,7 +1243,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato3_submissao"] = new StoryDataEntry
         {
             label = "ato3_submissao",
-            background = "Backgrounds/bg_perfect_apartment",
+            background = "Images/bg_perfect_apartment",
             music = "bg_melancholy",
             dialogues = new List<StoryDialogue>
             {
@@ -1259,7 +1263,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato3_rebeliao"] = new StoryDataEntry
         {
             label = "ato3_rebeliao",
-            background = "Backgrounds/bg_destroyed_school",
+            background = "Images/bg_destroyed_school",
             music = "bg_intense",
             dialogues = new List<StoryDialogue>
             {
@@ -1269,7 +1273,7 @@ public class StoryDatabase : MonoBehaviour
                 new StoryDialogue { speaker = "Fernando", text = @"A dor é constante. Mas somos livres.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Mia", text = @"Eu desenvolvi... habilidades. Posso ver as manipulações dela.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa aparece constantemente, raivosa.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês estão destruindo tudo!", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês estão destruindo tudo!", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Não. Estamos nos libertando.", color = "#00BFFF" }
             },
             nextLabel = "ato3_outros_casais"
@@ -1279,7 +1283,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato3_terceira_via"] = new StoryDataEntry
         {
             label = "ato3_terceira_via",
-            background = "Backgrounds/bg_infinite_library",
+            background = "Images/bg_infinite_library",
             music = "bg_mystery",
             dialogues = new List<StoryDialogue>
             {
@@ -1298,7 +1302,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato3_outros_casais"] = new StoryDataEntry
         {
             label = "ato3_outros_casais",
-            background = "Backgrounds/bg_meeting_room",
+            background = "Images/bg_meeting_room",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"Mia e Fernando descobrem que não estão sozinhos.", isNarrator = true },
@@ -1362,7 +1366,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato3_historia_ellysa"] = new StoryDataEntry
         {
             label = "ato3_historia_ellysa",
-            background = "Backgrounds/bg_old_photos",
+            background = "Images/bg_old_photos",
             music = "bg_sad",
             dialogues = new List<StoryDialogue>
             {
@@ -1431,18 +1435,18 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato3_confronto_final"] = new StoryDataEntry
         {
             label = "ato3_confronto_final",
-            background = "Backgrounds/bg_void_space",
+            background = "Images/bg_void_space",
             music = "bg_epic",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"O momento chegou. Mia e Fernando confrontam Ellysa.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês descobriram minha história. E agora?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês descobriram minha história. E agora?", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Agora, fazemos uma escolha. A última.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Mia", text = @"Ellysa... Elisa. Sabemos o que você sofreu.", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês não sabem NADA sobre sofrimento!", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês não sabem NADA sobre sofrimento!", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Mia", text = @"Sabemos que você perdeu alguém. E nunca se recuperou.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa hesita. Algo nela treme.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"E o que vocês propõem? Que eu 'me cure'?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"E o que vocês propõem? Que eu 'me cure'?", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Propomos que você escolha. Como nós.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Narrador", text = @"FIM DO ATO 3", isNarrator = true }
             },
@@ -1456,14 +1460,14 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["ato4_inicio"] = new StoryDataEntry
         {
             label = "ato4_inicio",
-            background = "Backgrounds/bg_dawn",
+            background = "Images/bg_dawn",
             music = "bg_hopeful",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Narrador", text = @"O amanhecer de um novo dia. Ou o fim de tudo.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mia e Fernando chegaram ao momento final.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Suas escolhas ao longo da jornada determinaram este momento.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Então... qual é a decisão de vocês?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Então... qual é a decisão de vocês?", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"A resposta depende de tudo que aconteceu antes.", isNarrator = true }
             },
             choices = new List<StoryChoiceEntry>
@@ -1479,14 +1483,14 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["final_liberdade"] = new StoryDataEntry
         {
             label = "final_liberdade",
-            background = "Backgrounds/bg_sunrise",
+            background = "Images/bg_sunrise",
             music = "bg_triumphant",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Fernando", text = @"Acabou, Ellysa. Nós vencemos.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Narrador", text = @"A resistência incansável quebrou o sistema de controle.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Não apenas de Ellysa, mas de todas as entidades.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Vocês... destruíram tudo...", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Vocês... destruíram tudo...", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Mia", text = @"Não. Libertamos tudo.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"Toda a humanidade é livre. O mundo é caótico, mas genuíno.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Anos depois, Mia e Fernando observam uma nova geração.", isNarrator = true },
@@ -1500,15 +1504,15 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["final_redencao"] = new StoryDataEntry
         {
             label = "final_redencao",
-            background = "Backgrounds/bg_garden",
+            background = "Images/bg_garden",
             music = "bg_peaceful",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Mia", text = @"Ellysa... deixe-nos ajudá-la.", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Narrador", text = @"O amor entre Mia e Fernando transcendeu a manipulação.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Sua conexão tocou o coração humano perdido de Ellysa.", isNarrator = true },
-                new StoryDialogue { speaker = "Ellysa", text = @"Eu... eu me lembro. De ser humana.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
-                new StoryDialogue { speaker = "Ellysa", text = @"De amar. De perder. De sentir.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu... eu me lembro. De ser humana.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"De amar. De perder. De sentir.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Então sinta de novo. Conosco.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Narrador", text = @"Ellysa recupera sua humanidade gradualmente.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"O sistema de controle é reformado, não destruído.", isNarrator = true },
@@ -1522,13 +1526,13 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["final_diplomacia"] = new StoryDataEntry
         {
             label = "final_diplomacia",
-            background = "Backgrounds/bg_council",
+            background = "Images/bg_council",
             music = "bg_hopeful",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Fernando", text = @"Propomos uma nova ordem.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Mia", text = @"Humanos com mais autonomia. Orientação sutil, não controle.", color = "#8A2BE2" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Um compromisso... interessante.", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Um compromisso... interessante.", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Narrador", text = @"Nenhum lado ama completamente o acordo.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Mas todos podem aceitar.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Anos depois, um conselho conjunto de humanos e entidades.", isNarrator = true },
@@ -1544,14 +1548,14 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["final_sacrificio"] = new StoryDataEntry
         {
             label = "final_sacrificio",
-            background = "Backgrounds/bg_light",
+            background = "Images/bg_light",
             music = "bg_sad",
             dialogues = new List<StoryDialogue>
             {
                 new StoryDialogue { speaker = "Fernando", text = @"Eu aceito. Transforme-me.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Mia", text = @"Fernando, NÃO!", color = "#8A2BE2" },
                 new StoryDialogue { speaker = "Fernando", text = @"É a única maneira de proteger todos.", color = "#00BFFF" },
-                new StoryDialogue { speaker = "Ellysa", text = @"Você entende o que está pedindo?", color = "#FF1493", sprite = "Characters/Ellysa/ellysa_neutral" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Você entende o que está pedindo?", color = "#FF1493", sprite = "ellysa" },
                 new StoryDialogue { speaker = "Fernando", text = @"Perfeitamente.", color = "#00BFFF" },
                 new StoryDialogue { speaker = "Narrador", text = @"Fernando aceita se tornar uma nova entidade.", isNarrator = true },
                 new StoryDialogue { speaker = "Narrador", text = @"Para proteger a humanidade. Para proteger Mia.", isNarrator = true },
@@ -1566,7 +1570,7 @@ public class StoryDatabase : MonoBehaviour
         storyScenes["creditos"] = new StoryDataEntry
         {
             label = "creditos",
-            background = "Backgrounds/bg_black",
+            background = "Images/bg_black",
             music = "main_theme",
             dialogues = new List<StoryDialogue>
             {

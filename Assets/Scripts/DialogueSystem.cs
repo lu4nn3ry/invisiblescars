@@ -146,7 +146,22 @@ public class DialogueSystem : MonoBehaviour
         dialogueBoxRect.anchorMax = new Vector2(0.9f, 0.3f);
         dialogueBoxRect.sizeDelta = Vector2.zero;
         Image dialogueBoxImg = dialogueBoxObj.AddComponent<Image>();
-        dialogueBoxImg.color = new Color(0, 0, 0, 0.8f);
+        
+        // Load textbox sprite
+        Sprite textboxSprite = Resources.Load<Sprite>("GUI/textbox");
+        if (textboxSprite != null)
+        {
+            dialogueBoxImg.sprite = textboxSprite;
+            dialogueBoxImg.type = Image.Type.Sliced; // Usa 9-slice se disponível
+            dialogueBoxImg.color = Color.white;
+            Debug.Log("Textbox sprite loaded successfully");
+        }
+        else
+        {
+            dialogueBoxImg.color = new Color(0, 0, 0, 0.8f);
+            Debug.LogWarning("Textbox sprite not found, using solid color");
+        }
+        
         dm.dialogueBox = dialogueBoxObj;
 
         // Character Name
