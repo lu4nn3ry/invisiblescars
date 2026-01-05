@@ -107,6 +107,15 @@ public class DialogueSystem : MonoBehaviour
         
         canvasObj.AddComponent<UnityEngine.UI.GraphicRaycaster>();
 
+        // Create EventSystem if not exists
+        if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
+        {
+            GameObject eventSystem = new GameObject("EventSystem");
+            eventSystem.AddComponent<UnityEngine.EventSystems.EventSystem>();
+            eventSystem.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+            Debug.Log("EventSystem created for DialogueManager");
+        }
+
         // Background Image
         GameObject bgObj = new GameObject("Background");
         bgObj.transform.SetParent(canvasObj.transform, false);
@@ -185,6 +194,16 @@ public class DialogueSystem : MonoBehaviour
         Image prefabImg = prefab.AddComponent<Image>();
         prefabImg.color = new Color(0.463f, 0.384f, 0.286f, 1f);
         UnityEngine.UI.Button prefabBtn = prefab.AddComponent<UnityEngine.UI.Button>();
+        prefabBtn.targetGraphic = prefabImg; // IMPORTANTE: Define a imagem como alvo
+        
+        // Button colors
+        ColorBlock colors = prefabBtn.colors;
+        colors.normalColor = new Color(0.463f, 0.384f, 0.286f, 1f);
+        colors.highlightedColor = new Color(0.6f, 0.5f, 0.4f, 1f);
+        colors.pressedColor = new Color(0.3f, 0.25f, 0.2f, 1f);
+        colors.selectedColor = new Color(0.5f, 0.4f, 0.3f, 1f);
+        prefabBtn.colors = colors;
+        
         GameObject prefabText = new GameObject("Text");
         prefabText.transform.SetParent(prefab.transform, false);
         RectTransform prefabTextRect = prefabText.AddComponent<RectTransform>();

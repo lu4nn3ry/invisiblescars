@@ -131,6 +131,7 @@ public class DialogueManager : MonoBehaviour
         foreach (Choice choice in currentDialogue.choices)
         {
             GameObject button = Instantiate(choiceButtonPrefab, choiceContainer);
+            button.SetActive(true); // Ativar o botão clonado
             button.GetComponentInChildren<TextMeshProUGUI>().text = choice.text;
             button.GetComponent<Button>().onClick.AddListener(() => OnChoiceSelected(choice));
         }
@@ -316,7 +317,7 @@ public class DialogueManager : MonoBehaviour
                 dialogueText.text = currentDialogue.dialogueLines[currentLineIndex - 1].text;
                 isTyping = false;
             }
-            else if (currentLineIndex < currentDialogue.dialogueLines.Count)
+            else
             {
                 DisplayNextLine();
             }
