@@ -554,7 +554,7 @@ public class EllysaPlayerController : MonoBehaviour
         {
             if (weapon != null)
             {
-                weapon.TryAttack();
+                weapon.Fire();
             }
         }
     }
@@ -563,18 +563,24 @@ public class EllysaPlayerController : MonoBehaviour
     {
         if (nearestShopkeeper != null)
         {
-            nearestShopkeeper.Interact();
+            // Open shop UI
+            if (ShopUI.Instance != null)
+            {
+                ShopUI.Instance.OpenShop(nearestShopkeeper);
+            }
         }
         else if (nearestNPC != null)
         {
-            nearestNPC.Interact();
+            // Talk to NPC
+            Debug.Log($"Talking to {nearestNPC.name}");
         }
         else if (nearestInteractable != null)
         {
-            var interactable = nearestInteractable.GetComponent<IInteractable>();
-            if (interactable != null)
+            // Try to pickup loot
+            var loot = nearestInteractable.GetComponent<LootPickup>();
+            if (loot != null)
             {
-                interactable.Interact(gameObject);
+                loot.Pickup();
             }
         }
     }
