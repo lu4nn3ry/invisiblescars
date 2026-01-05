@@ -11,6 +11,7 @@ public class TerrainChunk : MonoBehaviour
     private Vector2Int coord;
     private int size;
     private float scale;
+    private int lodLevel;
     
     private MeshFilter meshFilter;
     private MeshRenderer meshRenderer;
@@ -18,12 +19,13 @@ public class TerrainChunk : MonoBehaviour
     
     private List<GameObject> decorations = new List<GameObject>();
     
-    public void Initialize(ProceduralTerrainGenerator generator, Vector2Int chunkCoord, int chunkSize, float terrainScale)
+    public void Initialize(ProceduralTerrainGenerator generator, Vector2Int chunkCoord, int chunkSize, float terrainScale, int lodLevel = 0)
     {
         gen = generator;
         coord = chunkCoord;
         size = chunkSize;
         scale = terrainScale;
+        this.lodLevel = lodLevel;
         
         meshFilter = gameObject.AddComponent<MeshFilter>();
         meshRenderer = gameObject.AddComponent<MeshRenderer>();
@@ -36,10 +38,11 @@ public class TerrainChunk : MonoBehaviour
     
     void GenerateMesh()
     {
-        int resolution = size + 1;
+        int effectiveSize = size >> lodLevel;
+        int resolution = effectiveSize + 1;
         Vector3[] vertices = new Vector3[resolution * resolution];
         Color[] colors = new Color[resolution * resolution];
-        int[] triangles = new int[size * size * 6];
+        int[] triangles = new int[effectiveSize * effectiveSize * 6];
         Vector2[] uvs = new Vector2[resolution * resolution];
         
         // Generate vertices with smooth height
@@ -49,21 +52,21 @@ public class TerrainChunk : MonoBehaviour
             {
                 int i = z * resolution + x;
                 
-                float worldX = transform.position.x + x * scale;
-                float worldZ = transform.position.z + z * scale;
+                float worldX = transform.position.x + x * scale * (1 << lodLevel);
+                float worldZ = transform.position.z + z * scale * (1 << lodLevel);
                 float height = gen.GetHeight(worldX, worldZ);
                 
-                vertices[i] = new Vector3(x * scale, height, z * scale);
+                vertices[i] = new Vector3(x * scale * (1 << lodLevel), height, z * scale * (1 << lodLevel));
                 colors[i] = gen.GetTerrainColor(height, worldX, worldZ);
-                uvs[i] = new Vector2((float)x / size, (float)z / size);
+                uvs[i] = new Vector2((float)x / effectiveSize, (float)z / effectiveSize);
             }
         }
         
         // Generate triangles
         int tri = 0;
-        for (int z = 0; z < size; z++)
+        for (int z = 0; z < effectiveSize; z++)
         {
-            for (int x = 0; x < size; x++)
+            for (int x = 0; x < effectiveSize; x++)
             {
                 int i = z * resolution + x;
                 

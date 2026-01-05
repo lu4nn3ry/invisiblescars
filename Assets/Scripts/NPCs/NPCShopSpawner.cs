@@ -20,6 +20,7 @@ namespace InvisibleScars.NPCs
         [Header("Spawn Settings")]
         public bool spawnOnStart = true;
         public int maxNPCsPerSettlement = 5;
+        public int maxTotalNPCs = 20; // Limit total NPCs for performance
         public float npcSpacing = 8f;
 
         [Header("NPC Prefabs")]
@@ -38,6 +39,7 @@ namespace InvisibleScars.NPCs
         // NPCs spawados
         private List<NPCShopkeeper> spawnedNPCs = new List<NPCShopkeeper>();
         private Dictionary<Vector2Int, List<NPCShopkeeper>> npcsBySettlement = new Dictionary<Vector2Int, List<NPCShopkeeper>>();
+        private Queue<GameObject> npcPool = new Queue<GameObject>();
 
         private void Awake()
         {
@@ -379,6 +381,12 @@ namespace InvisibleScars.NPCs
         /// </summary>
         public NPCShopkeeper SpawnNPC(ShopType shopType, Vector3 position, string locationName = "Vila")
         {
+            if (spawnedNPCs.Count >= maxTotalNPCs)
+            {
+                if (debugMode) Debug.Log($"Max NPCs reached ({maxTotalNPCs}), skipping spawn");
+                return null;
+            }
+
             GameObject npcObj;
 
             // Usa prefab se disponível, senão cria manualmente

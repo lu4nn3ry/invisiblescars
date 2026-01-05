@@ -55,6 +55,9 @@ public class ProceduralTerrainGenerator : MonoBehaviour
     private Dictionary<Vector2Int, TerrainChunk> chunks = new Dictionary<Vector2Int, TerrainChunk>();
     private Vector2Int currentPlayerChunk;
     private Material waterMaterial;
+    private Queue<Vector3Int> chunkGenerationQueue = new Queue<Vector3Int>();
+    private bool isGenerating = false;
+    private Queue<GameObject> chunkPool = new Queue<GameObject>();
     
     void Start()
     {
@@ -135,23 +138,49 @@ public class ProceduralTerrainGenerator : MonoBehaviour
         {
             if (chunks.TryGetValue(c, out TerrainChunk chunk))
             {
-                Destroy(chunk.gameObject);
+                chunk.gameObject.SetActive(false);
+                chunkPool.Enqueue(chunk.gameObject);
                 chunks.Remove(c);
             }
         }
         
         foreach (var c in toLoad)
-            GenerateChunk(c);
+        {
+            int dx = Mathf.Abs(c.x - currentPlayerChunk.x);
+            int dz = Mathf.Abs(c.y - currentPlayerChunk.y);
+            int distance = Mathf.Max(dx, dz);
+            int lodLevel = distance > 1 ? 1 : 0; // Simple LOD: full for adjacent, half for farther
+            chunkGenerationQueue.Enqueue(new Vector3Int(c.x, c.y, lodLevel));
+        }
+        
+        if (!isGenerating && chunkGenerationQueue.Count > 0)
+        {
+            StartCoroutine(GenerateChunksCoroutine());
+        }
     }
     
-    void GenerateChunk(Vector2Int coord)
+    void GenerateChunk(Vector2Int coord, int lodLevel = 0)
     {
-        GameObject obj = new GameObject($"Chunk_{coord.x}_{coord.y}");
+        GameObject obj;
+        if (chunkPool.Count > 0)
+        {
+            obj = chunkPool.Dequeue();
+            obj.SetActive(true);
+            obj.name = $"Chunk_{coord.x}_{coord.y}";
+        }
+        else
+        {
+            obj = new GameObject($"Chunk_{coord.x}_{coord.y}");
+        }
         obj.transform.SetParent(transform);
         obj.transform.position = new Vector3(coord.x * chunkSize * terrainScale, 0, coord.y * chunkSize * terrainScale);
         
-        TerrainChunk chunk = obj.AddComponent<TerrainChunk>();
-        chunk.Initialize(this, coord, chunkSize, terrainScale);
+        TerrainChunk chunk = obj.GetComponent<TerrainChunk>();
+        if (chunk == null)
+        {
+            chunk = obj.AddComponent<TerrainChunk>();
+        }
+        chunk.Initialize(this, coord, chunkSize, terrainScale, lodLevel);
         
         chunks[coord] = chunk;
         
@@ -238,4 +267,18 @@ public class ProceduralTerrainGenerator : MonoBehaviour
     public float GetRockDensity() => rockDensity;
     public float GetFlowerDensity() => flowerDensity;
     public float GetGrassDensity() => grassDensity;
+    
+    private System.Collections.IEnumerator GenerateChunksCoroutine()
+    {
+        isGenerating = true;
+        while (chunkGenerationQueue.Count > 0)
+        {
+            Vector3Int data = chunkGenerationQueue.Dequeue();
+            Vector2Int coord = new Vector2Int(data.x, data.y);
+            int lodLevel = data.z;
+            GenerateChunk(coord, lodLevel);
+            yield return null; // Wait one frame per chunk
+        }
+        isGenerating = false;
+    }
 }

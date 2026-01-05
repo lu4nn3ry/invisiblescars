@@ -122,7 +122,7 @@ public class EllysaPlayerController : MonoBehaviour
     private WeaponController weapon;
     
     // Mobile touch controls
-    private MobileTouchControls touchControls;
+    private OptimizedMobileTouchControls touchControls;
     
     void Awake()
     {
@@ -168,11 +168,11 @@ public class EllysaPlayerController : MonoBehaviour
         
         if (isMobile || Application.isEditor)
         {
-            touchControls = FindObjectOfType<MobileTouchControls>();
+            touchControls = FindObjectOfType<OptimizedMobileTouchControls>();
             if (touchControls == null)
             {
-                GameObject touchObj = new GameObject("MobileTouchControls");
-                touchControls = touchObj.AddComponent<MobileTouchControls>();
+                GameObject touchObj = new GameObject("OptimizedMobileTouchControls");
+                touchControls = touchObj.AddComponent<OptimizedMobileTouchControls>();
                 touchControls.showOnDesktop = false; // Only show on mobile by default
             }
             

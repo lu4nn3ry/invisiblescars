@@ -69,6 +69,7 @@ namespace InvisibleScars.UI
         private Coroutine typewriterCoroutine;
         private List<GameObject> spawnedButtons = new List<GameObject>();
         private bool isShopOpen = false;
+        private Queue<GameObject> itemButtonPool = new Queue<GameObject>();
         
         /// <summary>
         /// Verifica se a loja está aberta
@@ -240,7 +241,13 @@ namespace InvisibleScars.UI
         {
             GameObject buttonObj;
 
-            if (itemButtonPrefab != null)
+            if (itemButtonPool.Count > 0)
+            {
+                buttonObj = itemButtonPool.Dequeue();
+                buttonObj.SetActive(true);
+                buttonObj.transform.SetParent(container);
+            }
+            else if (itemButtonPrefab != null)
             {
                 buttonObj = Instantiate(itemButtonPrefab, container);
             }
@@ -325,7 +332,10 @@ namespace InvisibleScars.UI
             foreach (var btn in spawnedButtons)
             {
                 if (btn != null)
-                    Destroy(btn);
+                {
+                    btn.SetActive(false);
+                    itemButtonPool.Enqueue(btn);
+                }
             }
             spawnedButtons.Clear();
         }
