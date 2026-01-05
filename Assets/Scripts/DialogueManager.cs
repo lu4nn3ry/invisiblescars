@@ -35,7 +35,6 @@ public class DialogueManager : MonoBehaviour
     private int currentLineIndex = 0;
     private bool isTyping = false;
     private Coroutine typingCoroutine;
-    private Queue<GameObject> choiceButtonPool = new Queue<GameObject>();
 
     private void Awake()
     {
@@ -131,16 +130,7 @@ public class DialogueManager : MonoBehaviour
 
         foreach (Choice choice in currentDialogue.choices)
         {
-            GameObject button;
-            if (choiceButtonPool.Count > 0)
-            {
-                button = choiceButtonPool.Dequeue();
-                button.SetActive(true);
-            }
-            else
-            {
-                button = Instantiate(choiceButtonPrefab, choiceContainer);
-            }
+            GameObject button = Instantiate(choiceButtonPrefab, choiceContainer);
             button.GetComponentInChildren<TextMeshProUGUI>().text = choice.text;
             button.GetComponent<Button>().onClick.AddListener(() => OnChoiceSelected(choice));
         }
@@ -160,8 +150,7 @@ public class DialogueManager : MonoBehaviour
     {
         foreach (Transform child in choiceContainer)
         {
-            child.gameObject.SetActive(false);
-            choiceButtonPool.Enqueue(child.gameObject);
+            Destroy(child.gameObject);
         }
     }
 

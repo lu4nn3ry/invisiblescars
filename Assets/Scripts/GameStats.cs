@@ -56,6 +56,15 @@ public class GameStats : MonoBehaviour
     public List<string> choiceHistory = new List<string>();
     public Dictionary<string, int> choicePatterns = new Dictionary<string, int>();
 
+    // ===== SISTEMA DE PERFIL COMPORTAMENTAL =====
+    // Rastreia tendências do jogador: impulsivo, reflexivo, evasivo
+    public int impulsiveScore = 0;    // Decisões rápidas, emocionais, confrontativas
+    public int reflectiveScore = 0;   // Decisões ponderadas, analíticas, cautelosas
+    public int evasiveScore = 0;      // Evita conflito, procrastina, foge de responsabilidade
+    
+    // Tipo de perfil dominante (calculado automaticamente)
+    public string dominantProfile = "neutral"; // "impulsive", "reflective", "evasive", "neutral"
+
     private GameObject hudPanel;
     private Text relationshipText;
     private Text freedomText;
@@ -146,6 +155,22 @@ public class GameStats : MonoBehaviour
                 entitiesAwareness = Mathf.Clamp(entitiesAwareness + value, 0, 4);
                 Debug.Log($"Entities Awareness: {entitiesAwareness}/4");
                 break;
+            // ===== PERFIL COMPORTAMENTAL =====
+            case "impulsive":
+                impulsiveScore = Mathf.Clamp(impulsiveScore + value, 0, 100);
+                UpdateDominantProfile();
+                Debug.Log($"Impulsive Score: {impulsiveScore}");
+                break;
+            case "reflective":
+                reflectiveScore = Mathf.Clamp(reflectiveScore + value, 0, 100);
+                UpdateDominantProfile();
+                Debug.Log($"Reflective Score: {reflectiveScore}");
+                break;
+            case "evasive":
+                evasiveScore = Mathf.Clamp(evasiveScore + value, 0, 100);
+                UpdateDominantProfile();
+                Debug.Log($"Evasive Score: {evasiveScore}");
+                break;
         }
         UpdateHUD();
     }
@@ -215,6 +240,85 @@ public class GameStats : MonoBehaviour
         {
             choicePatterns[choiceTag] = 1;
         }
+    }
+
+    /// <summary>
+    /// Registra uma escolha comportamental e atualiza o perfil do jogador.
+    /// choiceType: "impulsive", "reflective", "evasive"
+    /// </summary>
+    public void RegisterBehavioralChoice(string choiceType, int weight = 10)
+    {
+        switch (choiceType.ToLower())
+        {
+            case "impulsive":
+            case "impulsivo":
+                ModifyStat("impulsive", weight);
+                break;
+            case "reflective":
+            case "reflexivo":
+                ModifyStat("reflective", weight);
+                break;
+            case "evasive":
+            case "evasivo":
+                ModifyStat("evasive", weight);
+                break;
+        }
+        
+        LogChoice($"{choiceType}:{weight}");
+    }
+
+    /// <summary>
+    /// Atualiza o perfil dominante baseado nas pontuações
+    /// </summary>
+    private void UpdateDominantProfile()
+    {
+        int maxScore = Mathf.Max(impulsiveScore, Mathf.Max(reflectiveScore, evasiveScore));
+        
+        // Requer pelo menos 20 pontos para definir um perfil dominante
+        if (maxScore < 20)
+        {
+            dominantProfile = "neutral";
+            return;
+        }
+        
+        // Verifica se há um vencedor claro (pelo menos 10 pontos de diferença)
+        int secondMax = 0;
+        if (impulsiveScore == maxScore)
+            secondMax = Mathf.Max(reflectiveScore, evasiveScore);
+        else if (reflectiveScore == maxScore)
+            secondMax = Mathf.Max(impulsiveScore, evasiveScore);
+        else
+            secondMax = Mathf.Max(impulsiveScore, reflectiveScore);
+        
+        if (maxScore - secondMax < 10)
+        {
+            dominantProfile = "mixed";
+            return;
+        }
+        
+        if (impulsiveScore == maxScore)
+            dominantProfile = "impulsive";
+        else if (reflectiveScore == maxScore)
+            dominantProfile = "reflective";
+        else
+            dominantProfile = "evasive";
+        
+        Debug.Log($"Perfil Dominante Atualizado: {dominantProfile}");
+    }
+
+    /// <summary>
+    /// Retorna o perfil comportamental atual para uso pela Ellysa
+    /// </summary>
+    public Dictionary<string, object> GetBehavioralProfile()
+    {
+        return new Dictionary<string, object>
+        {
+            { "impulsive", impulsiveScore },
+            { "reflective", reflectiveScore },
+            { "evasive", evasiveScore },
+            { "dominant", dominantProfile },
+            { "totalChoices", choiceHistory.Count }
+        };
     }
 
     public void CreateHUD(Canvas canvas)
@@ -302,6 +406,11 @@ public class GameStats : MonoBehaviour
         ato2Ending = "";
         ato3Stance = "";
         ato3Choice = "";
+        // Reset perfil comportamental
+        impulsiveScore = 0;
+        reflectiveScore = 0;
+        evasiveScore = 0;
+        dominantProfile = "neutral";
         choiceHistory.Clear();
         choicePatterns.Clear();
         UpdateHUD();

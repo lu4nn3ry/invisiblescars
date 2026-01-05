@@ -44,6 +44,12 @@ public class SaveData
     public string ato3Choice = "";
     public string selectedCharacter = "";
     
+    // ===== SISTEMA DE PERFIL COMPORTAMENTAL =====
+    public int impulsiveScore = 0;
+    public int reflectiveScore = 0;
+    public int evasiveScore = 0;
+    public string dominantProfile = "neutral";
+    
     // History tracking
     public List<string> choiceHistory = new List<string>();
     public int totalPlaythroughs = 0;
@@ -137,6 +143,11 @@ public class SaveSystem : MonoBehaviour
         currentSave.ato3Choice = stats.ato3Choice;
         currentSave.selectedCharacter = stats.selectedCharacter;
         currentSave.choiceHistory = new List<string>(stats.choiceHistory);
+        // Perfil comportamental
+        currentSave.impulsiveScore = stats.impulsiveScore;
+        currentSave.reflectiveScore = stats.reflectiveScore;
+        currentSave.evasiveScore = stats.evasiveScore;
+        currentSave.dominantProfile = stats.dominantProfile;
     }
 
     private void SyncToGameStats()
@@ -164,6 +175,11 @@ public class SaveSystem : MonoBehaviour
         stats.ato3Choice = currentSave.ato3Choice;
         stats.selectedCharacter = currentSave.selectedCharacter;
         stats.choiceHistory = new List<string>(currentSave.choiceHistory);
+        // Perfil comportamental
+        stats.impulsiveScore = currentSave.impulsiveScore;
+        stats.reflectiveScore = currentSave.reflectiveScore;
+        stats.evasiveScore = currentSave.evasiveScore;
+        stats.dominantProfile = currentSave.dominantProfile;
     }
 
     public void LogDecision(string decision)
