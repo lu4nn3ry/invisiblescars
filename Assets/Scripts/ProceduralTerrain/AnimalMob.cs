@@ -75,7 +75,15 @@ public class AnimalMob : MonoBehaviour
         rb.drag = 1f;
         rb.constraints = RigidbodyConstraints.FreezeRotation;
         
-        gameObject.tag = "Animal";
+        // Try to set tag (may fail if tag doesn't exist)
+        try
+        {
+            gameObject.tag = "Animal";
+        }
+        catch
+        {
+            // Tag doesn't exist, ignore
+        }
         
         Debug.Log($"🐄 {animalName} spawned at {transform.position}");
     }
