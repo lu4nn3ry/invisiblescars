@@ -68,6 +68,12 @@ namespace InvisibleScars.UI
         private bool isTyping = false;
         private Coroutine typewriterCoroutine;
         private List<GameObject> spawnedButtons = new List<GameObject>();
+        private bool isShopOpen = false;
+        
+        /// <summary>
+        /// Verifica se a loja está aberta
+        /// </summary>
+        public bool IsOpen => isShopOpen;
 
         private void Awake()
         {
@@ -123,6 +129,7 @@ namespace InvisibleScars.UI
             if (shopkeeper == null) return;
 
             currentShopkeeper = shopkeeper;
+            isShopOpen = true;
             
             // Configura UI
             if (shopPanel != null)
@@ -166,6 +173,7 @@ namespace InvisibleScars.UI
 
             ClearSelectedItem();
             currentShopkeeper = null;
+            isShopOpen = false;
 
             // Retoma o jogo
             Time.timeScale = 1f;

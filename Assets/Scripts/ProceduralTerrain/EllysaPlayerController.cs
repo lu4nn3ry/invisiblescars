@@ -640,7 +640,9 @@ public class EllysaPlayerController : MonoBehaviour
 
         foreach (var col in colliders)
         {
-            if (col.CompareTag("Interactable"))
+            // Verifica se é NPC ou tem tag Interactable
+            if (col.GetComponent<NPCShopkeeper>() != null || 
+                (col.gameObject.tag != "Untagged" && col.CompareTag("Interactable")))
             {
                 nearestInteractable = col.gameObject;
                 canInteract = true;

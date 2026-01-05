@@ -202,9 +202,9 @@ namespace InvisibleScars.Player
             PerformAttackAnimation();
             
             // Fecha loja se estava aberta
-            if (ShopUI.Instance != null && ShopUI.Instance.IsOpen)
+            if (InvisibleScars.UI.ShopUI.Instance != null && InvisibleScars.UI.ShopUI.Instance.IsOpen)
             {
-                ShopUI.Instance.CloseShop();
+                InvisibleScars.UI.ShopUI.Instance.CloseShop();
             }
         }
         
