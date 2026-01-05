@@ -38,6 +38,8 @@ namespace InvisibleScars.UI
         public bool InventoryPressed { get; private set; }
         public bool SprintHeld { get; private set; }
         public bool CrouchPressed { get; private set; }
+        public bool ZoomHeld { get; private set; }
+        public bool ReloadPressed { get; private set; }
 
         // UI Elements
         private Canvas canvas;
@@ -49,6 +51,8 @@ namespace InvisibleScars.UI
         private RectTransform inventoryButton;
         private RectTransform sprintButton;
         private RectTransform crouchButton;
+        private RectTransform zoomButton;
+        private RectTransform reloadButton;
         private RectTransform lookArea;
 
         // Touch tracking
@@ -64,6 +68,7 @@ namespace InvisibleScars.UI
         private bool wasInteractPressed;
         private bool wasInventoryPressed;
         private bool wasCrouchPressed;
+        private bool wasReloadPressed;
 
         private void Awake()
         {
@@ -104,6 +109,7 @@ namespace InvisibleScars.UI
             InteractPressed = false;
             InventoryPressed = false;
             CrouchPressed = false;
+            ReloadPressed = false;
             LookInput = Vector2.zero;
 
             // Process touch input
@@ -250,6 +256,22 @@ namespace InvisibleScars.UI
             inventoryButton.anchorMin = new Vector2(1, 1);
             inventoryButton.anchorMax = new Vector2(1, 1);
             inventoryButton.pivot = new Vector2(1, 1);
+            
+            // Zoom button (left of attack button)
+            zoomButton = CreateButton("ZoomButton",
+                new Vector2(-margin - buttonSize - 20, margin),
+                new Color(0.2f, 0.6f, 0.8f, opacity), "🔍", buttonSize);
+            zoomButton.anchorMin = new Vector2(1, 0);
+            zoomButton.anchorMax = new Vector2(1, 0);
+            zoomButton.pivot = new Vector2(1, 0);
+            
+            // Reload button (above attack button)
+            reloadButton = CreateButton("ReloadButton",
+                new Vector2(-margin, margin + buttonSize + 20),
+                new Color(0.8f, 0.6f, 0.2f, opacity), "🔄", buttonSize * 0.8f);
+            reloadButton.anchorMin = new Vector2(1, 0);
+            reloadButton.anchorMax = new Vector2(1, 0);
+            reloadButton.pivot = new Vector2(1, 0);
         }
 
         private RectTransform CreateButton(string name, Vector2 position, Color color, string label, float size = -1)
@@ -378,6 +400,20 @@ namespace InvisibleScars.UI
                 buttonTouchIds[touchId] = 5;
                 return;
             }
+            
+            if (IsInButton(touchPos, zoomButton))
+            {
+                ZoomHeld = true;
+                buttonTouchIds[touchId] = 6;
+                return;
+            }
+            
+            if (IsInButton(touchPos, reloadButton))
+            {
+                ReloadPressed = true;
+                buttonTouchIds[touchId] = 7;
+                return;
+            }
 
             // Check look area (right side of screen, not on buttons)
             if (touchPos.x > Screen.width * 0.35f && lookTouchId == -1)
@@ -450,6 +486,7 @@ namespace InvisibleScars.UI
                 {
                     case 0: JumpHeld = false; break;
                     case 4: SprintHeld = false; break;
+                    case 6: ZoomHeld = false; break;
                 }
                 buttonTouchIds.Remove(touchId);
             }
