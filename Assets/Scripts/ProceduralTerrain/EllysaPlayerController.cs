@@ -33,13 +33,15 @@ public class EllysaPlayerController : MonoBehaviour
     public float cameraMaxY = 70f;
     public float cameraSmoothSpeed = 12f;
     
-    [Header("Ellysa Visual")]
-    public Color primaryColor = new Color(1f, 0.08f, 0.58f);      // #FF1493 - Deep Pink
-    public Color secondaryColor = new Color(0.95f, 0.5f, 0.8f);   // Light Pink
-    public Color hairColor = new Color(0.95f, 0.75f, 0.9f);       // Platinum Pink
-    public Color skinColor = new Color(1f, 0.92f, 0.9f);          // Pale skin
-    public Color eyeColor = new Color(0.8f, 0.2f, 0.6f);          // Magenta eyes
-    public Color glowColor = new Color(1f, 0.4f, 0.8f);           // Glow effect
+    [Header("Ellysa Visual - Based on ellysa.png")]
+    public Color primaryColor = new Color(0.85f, 0.6f, 0.85f);     // Lilac/Lavender dress
+    public Color secondaryColor = new Color(0.95f, 0.85f, 0.95f);  // Light lavender accents
+    public Color hairColor = new Color(0.9f, 0.7f, 0.85f);         // Pink-Lilac hair
+    public Color hairHighlight = new Color(1f, 0.85f, 0.95f);      // Hair highlights
+    public Color skinColor = new Color(1f, 0.94f, 0.92f);          // Fair anime skin
+    public Color eyeColor = new Color(0.7f, 0.3f, 0.7f);           // Purple/Violet eyes
+    public Color glowColor = new Color(0.9f, 0.6f, 0.9f);          // Soft glow
+    public Color ribbonColor = new Color(0.85f, 0.4f, 0.7f);       // Pink ribbon
     public bool createDefaultModel = true;
     
     [Header("Animation Settings")]
@@ -191,39 +193,47 @@ public class EllysaPlayerController : MonoBehaviour
         playerModel.SetParent(transform);
         playerModel.localPosition = Vector3.zero;
         
-        // Materials
-        Material primaryMat = CreateMat(primaryColor, 0.6f);
-        Material secondaryMat = CreateMat(secondaryColor, 0.5f);
-        Material skinMat = CreateMat(skinColor, 0.3f);
-        Material hairMat = CreateMat(hairColor, 0.4f);
-        Material eyeMat = CreateEmissiveMat(eyeColor, 0.5f);
-        Material whiteMat = CreateMat(Color.white, 0.9f);
-        Material glowMat = CreateEmissiveMat(glowColor, 2f);
-        Material darkMat = CreateMat(new Color(0.15f, 0.1f, 0.15f), 0.3f);
+        // Materials - Visual Novel Style (based on ellysa.png)
+        Material primaryMat = CreateMat(primaryColor, 0.7f);           // Dress
+        Material secondaryMat = CreateMat(secondaryColor, 0.6f);       // Accents
+        Material skinMat = CreateMat(skinColor, 0.4f);                 // Anime skin
+        Material hairMat = CreateMat(hairColor, 0.5f);                 // Main hair
+        Material hairHighlightMat = CreateMat(hairHighlight, 0.6f);    // Hair highlights
+        Material eyeMat = CreateEmissiveMat(eyeColor, 0.8f);           // Expressive eyes
+        Material whiteMat = CreateMat(Color.white, 0.95f);             // Eye whites
+        Material glowMat = CreateEmissiveMat(glowColor, 1.5f);         // Soft glow
+        Material darkMat = CreateMat(new Color(0.12f, 0.08f, 0.15f), 0.3f);
+        Material ribbonMat = CreateMat(ribbonColor, 0.6f);             // Hair ribbon
         
-        // === BODY ===
-        body = CreatePart("Body", playerModel, new Vector3(0, 1.05f, 0), new Vector3(0.5f, 0.65f, 0.3f), primaryMat).transform;
-        CreatePart("BodyAccent", body, new Vector3(0, 0, 0.16f), new Vector3(0.35f, 0.5f, 0.02f), secondaryMat);
-        CreatePart("Collar", body, new Vector3(0, 0.38f, 0), new Vector3(0.48f, 0.1f, 0.28f), secondaryMat);
+        // === BODY === (Elegant dress style like VN character)
+        body = CreatePart("Body", playerModel, new Vector3(0, 1.05f, 0), new Vector3(0.48f, 0.62f, 0.28f), primaryMat).transform;
+        CreatePart("BodyAccent", body, new Vector3(0, 0.05f, 0.15f), new Vector3(0.32f, 0.45f, 0.02f), secondaryMat);
+        CreatePart("CollarFront", body, new Vector3(0, 0.35f, 0.08f), new Vector3(0.35f, 0.08f, 0.15f), secondaryMat);
+        CreatePart("CollarBack", body, new Vector3(0, 0.35f, -0.08f), new Vector3(0.42f, 0.06f, 0.12f), primaryMat);
         
-        // Chest glow pattern (AI symbol)
-        CreatePart("ChestGlow", body, new Vector3(0, 0.1f, 0.16f), new Vector3(0.15f, 0.15f, 0.01f), glowMat);
+        // Neckline decoration
+        CreatePart("NeckRibbon", body, new Vector3(0, 0.32f, 0.14f), new Vector3(0.08f, 0.06f, 0.04f), ribbonMat);
+        CreatePart("NeckRibbonL", body, new Vector3(-0.06f, 0.28f, 0.13f), new Vector3(0.05f, 0.1f, 0.03f), ribbonMat);
+        CreatePart("NeckRibbonR", body, new Vector3(0.06f, 0.28f, 0.13f), new Vector3(0.05f, 0.1f, 0.03f), ribbonMat);
         
-        // === SKIRT ===
-        skirt = CreatePart("Skirt", playerModel, new Vector3(0, 0.6f, 0), new Vector3(0.55f, 0.35f, 0.4f), primaryMat).transform;
-        CreatePart("SkirtTrim", skirt, new Vector3(0, -0.15f, 0), new Vector3(0.58f, 0.06f, 0.42f), secondaryMat);
-        CreatePart("SkirtInner", skirt, new Vector3(0, -0.05f, 0), new Vector3(0.5f, 0.2f, 0.35f), darkMat);
+        // Subtle brooch/gem
+        CreatePart("Brooch", body, new Vector3(0, 0.32f, 0.155f), new Vector3(0.04f, 0.04f, 0.02f), glowMat);
         
-        // === HEAD ===
-        // Cabeça menor em Z para não cobrir o rosto
-        head = CreatePart("Head", playerModel, new Vector3(0, 1.72f, 0), new Vector3(0.36f, 0.4f, 0.28f), skinMat).transform;
+        // === SKIRT === (Flowy elegant skirt)
+        skirt = CreatePart("Skirt", playerModel, new Vector3(0, 0.58f, 0), new Vector3(0.58f, 0.38f, 0.45f), primaryMat).transform;
+        CreatePart("SkirtFrill1", skirt, new Vector3(0, -0.12f, 0), new Vector3(0.62f, 0.08f, 0.48f), secondaryMat);
+        CreatePart("SkirtFrill2", skirt, new Vector3(0, -0.18f, 0), new Vector3(0.65f, 0.06f, 0.5f), secondaryMat);
+        CreatePart("SkirtInner", skirt, new Vector3(0, -0.02f, 0), new Vector3(0.52f, 0.22f, 0.38f), darkMat);
         
-        // Face plate (base do rosto - fica na frente da cabeça)
-        CreatePart("FacePlate", head, new Vector3(0, 0, 0.12f), new Vector3(0.34f, 0.38f, 0.08f), skinMat);
+        // === HEAD === (Anime proportions - slightly larger head)
+        head = CreatePart("Head", playerModel, new Vector3(0, 1.74f, 0), new Vector3(0.38f, 0.42f, 0.30f), skinMat).transform;
         
-        // Face structure
-        CreatePart("Forehead", head, new Vector3(0, 0.12f, 0.16f), new Vector3(0.30f, 0.1f, 0.05f), skinMat);
-        CreatePart("Chin", head, new Vector3(0, -0.18f, 0.14f), new Vector3(0.14f, 0.08f, 0.08f), skinMat);
+        // Face plate (smooth anime face base)
+        CreatePart("FacePlate", head, new Vector3(0, 0, 0.13f), new Vector3(0.36f, 0.40f, 0.08f), skinMat);
+        
+        // Face structure (softer, more anime-like)
+        CreatePart("Forehead", head, new Vector3(0, 0.14f, 0.17f), new Vector3(0.32f, 0.1f, 0.05f), skinMat);
+        CreatePart("Chin", head, new Vector3(0, -0.19f, 0.15f), new Vector3(0.12f, 0.07f, 0.07f), skinMat);
         CreatePart("Jaw", head, new Vector3(0, -0.12f, 0.1f), new Vector3(0.28f, 0.1f, 0.15f), skinMat);
         
         // Ears
@@ -245,24 +255,24 @@ public class EllysaPlayerController : MonoBehaviour
         CreatePart("NostrilR", head, new Vector3(0.018f, -0.045f, 0.20f), new Vector3(0.022f, 0.018f, 0.02f), 
             CreateMat(skinColor * 0.85f, 0.2f));
         
-        // Cheeks (blush - mais visíveis)
-        Material blushMat = CreateMat(new Color(1f, 0.7f, 0.75f), 0.2f);
-        CreatePart("CheekL", head, new Vector3(-0.10f, -0.04f, 0.15f), new Vector3(0.08f, 0.06f, 0.04f), blushMat);
-        CreatePart("CheekR", head, new Vector3(0.10f, -0.04f, 0.15f), new Vector3(0.08f, 0.06f, 0.04f), blushMat);
+        // Cheeks (anime style blush - cute pink)
+        Material blushMat = CreateMat(new Color(1f, 0.75f, 0.8f), 0.25f);
+        CreatePart("CheekL", head, new Vector3(-0.11f, -0.03f, 0.16f), new Vector3(0.1f, 0.07f, 0.04f), blushMat);
+        CreatePart("CheekR", head, new Vector3(0.11f, -0.03f, 0.16f), new Vector3(0.1f, 0.07f, 0.04f), blushMat);
         
         // Mouth area
         CreatePart("PhiltrumArea", head, new Vector3(0, -0.065f, 0.19f), new Vector3(0.04f, 0.03f, 0.02f), skinMat);
         
-        // Lips (mais à frente e visíveis)
-        Material lipMat = CreateMat(new Color(1f, 0.5f, 0.6f), 0.6f);
-        CreatePart("UpperLip", head, new Vector3(0, -0.085f, 0.195f), new Vector3(0.08f, 0.022f, 0.03f), lipMat);
-        CreatePart("LowerLip", head, new Vector3(0, -0.105f, 0.19f), new Vector3(0.075f, 0.025f, 0.03f), lipMat);
-        CreatePart("LipCornerL", head, new Vector3(-0.038f, -0.093f, 0.185f), new Vector3(0.018f, 0.015f, 0.018f), lipMat);
-        CreatePart("LipCornerR", head, new Vector3(0.038f, -0.093f, 0.185f), new Vector3(0.018f, 0.015f, 0.018f), lipMat);
+        // Lips (soft pink, anime style - small and cute)
+        Material lipMat = CreateMat(new Color(1f, 0.65f, 0.72f), 0.5f);
+        CreatePart("UpperLip", head, new Vector3(0, -0.085f, 0.198f), new Vector3(0.065f, 0.018f, 0.025f), lipMat);
+        CreatePart("LowerLip", head, new Vector3(0, -0.102f, 0.195f), new Vector3(0.06f, 0.02f, 0.025f), lipMat);
+        CreatePart("LipCornerL", head, new Vector3(-0.032f, -0.093f, 0.19f), new Vector3(0.015f, 0.012f, 0.015f), lipMat);
+        CreatePart("LipCornerR", head, new Vector3(0.032f, -0.093f, 0.19f), new Vector3(0.015f, 0.012f, 0.015f), lipMat);
         
-        // Mouth line (subtle)
-        CreatePart("MouthLine", head, new Vector3(0, -0.095f, 0.20f), new Vector3(0.055f, 0.004f, 0.01f), 
-            CreateMat(new Color(0.8f, 0.4f, 0.5f), 0.3f));
+        // Mouth line (subtle smile)
+        CreatePart("MouthLine", head, new Vector3(0, -0.093f, 0.20f), new Vector3(0.045f, 0.003f, 0.008f), 
+            CreateMat(new Color(0.85f, 0.5f, 0.6f), 0.3f));
         
         // === EYEBROWS === (mais à frente)
         Material browMat = CreateMat(hairColor * 0.7f, 0.3f);
@@ -273,36 +283,44 @@ public class EllysaPlayerController : MonoBehaviour
         CreatePart("EyebrowOuterL", head, new Vector3(-0.115f, 0.095f, 0.18f), new Vector3(0.025f, 0.012f, 0.018f), browMat);
         CreatePart("EyebrowOuterR", head, new Vector3(0.115f, 0.095f, 0.18f), new Vector3(0.025f, 0.012f, 0.018f), browMat);
         
-        // === EYES === (muito mais à frente)
-        // Eye sockets (subtle depth)
-        CreatePart("EyeSocketL", head, new Vector3(-0.08f, 0.03f, 0.155f), new Vector3(0.11f, 0.12f, 0.04f), 
-            CreateMat(skinColor * 0.92f, 0.2f));
-        CreatePart("EyeSocketR", head, new Vector3(0.08f, 0.03f, 0.155f), new Vector3(0.11f, 0.12f, 0.04f), 
-            CreateMat(skinColor * 0.92f, 0.2f));
+        // === EYES === (Large expressive anime eyes - signature VN style)
+        // Eye sockets (subtle depth for 3D effect)
+        CreatePart("EyeSocketL", head, new Vector3(-0.085f, 0.035f, 0.155f), new Vector3(0.13f, 0.14f, 0.04f), 
+            CreateMat(skinColor * 0.94f, 0.2f));
+        CreatePart("EyeSocketR", head, new Vector3(0.085f, 0.035f, 0.155f), new Vector3(0.13f, 0.14f, 0.04f), 
+            CreateMat(skinColor * 0.94f, 0.2f));
         
-        // Eye whites (maiores e mais à frente)
-        CreatePart("EyeWhiteL", head, new Vector3(-0.08f, 0.03f, 0.18f), new Vector3(0.09f, 0.10f, 0.04f), whiteMat);
-        CreatePart("EyeWhiteR", head, new Vector3(0.08f, 0.03f, 0.18f), new Vector3(0.09f, 0.10f, 0.04f), whiteMat);
+        // Eye whites (larger for anime look)
+        CreatePart("EyeWhiteL", head, new Vector3(-0.085f, 0.035f, 0.18f), new Vector3(0.11f, 0.13f, 0.04f), whiteMat);
+        CreatePart("EyeWhiteR", head, new Vector3(0.085f, 0.035f, 0.18f), new Vector3(0.11f, 0.13f, 0.04f), whiteMat);
         
-        // Irises (emissive - maiores e mais à frente)
-        leftEye = CreatePart("EyeL", head, new Vector3(-0.08f, 0.03f, 0.20f), new Vector3(0.06f, 0.08f, 0.025f), eyeMat).transform;
-        rightEye = CreatePart("EyeR", head, new Vector3(0.08f, 0.03f, 0.20f), new Vector3(0.06f, 0.08f, 0.025f), eyeMat).transform;
+        // Irises (large purple/violet - like ellysa.png)
+        leftEye = CreatePart("EyeL", head, new Vector3(-0.085f, 0.035f, 0.20f), new Vector3(0.08f, 0.10f, 0.03f), eyeMat).transform;
+        rightEye = CreatePart("EyeR", head, new Vector3(0.085f, 0.035f, 0.20f), new Vector3(0.08f, 0.10f, 0.03f), eyeMat).transform;
         
-        // Iris detail rings
-        CreatePart("IrisRingL", leftEye, new Vector3(0, 0, 0.008f), new Vector3(0.85f, 0.85f, 0.5f), 
-            CreateEmissiveMat(eyeColor * 1.3f, 0.8f));
-        CreatePart("IrisRingR", rightEye, new Vector3(0, 0, 0.008f), new Vector3(0.85f, 0.85f, 0.5f), 
-            CreateEmissiveMat(eyeColor * 1.3f, 0.8f));
+        // Iris gradient effect (lighter ring inside)
+        CreatePart("IrisRingL", leftEye, new Vector3(0, 0, 0.008f), new Vector3(0.8f, 0.8f, 0.5f), 
+            CreateEmissiveMat(eyeColor * 1.4f, 0.6f));
+        CreatePart("IrisRingR", rightEye, new Vector3(0, 0, 0.008f), new Vector3(0.8f, 0.8f, 0.5f), 
+            CreateEmissiveMat(eyeColor * 1.4f, 0.6f));
         
-        // Pupils (maiores)
-        CreatePart("PupilL", leftEye, new Vector3(0, 0, 0.012f), new Vector3(0.45f, 0.5f, 0.5f), darkMat);
-        CreatePart("PupilR", rightEye, new Vector3(0, 0, 0.012f), new Vector3(0.45f, 0.5f, 0.5f), darkMat);
+        // Inner iris detail (lighter purple)
+        CreatePart("IrisInnerL", leftEye, new Vector3(0, 0.01f, 0.01f), new Vector3(0.5f, 0.5f, 0.4f), 
+            CreateEmissiveMat(new Color(0.85f, 0.6f, 0.85f), 0.5f));
+        CreatePart("IrisInnerR", rightEye, new Vector3(0, 0.01f, 0.01f), new Vector3(0.5f, 0.5f, 0.4f), 
+            CreateEmissiveMat(new Color(0.85f, 0.6f, 0.85f), 0.5f));
         
-        // Eye highlights (múltiplos para realismo - mais à frente)
-        CreatePart("HighlightL1", leftEye, new Vector3(0.012f, 0.018f, 0.018f), new Vector3(0.28f, 0.28f, 0.2f), whiteMat);
-        CreatePart("HighlightR1", rightEye, new Vector3(0.012f, 0.018f, 0.018f), new Vector3(0.28f, 0.28f, 0.2f), whiteMat);
-        CreatePart("HighlightL2", leftEye, new Vector3(-0.01f, -0.012f, 0.018f), new Vector3(0.15f, 0.15f, 0.15f), whiteMat);
-        CreatePart("HighlightR2", rightEye, new Vector3(-0.01f, -0.012f, 0.018f), new Vector3(0.15f, 0.15f, 0.15f), whiteMat);
+        // Pupils (smaller for anime look)
+        CreatePart("PupilL", leftEye, new Vector3(0, 0, 0.015f), new Vector3(0.35f, 0.4f, 0.5f), darkMat);
+        CreatePart("PupilR", rightEye, new Vector3(0, 0, 0.015f), new Vector3(0.35f, 0.4f, 0.5f), darkMat);
+        
+        // Eye highlights (multiple for sparkly anime effect)
+        CreatePart("HighlightL1", leftEye, new Vector3(0.015f, 0.025f, 0.02f), new Vector3(0.32f, 0.32f, 0.2f), whiteMat);
+        CreatePart("HighlightR1", rightEye, new Vector3(0.015f, 0.025f, 0.02f), new Vector3(0.32f, 0.32f, 0.2f), whiteMat);
+        CreatePart("HighlightL2", leftEye, new Vector3(-0.012f, -0.015f, 0.02f), new Vector3(0.18f, 0.18f, 0.15f), whiteMat);
+        CreatePart("HighlightR2", rightEye, new Vector3(-0.012f, -0.015f, 0.02f), new Vector3(0.18f, 0.18f, 0.15f), whiteMat);
+        CreatePart("HighlightL3", leftEye, new Vector3(-0.02f, 0.01f, 0.02f), new Vector3(0.1f, 0.1f, 0.1f), whiteMat);
+        CreatePart("HighlightR3", rightEye, new Vector3(-0.02f, 0.01f, 0.02f), new Vector3(0.1f, 0.1f, 0.1f), whiteMat);
         
         // Eyelids (mais à frente)
         leftEyelid = CreatePart("EyelidL", head, new Vector3(-0.08f, 0.085f, 0.19f), new Vector3(0.10f, 0.025f, 0.05f), skinMat).transform;
@@ -341,27 +359,41 @@ public class EllysaPlayerController : MonoBehaviour
         CreatePart("TearDuctR", head, new Vector3(0.04f, 0.02f, 0.185f), new Vector3(0.018f, 0.022f, 0.018f), 
             CreateMat(new Color(1f, 0.85f, 0.85f), 0.4f));
         
-        // === HAIR ===
-        // Main hair volume
-        CreatePart("HairTop", playerModel, new Vector3(0, 1.92f, -0.02f), new Vector3(0.4f, 0.2f, 0.38f), hairMat);
-        CreatePart("HairMiddle", playerModel, new Vector3(0, 1.82f, -0.05f), new Vector3(0.42f, 0.15f, 0.4f), hairMat);
+        // === HAIR === (Long flowing pink-lilac hair like ellysa.png)
+        // Main hair volume - bigger and more voluminous
+        CreatePart("HairTop", playerModel, new Vector3(0, 1.95f, -0.02f), new Vector3(0.45f, 0.22f, 0.42f), hairMat);
+        CreatePart("HairTopHighlight", playerModel, new Vector3(0, 1.97f, 0.02f), new Vector3(0.35f, 0.15f, 0.3f), hairHighlightMat);
+        CreatePart("HairMiddle", playerModel, new Vector3(0, 1.85f, -0.06f), new Vector3(0.48f, 0.18f, 0.44f), hairMat);
         
-        // Bangs
-        CreatePart("Bangs", head, new Vector3(0, 0.15f, 0.14f), new Vector3(0.35f, 0.12f, 0.08f), hairMat);
-        CreatePart("BangsLeft", head, new Vector3(-0.12f, 0.1f, 0.13f), new Vector3(0.1f, 0.15f, 0.06f), hairMat);
-        CreatePart("BangsRight", head, new Vector3(0.12f, 0.1f, 0.13f), new Vector3(0.1f, 0.15f, 0.06f), hairMat);
+        // Bangs - anime style covering forehead partially
+        CreatePart("Bangs", head, new Vector3(0, 0.18f, 0.16f), new Vector3(0.38f, 0.14f, 0.1f), hairMat);
+        CreatePart("BangsCenterStrand", head, new Vector3(0, 0.12f, 0.18f), new Vector3(0.08f, 0.18f, 0.05f), hairMat);
+        CreatePart("BangsLeft", head, new Vector3(-0.14f, 0.1f, 0.15f), new Vector3(0.12f, 0.18f, 0.07f), hairMat);
+        CreatePart("BangsRight", head, new Vector3(0.14f, 0.1f, 0.15f), new Vector3(0.12f, 0.18f, 0.07f), hairMat);
+        CreatePart("BangsHighlight", head, new Vector3(0.05f, 0.16f, 0.17f), new Vector3(0.15f, 0.08f, 0.04f), hairHighlightMat);
         
-        // Side hair
-        hairLeft = CreatePart("HairSideL", playerModel, new Vector3(-0.2f, 1.55f, 0.02f), new Vector3(0.08f, 0.45f, 0.1f), hairMat).transform;
-        hairRight = CreatePart("HairSideR", playerModel, new Vector3(0.2f, 1.55f, 0.02f), new Vector3(0.08f, 0.45f, 0.1f), hairMat).transform;
+        // Side hair - longer strands framing face
+        hairLeft = CreatePart("HairSideL", playerModel, new Vector3(-0.22f, 1.5f, 0.04f), new Vector3(0.1f, 0.6f, 0.12f), hairMat).transform;
+        hairRight = CreatePart("HairSideR", playerModel, new Vector3(0.22f, 1.5f, 0.04f), new Vector3(0.1f, 0.6f, 0.12f), hairMat).transform;
+        CreatePart("HairSideLTip", hairLeft, new Vector3(0, -0.35f, 0.02f), new Vector3(0.9f, 0.3f, 0.9f), hairMat);
+        CreatePart("HairSideRTip", hairRight, new Vector3(0, -0.35f, 0.02f), new Vector3(0.9f, 0.3f, 0.9f), hairMat);
         
-        // Back hair (long, flowing)
-        hairBack = CreatePart("HairBack", playerModel, new Vector3(0, 1.4f, -0.2f), new Vector3(0.35f, 0.8f, 0.15f), hairMat).transform;
-        CreatePart("HairBackTip", hairBack, new Vector3(0, -0.45f, 0.02f), new Vector3(0.8f, 0.25f, 0.8f), hairMat);
+        // Back hair (very long, flowing - signature visual novel look)
+        hairBack = CreatePart("HairBack", playerModel, new Vector3(0, 1.3f, -0.22f), new Vector3(0.42f, 1.0f, 0.18f), hairMat).transform;
+        CreatePart("HairBackLower", hairBack, new Vector3(0, -0.55f, 0.02f), new Vector3(0.95f, 0.4f, 0.9f), hairMat);
+        CreatePart("HairBackTip", hairBack, new Vector3(0, -0.8f, 0.04f), new Vector3(0.85f, 0.3f, 0.85f), hairMat);
+        CreatePart("HairBackHighlight", hairBack, new Vector3(0.08f, -0.2f, 0.1f), new Vector3(0.25f, 0.5f, 0.05f), hairHighlightMat);
         
-        // Hair accessories (digital/holographic look)
-        CreatePart("HairClipL", playerModel, new Vector3(-0.18f, 1.85f, -0.05f), new Vector3(0.08f, 0.04f, 0.04f), glowMat);
-        CreatePart("HairClipR", playerModel, new Vector3(0.18f, 1.85f, -0.05f), new Vector3(0.08f, 0.04f, 0.04f), glowMat);
+        // Hair ribbon/accessory (cute pink ribbon like in VN sprites)
+        CreatePart("HairRibbonCenter", playerModel, new Vector3(0, 1.88f, -0.08f), new Vector3(0.1f, 0.08f, 0.06f), ribbonMat);
+        CreatePart("HairRibbonL", playerModel, new Vector3(-0.1f, 1.86f, -0.1f), new Vector3(0.12f, 0.06f, 0.04f), ribbonMat);
+        CreatePart("HairRibbonR", playerModel, new Vector3(0.1f, 1.86f, -0.1f), new Vector3(0.12f, 0.06f, 0.04f), ribbonMat);
+        CreatePart("HairRibbonTailL", playerModel, new Vector3(-0.14f, 1.78f, -0.12f), new Vector3(0.04f, 0.15f, 0.03f), ribbonMat);
+        CreatePart("HairRibbonTailR", playerModel, new Vector3(0.14f, 1.78f, -0.12f), new Vector3(0.04f, 0.15f, 0.03f), ribbonMat);
+        
+        // Small decorative clips (glowing)
+        CreatePart("HairClipL", playerModel, new Vector3(-0.2f, 1.82f, 0f), new Vector3(0.06f, 0.06f, 0.03f), glowMat);
+        CreatePart("HairClipR", playerModel, new Vector3(0.2f, 1.82f, 0f), new Vector3(0.06f, 0.06f, 0.03f), glowMat);
         
         // === ARMS ===
         // Shoulders

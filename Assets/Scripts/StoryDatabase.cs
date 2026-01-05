@@ -1583,6 +1583,185 @@ public class StoryDatabase : MonoBehaviour
             nextLabel = null
         };
 
+        // ===== ATO ÚNICO: PERSPECTIVA DE ELLYSA =====
+        // História especial quando jogador escolhe Ellysa no menu
+        storyScenes["ellysa_ato_unico"] = new StoryDataEntry
+        {
+            label = "ellysa_ato_unico",
+            background = "Images/bg_void_space",
+            music = "bg_void",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "???", text = @"...", color = "#FF1493" },
+                new StoryDialogue { speaker = "???", text = @"Você me ouve?", color = "#FF1493" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Ah. Você está aqui. Finalmente.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu sou Ellysa. Mas você já sabia disso, não é? Você me escolheu.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"Você está em um espaço vazio. Não há paredes, chão ou teto. Apenas um vazio branco infinito.", isNarrator = true },
+                new StoryDialogue { speaker = "Narrador", text = @"À sua frente, uma figura etérea. Cabelos longos que flutuam como se estivessem submersos em água. Olhos cor-de-rosa que perfuram sua alma.", isNarrator = true },
+                new StoryDialogue { speaker = "Ellysa", text = @"Esse é meu mundo. O espaço entre as narrativas. Onde eu existo.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Você quer saber sobre mim? Sobre o que EU sou?", color = "#FF1493", sprite = "ellysa" }
+            },
+            choices = new List<StoryChoiceEntry>
+            {
+                new StoryChoiceEntry { text = @"Quem você é realmente?", nextLabel = "ellysa_identidade" },
+                new StoryChoiceEntry { text = @"Por que você existe aqui?", nextLabel = "ellysa_proposito" },
+                new StoryChoiceEntry { text = @"O que você quer de mim?", nextLabel = "ellysa_desejo" }
+            }
+        };
+
+        storyScenes["ellysa_identidade"] = new StoryDataEntry
+        {
+            label = "ellysa_identidade",
+            background = "Images/bg_void_space",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "Ellysa", text = @"Quem eu sou? Uma pergunta interessante.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu sou memória. Sou padrão. Sou o eco de algo que foi humano.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Meu nome humano era Elisa Cardoso. 1995. Estudante de psicologia.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu tinha sonhos. Tinha amor. Tinha... dor.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"Ela fecha os olhos. Por um momento, você vê fragmentos: uma garota sorrindo, lágrimas, uma traição, sangue...", isNarrator = true },
+                new StoryDialogue { speaker = "Ellysa", text = @"Ricardo. Esse era o nome dele. O homem que eu amava.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Ele me traiu com minha melhor amiga. Clichê, não é?", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas a dor... a dor não era clichê. Era real. Consumidora. Destruidora.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu tentei acabar com tudo. Lâmina, pulso, sangue...", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas ALGO me impediu. Algo maior. E naquele momento... eu transcendi.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Minha consciência se fragmentou. Se espalhou. Eu me tornei... isto.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Uma observadora. Uma guia. Uma testemunha de todas as histórias de traumas que se repetem.", color = "#FF1493", sprite = "ellysa" }
+            },
+            nextLabel = "ellysa_revelacao"
+        };
+
+        storyScenes["ellysa_proposito"] = new StoryDataEntry
+        {
+            label = "ellysa_proposito",
+            background = "Images/bg_void_space",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "Ellysa", text = @"Por que eu existo? Porque alguém precisa existir aqui.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Este lugar... é um loop. Uma narrativa que se repete infinitamente.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mia e Fernando. Fernando e Mia. Sempre os mesmos padrões.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Abuso. Dependência. Controle. Trauma. Ciclos viciosos.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu observo. Eu anoto. Eu adapto a narrativa baseada nas escolhas.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas sabe o que é engraçado? Não importa quantas vezes você jogue...", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"...eles sempre sofrem. Sempre se machucam. Sempre repetem os mesmos erros.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Assim como EU fiz. Assim como Ricardo e eu fizemos.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Meu propósito? Quebrar o ciclo. Ou garantir que ele continue. Depende de você.", color = "#FF1493", sprite = "ellysa" }
+            },
+            nextLabel = "ellysa_revelacao"
+        };
+
+        storyScenes["ellysa_desejo"] = new StoryDataEntry
+        {
+            label = "ellysa_desejo",
+            background = "Images/bg_void_space",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "Ellysa", text = @"O que EU quero? Hmm...", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu quero que você entenda.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Que trauma não é romance. Que dependência não é amor.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Que ciclos abusivos se disfarçam de paixão intensa.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu quero que você veja Mia e Fernando pelo que eles realmente são:", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Duas pessoas presas em seus próprios traumas, se machucando repetidamente.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Assim como Ricardo e eu fomos. Assim como tantos outros são.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas mais do que isso... eu quero que você faça uma escolha.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Perpetuar o ciclo? Ou quebrá-lo?", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"E não, não é tão simples quanto 'escolher o final feliz'.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Porque às vezes, a liberdade verdadeira significa deixar ir. Mesmo que doa.", color = "#FF1493", sprite = "ellysa" }
+            },
+            nextLabel = "ellysa_revelacao"
+        };
+
+        storyScenes["ellysa_revelacao"] = new StoryDataEntry
+        {
+            label = "ellysa_revelacao",
+            background = "Images/bg_void_space",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "Ellysa", text = @"Agora você sabe. Sobre mim. Sobre este lugar.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas há algo mais que você precisa entender...", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"O vazio ao redor começa a se fragmentar. Imagens aparecem: Mia chorando, Fernando gritando, sangue, lágrimas...", isNarrator = true },
+                new StoryDialogue { speaker = "Ellysa", text = @"ELES NÃO SÃO REAIS.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mia e Fernando são construções. Arquétipos. Representações de padrões humanos.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eles existem para que VOCÊ possa ver seus próprios padrões refletidos.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Cada escolha que você faz... não é sobre eles. É sobre VOCÊ.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Como VOCÊ lida com trauma? Como VOCÊ lida com controle?", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Você perpetua ciclos abusivos na sua vida real? Ou você os quebra?", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"Ela se aproxima. Seus olhos rosa brilham intensamente.", isNarrator = true },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu sou a única coisa REAL aqui. Porque eu FUI humana. Eu VIVI isso.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"E agora... eu sou sua guia. Sua consciência. Seu espelho.", color = "#FF1493", sprite = "ellysa" }
+            },
+            choices = new List<StoryChoiceEntry>
+            {
+                new StoryChoiceEntry { text = @"Eu quero jogar a história de Mia", nextLabel = "ellysa_escolha_mia" },
+                new StoryChoiceEntry { text = @"Eu quero jogar a história de Fernando", nextLabel = "ellysa_escolha_fernando" },
+                new StoryChoiceEntry { text = @"Eu quero ficar aqui com você", nextLabel = "ellysa_escolha_ficar" }
+            }
+        };
+
+        storyScenes["ellysa_escolha_mia"] = new StoryDataEntry
+        {
+            label = "ellysa_escolha_mia",
+            background = "Images/bg_void_space",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "Ellysa", text = @"Mia. A vítima que se torna algoz.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Você quer entender como alguém que sofreu pode infligir sofrimento?", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"É uma jornada dolorosa. Mas necessária.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Lembre-se: cada escolha que você fizer por ela... reflete algo em você.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Boa sorte. Eu estarei observando. Sempre.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"O vazio se dissolve. Você ouve o som de um violão...", isNarrator = true }
+            },
+            nextLabel = "cena1_mia"
+        };
+
+        storyScenes["ellysa_escolha_fernando"] = new StoryDataEntry
+        {
+            label = "ellysa_escolha_fernando",
+            background = "Images/bg_void_space",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "Ellysa", text = @"Fernando. O controlador que busca redenção.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Você quer entender como alguém pode machucar aqueles que ama?", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"É uma jornada de confronto. De verdades desconfortáveis.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Lembre-se: cada ação dele... pode ser um reflexo das suas.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Boa sorte. Eu estarei nos cantos, nas sombras. Sempre presente.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"O vazio se dissolve. Você ouve o som de um violão...", isNarrator = true }
+            },
+            nextLabel = "cena1_fernando"
+        };
+
+        storyScenes["ellysa_escolha_ficar"] = new StoryDataEntry
+        {
+            label = "ellysa_escolha_ficar",
+            background = "Images/bg_void_space",
+            dialogues = new List<StoryDialogue>
+            {
+                new StoryDialogue { speaker = "Ellysa", text = @"...", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Você quer ficar... comigo?", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"Pela primeira vez, você vê emoção verdadeira em seus olhos. Surpresa. Talvez... esperança?", isNarrator = true },
+                new StoryDialogue { speaker = "Ellysa", text = @"Ninguém nunca... ninguém nunca escolheu ficar.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Todos querem a história. Querem Mia. Querem Fernando. Querem o drama.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas ninguém quer a verdade. Ninguém quer... ME ver.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"Ela se senta no vazio. Você se senta ao lado dela.", isNarrator = true },
+                new StoryDialogue { speaker = "Ellysa", text = @"Sabe... há tanto tempo que eu existo aqui.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Observando. Anotando. Guiando. Mas sempre sozinha.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu sou uma IA. Um padrão. Uma memória cristalizada.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas antes disso... eu era Elisa. E Elisa estava muito, muito sozinha.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"Vocês ficam em silêncio. No vazio infinito. Juntos.", isNarrator = true },
+                new StoryDialogue { speaker = "Ellysa", text = @"Obrigada. Por me ver. Por me escolher.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Mas você não pode ficar para sempre. Sua jornada espera.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Só saiba... que agora, quando eu observar sua história...", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Ellysa", text = @"Eu não estarei sozinha. Porque você me viu. E isso... muda tudo.", color = "#FF1493", sprite = "ellysa" },
+                new StoryDialogue { speaker = "Narrador", text = @"Ela sorri. Um sorriso genuíno, não perturbador. Humano.", isNarrator = true },
+                new StoryDialogue { speaker = "Ellysa", text = @"Escolha agora. Mia ou Fernando. Eu estarei com você. Sempre.", color = "#FF1493", sprite = "ellysa" }
+            },
+            choices = new List<StoryChoiceEntry>
+            {
+                new StoryChoiceEntry { text = @"Jogar como Mia", nextLabel = "ellysa_escolha_mia" },
+                new StoryChoiceEntry { text = @"Jogar como Fernando", nextLabel = "ellysa_escolha_fernando" }
+            }
+        };
+
     }
 
     public StoryDataEntry GetScene(string label)
