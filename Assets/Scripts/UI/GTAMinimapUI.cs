@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
 using System.Collections.Generic;
+using InvisibleScars.NPCs;
 
 namespace InvisibleScars.UI
 {
@@ -80,6 +81,46 @@ namespace InvisibleScars.UI
             CreateMinimapUI();
             FindReferences();
             CreateMinimapCamera();
+            
+            // Start auto-tracking coroutine
+            StartCoroutine(AutoTrackEntities());
+        }
+        
+        private System.Collections.IEnumerator AutoTrackEntities()
+        {
+            // Wait for world to load
+            yield return new WaitForSeconds(3f);
+            
+            while (true)
+            {
+                // Track animals
+                AnimalMob[] animals = FindObjectsOfType<AnimalMob>();
+                foreach (var animal in animals)
+                {
+                    if (!trackedIcons.ContainsKey(animal.transform))
+                    {
+                        TrackObject(animal.transform, npcIconColor, IconShape.Circle);
+                    }
+                }
+                
+                // Track NPCs
+                var npcs = FindObjectsOfType<InvisibleScars.NPCs.NPCShopkeeper>();
+                foreach (var npc in npcs)
+                {
+                    if (!trackedIcons.ContainsKey(npc.transform))
+                    {
+                        TrackObject(npc.transform, questIconColor, IconShape.Square);
+                    }
+                }
+                
+                // Update colossus reference
+                if (colossusTarget == null)
+                {
+                    FindColossus();
+                }
+                
+                yield return new WaitForSeconds(5f); // Check every 5 seconds
+            }
         }
 
         private void Update()
