@@ -271,6 +271,23 @@ public class DialogueSystem : MonoBehaviour
                 character.textColor = Color.white;
             }
             
+            // Load character sprite
+            if (!string.IsNullOrEmpty(storyDialogue.sprite))
+            {
+                Sprite charSprite = Resources.Load<Sprite>("Images/" + storyDialogue.sprite);
+                if (charSprite == null) charSprite = Resources.Load<Sprite>("Characters/" + storyDialogue.sprite);
+                
+                if (charSprite != null)
+                {
+                    character.portrait = charSprite;
+                    Debug.Log($"Character sprite loaded: {storyDialogue.sprite}");
+                }
+                else
+                {
+                    Debug.LogWarning($"Character sprite not found: {storyDialogue.sprite}");
+                }
+            }
+            
             line.character = character;
             line.text = storyDialogue.text;
             

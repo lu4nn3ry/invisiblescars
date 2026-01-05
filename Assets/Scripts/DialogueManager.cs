@@ -108,7 +108,16 @@ public class DialogueManager : MonoBehaviour
             characterNameText.color = line.character.textColor;
             
             if (line.character.portrait != null)
+            {
                 characterPortrait.sprite = line.character.portrait;
+                characterPortrait.color = Color.white;
+                Debug.Log($"Character portrait displayed: {line.character.name}");
+            }
+            else
+            {
+                characterPortrait.sprite = null;
+                characterPortrait.color = new Color(1, 1, 1, 0);
+            }
         }
 
         if (typingCoroutine != null)
@@ -226,6 +235,23 @@ public class DialogueManager : MonoBehaviour
             else
             {
                 character.textColor = Color.white;
+            }
+            
+            // Load character sprite
+            if (!string.IsNullOrEmpty(storyDialogue.sprite))
+            {
+                Sprite charSprite = Resources.Load<Sprite>("Images/" + storyDialogue.sprite);
+                if (charSprite == null) charSprite = Resources.Load<Sprite>("Characters/" + storyDialogue.sprite);
+                
+                if (charSprite != null)
+                {
+                    character.portrait = charSprite;
+                    Debug.Log($"Character sprite loaded: {storyDialogue.sprite}");
+                }
+                else
+                {
+                    Debug.LogWarning($"Character sprite not found: {storyDialogue.sprite}");
+                }
             }
             
             line.character = character;
