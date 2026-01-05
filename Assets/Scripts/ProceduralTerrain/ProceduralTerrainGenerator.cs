@@ -154,6 +154,13 @@ public class ProceduralTerrainGenerator : MonoBehaviour
         chunk.Initialize(this, coord, chunkSize, terrainScale);
         
         chunks[coord] = chunk;
+        
+        // Spawn procedural content in this chunk
+        ProceduralWorldSpawner spawner = GetComponent<ProceduralWorldSpawner>();
+        if (spawner != null)
+        {
+            spawner.SpawnInChunk(coord, obj);
+        }
     }
     
     public float GetHeight(float worldX, float worldZ)
@@ -183,6 +190,14 @@ public class ProceduralTerrainGenerator : MonoBehaviour
         height *= maxHeight;
         
         return height;
+    }
+    
+    /// <summary>
+    /// Alias for compatibility with spawner system
+    /// </summary>
+    public float GetHeightAtPosition(float worldX, float worldZ)
+    {
+        return GetHeight(worldX, worldZ);
     }
     
     public Color GetTerrainColor(float height, float x, float z)

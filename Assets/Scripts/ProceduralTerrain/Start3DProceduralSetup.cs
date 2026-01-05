@@ -6,6 +6,7 @@ using ProceduralWorld.Buildings;
 using ProceduralWorld.Cities;
 using ProceduralWorld.Core;
 using ProceduralWorld.NPCs;
+using InvisibleScars.UI;
 
 /// <summary>
 /// Sets up the Start3D scene with procedural terrain and player
@@ -48,6 +49,10 @@ public class Start3DProceduralSetup : MonoBehaviour
     [Header("Horse Carts")]
     public bool spawnHorseCarts = true;
     public int horseCartCount = 3;
+    
+    [Header("UI Systems")]
+    public bool createMinimapUI = true;
+    public bool createInventoryUI = true;
     
     [Header("Terrain Settings")]
     public int worldSeed = 12345;
@@ -143,6 +148,12 @@ public class Start3DProceduralSetup : MonoBehaviour
         if (spawnHorseCarts)
         {
             SpawnHorseCarts();
+        }
+        
+        // Setup UI Systems (minimap, inventory)
+        if (createMinimapUI || createInventoryUI)
+        {
+            SetupUISystems();
         }
         
         Debug.Log("✅ Scene setup complete!");
@@ -549,7 +560,17 @@ public class Start3DProceduralSetup : MonoBehaviour
     
     void SpawnAnimals()
     {
+        // Spawn animals with delay to ensure terrain is loaded
+        StartCoroutine(SpawnAnimalsDelayed());
+    }
+    
+    System.Collections.IEnumerator SpawnAnimalsDelayed()
+    {
+        // Wait for terrain to generate and colliders to be ready
+        yield return new WaitForSeconds(2f);
+        
         System.Random rng = new System.Random(worldSeed + 100);
+        int animalsSpawned = 0;
         
         for (int i = 0; i < animalCount; i++)
         {
@@ -577,10 +598,29 @@ public class Start3DProceduralSetup : MonoBehaviour
                 animal.animalType = (AnimalMob.AnimalType)typeIndex;
                 animal.wanderRadius = 15f;
                 animal.moveSpeed = (float)(rng.NextDouble() * 1 + 1.5);
+                
+                animalsSpawned++;
+            }
+            else
+            {
+                // Fallback: spawn at player height if raycast fails
+                spawnPos.y = playerSpawnPosition.y;
+                
+                GameObject animalObj = new GameObject($"Animal_{i}");
+                animalObj.transform.position = spawnPos;
+                
+                AnimalMob animal = animalObj.AddComponent<AnimalMob>();
+                
+                int typeIndex = rng.Next(0, 6);
+                animal.animalType = (AnimalMob.AnimalType)typeIndex;
+                animal.wanderRadius = 15f;
+                animal.moveSpeed = (float)(rng.NextDouble() * 1 + 1.5);
+                
+                animalsSpawned++;
             }
         }
         
-        Debug.Log($"🐄 {animalCount} animais spawned");
+        Debug.Log($"🐄 {animalsSpawned} animais spawned");
     }
     
     void SpawnCoconutTrees()
@@ -742,5 +782,94 @@ public class Start3DProceduralSetup : MonoBehaviour
             if (cc != null) cc.enabled = true;
             Debug.Log("🎯 Player teleported to origin");
         }
+    }
+    
+    void SetupUISystems()
+    {
+        Debug.Log("🖥️ Setting up UI systems...");
+        
+        // Create UI Canvas
+        Canvas uiCanvas = FindObjectOfType<Canvas>();
+        if (uiCanvas == null || uiCanvas.renderMode != RenderMode.ScreenSpaceOverlay)
+        {
+            GameObject canvasObj = new GameObject("GameUICanvas");
+            uiCanvas = canvasObj.AddComponent<Canvas>();
+            uiCanvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            uiCanvas.sortingOrder = 100;
+            
+            UnityEngine.UI.CanvasScaler scaler = canvasObj.AddComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920, 1080);
+            scaler.screenMatchMode = UnityEngine.UI.CanvasScaler.ScreenMatchMode.MatchWidthOrHeight;
+            scaler.matchWidthOrHeight = 0.5f;
+            
+            canvasObj.AddComponent<UnityEngine.UI.GraphicRaycaster>();
+        }
+        
+        // Create EventSystem if needed
+        if (FindObjectOfType<UnityEngine.EventSystems.EventSystem>() == null)
+        {
+            GameObject eventSystem = new GameObject("EventSystem");
+            eventSystem.AddComponent<UnityEngine.EventSystems.EventSystem>();
+            eventSystem.AddComponent<UnityEngine.EventSystems.StandaloneInputModule>();
+        }
+        
+        // Create Minimap UI (GTA SA style)
+        if (createMinimapUI)
+        {
+            GTAMinimapUI minimapUI = FindObjectOfType<GTAMinimapUI>();
+            if (minimapUI == null)
+            {
+                GameObject minimapObj = new GameObject("GTAMinimapUI");
+                minimapObj.transform.SetParent(uiCanvas.transform);
+                
+                RectTransform rect = minimapObj.AddComponent<RectTransform>();
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.zero;
+                rect.pivot = Vector2.zero;
+                rect.anchoredPosition = new Vector2(20, 20);
+                rect.sizeDelta = new Vector2(220, 260);
+                
+                minimapUI = minimapObj.AddComponent<GTAMinimapUI>();
+                
+                // Set player reference
+                if (playerObject != null)
+                {
+                    minimapUI.SetPlayer(playerObject.transform);
+                }
+                
+                // Find colossus and set as target
+                ColossusEnemy colossus = FindObjectOfType<ColossusEnemy>();
+                if (colossus != null)
+                {
+                    minimapUI.SetColossusTarget(colossus.transform);
+                }
+                
+                Debug.Log("🗺️ GTA SA-style Minimap created");
+            }
+        }
+        
+        // Create Inventory UI (Minecraft style)
+        if (createInventoryUI)
+        {
+            MinecraftInventoryUI inventoryUI = FindObjectOfType<MinecraftInventoryUI>();
+            if (inventoryUI == null)
+            {
+                GameObject inventoryObj = new GameObject("MinecraftInventoryUI");
+                inventoryObj.transform.SetParent(uiCanvas.transform);
+                
+                RectTransform rect = inventoryObj.AddComponent<RectTransform>();
+                rect.anchorMin = Vector2.zero;
+                rect.anchorMax = Vector2.one;
+                rect.offsetMin = Vector2.zero;
+                rect.offsetMax = Vector2.zero;
+                
+                inventoryUI = inventoryObj.AddComponent<MinecraftInventoryUI>();
+                
+                Debug.Log("🎒 Minecraft-style Inventory created (Press 'I' to open)");
+            }
+        }
+        
+        Debug.Log("✅ UI systems setup complete!");
     }
 }
