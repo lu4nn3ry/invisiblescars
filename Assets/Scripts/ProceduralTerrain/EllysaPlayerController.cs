@@ -709,7 +709,7 @@ public class EllysaPlayerController : MonoBehaviour
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         
         // Swimming
-        bool jumpHeld = Input.GetKey(jumpKey) || (touchControls != null && touchControls.JumpHeld);
+        bool jumpHeld = Input.GetKey(jumpKey) || (touchControls != null && touchControls.JumpPressed);
         bool crouchInput = Input.GetKey(KeyCode.LeftControl) || (touchControls != null && touchControls.CrouchPressed);
         
         if (isSwimming)
