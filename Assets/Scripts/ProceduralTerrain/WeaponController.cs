@@ -274,14 +274,29 @@ public class WeaponController : MonoBehaviour
                     Debug.Log($"💥 Acertou NPC: {npc.npcName} -{damage} HP");
                 }
                 
-                // Check parent for NPC component
-                if (npc == null && hit.collider.transform.parent != null)
+                // Damage Animals
+                var animal = hit.collider.GetComponent<AnimalMob>();
+                if (animal != null)
+                {
+                    animal.TakeDamage(damage);
+                    Debug.Log($"💥 Acertou {animal.animalName} -{damage} HP");
+                }
+                
+                // Check parent for components
+                if (npc == null && animal == null && hit.collider.transform.parent != null)
                 {
                     npc = hit.collider.transform.parent.GetComponent<NPCShopkeeper>();
                     if (npc != null)
                     {
                         npc.TakeDamage(damage);
                         Debug.Log($"💥 Acertou NPC: {npc.npcName} -{damage} HP");
+                    }
+                    
+                    animal = hit.collider.transform.parent.GetComponent<AnimalMob>();
+                    if (animal != null)
+                    {
+                        animal.TakeDamage(damage);
+                        Debug.Log($"💥 Acertou {animal.animalName} -{damage} HP");
                     }
                 }
             }

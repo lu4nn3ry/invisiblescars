@@ -35,6 +35,20 @@ public class Start3DProceduralSetup : MonoBehaviour
     public bool spawnCollectibles = true;
     public int collectiblesCount = 10;
     
+    [Header("Animal Spawning")]
+    public bool spawnAnimals = true;
+    public int animalCount = 20;
+    public float animalSpawnRadius = 50f;
+    
+    [Header("Coconut Trees")]
+    public bool spawnCoconutTrees = true;
+    public int coconutTreeCount = 15;
+    public float waterProximity = 20f;
+    
+    [Header("Horse Carts")]
+    public bool spawnHorseCarts = true;
+    public int horseCartCount = 3;
+    
     [Header("Terrain Settings")]
     public int worldSeed = 12345;
     public int viewDistance = 5;
@@ -111,6 +125,24 @@ public class Start3DProceduralSetup : MonoBehaviour
         if (spawnCollectibles)
         {
             SpawnCollectibles();
+        }
+        
+        // Spawn animals
+        if (spawnAnimals)
+        {
+            SpawnAnimals();
+        }
+        
+        // Spawn coconut trees
+        if (spawnCoconutTrees)
+        {
+            SpawnCoconutTrees();
+        }
+        
+        // Spawn horse carts
+        if (spawnHorseCarts)
+        {
+            SpawnHorseCarts();
         }
         
         Debug.Log("✅ Scene setup complete!");
@@ -513,6 +545,168 @@ public class Start3DProceduralSetup : MonoBehaviour
         }
         
         Debug.Log($"✨ {collectiblesCount} coletáveis spawned");
+    }
+    
+    void SpawnAnimals()
+    {
+        System.Random rng = new System.Random(worldSeed + 100);
+        
+        for (int i = 0; i < animalCount; i++)
+        {
+            // Random position around player
+            Vector2 randomCircle = new Vector2(
+                (float)(rng.NextDouble() * 2 - 1),
+                (float)(rng.NextDouble() * 2 - 1)
+            ).normalized * (float)rng.NextDouble() * animalSpawnRadius;
+            
+            Vector3 spawnPos = playerSpawnPosition + new Vector3(randomCircle.x, 100f, randomCircle.y);
+            
+            // Raycast to find ground
+            RaycastHit hit;
+            if (Physics.Raycast(spawnPos, Vector3.down, out hit, 200f))
+            {
+                spawnPos = hit.point + Vector3.up * 0.5f;
+                
+                GameObject animalObj = new GameObject($"Animal_{i}");
+                animalObj.transform.position = spawnPos;
+                
+                AnimalMob animal = animalObj.AddComponent<AnimalMob>();
+                
+                // Random animal type
+                int typeIndex = rng.Next(0, 6);
+                animal.animalType = (AnimalMob.AnimalType)typeIndex;
+                animal.wanderRadius = 15f;
+                animal.moveSpeed = (float)(rng.NextDouble() * 1 + 1.5);
+            }
+        }
+        
+        Debug.Log($"🐄 {animalCount} animais spawned");
+    }
+    
+    void SpawnCoconutTrees()
+    {
+        System.Random rng = new System.Random(worldSeed + 200);
+        int treesSpawned = 0;
+        int attempts = 0;
+        int maxAttempts = coconutTreeCount * 10;
+        
+        ProceduralTerrainGenerator terrain = terrainGenerator?.GetComponent<ProceduralTerrainGenerator>();
+        if (terrain == null)
+        {
+            Debug.LogWarning("Terrain not found for coconut tree spawning");
+            return;
+        }
+        
+        while (treesSpawned < coconutTreeCount && attempts < maxAttempts)
+        {
+            attempts++;
+            
+            // Random position
+            Vector2 randomPos = new Vector2(
+                (float)(rng.NextDouble() * 2 - 1) * 100f,
+                (float)(rng.NextDouble() * 2 - 1) * 100f
+            );
+            
+            Vector3 spawnPos = playerSpawnPosition + new Vector3(randomPos.x, 100f, randomPos.y);
+            
+            // Raycast to find ground
+            RaycastHit hit;
+            if (Physics.Raycast(spawnPos, Vector3.down, out hit, 200f))
+            {
+                float height = hit.point.y;
+                
+                // Check if near water (height < waterLevel + proximity)
+                if (height < terrain.waterLevel + waterProximity && height > terrain.waterLevel - 2f)
+                {
+                    spawnPos = hit.point;
+                    
+                    GameObject treeObj = new GameObject($"CoconutTree_{treesSpawned}");
+                    treeObj.transform.position = spawnPos;
+                    treeObj.transform.rotation = Quaternion.Euler(0, (float)rng.NextDouble() * 360f, 0);
+                    
+                    CoconutTree tree = treeObj.AddComponent<CoconutTree>();
+                    tree.height = (float)(rng.NextDouble() * 3 + 6);
+                    tree.leafCount = rng.Next(5, 8);
+                    tree.coconutCount = rng.Next(2, 5);
+                    
+                    treesSpawned++;
+                }
+            }
+        }
+        
+        Debug.Log($"🌴 {treesSpawned} coqueiros spawned perto da água");
+    }
+    
+    void SpawnHorseCarts()
+    {
+        System.Random rng = new System.Random(worldSeed + 300);
+        
+        for (int i = 0; i < horseCartCount; i++)
+        {
+            // Spawn near roads/settlements
+            Vector2 randomCircle = new Vector2(
+                (float)(rng.NextDouble() * 2 - 1),
+                (float)(rng.NextDouble() * 2 - 1)
+            ).normalized * (float)rng.NextDouble() * 50f;
+            
+            Vector3 spawnPos = playerSpawnPosition + new Vector3(randomCircle.x, 100f, randomCircle.y);
+            
+            // Raycast to find ground
+            RaycastHit hit;
+            if (Physics.Raycast(spawnPos, Vector3.down, out hit, 200f))
+            {
+                spawnPos = hit.point + Vector3.up * 0.5f;
+                
+                GameObject cartObj = new GameObject($"HorseCart_{i}");
+                cartObj.transform.position = spawnPos;
+                cartObj.transform.rotation = Quaternion.Euler(0, (float)rng.NextDouble() * 360f, 0);
+                
+                HorseCart cart = cartObj.AddComponent<HorseCart>();
+                cart.moveSpeed = (float)(rng.NextDouble() * 1 + 2);
+                cart.loopPath = true;
+                
+                // Create waypoints in a path
+                CreateCartPath(cart, rng);
+            }
+        }
+        
+        Debug.Log($"🐎 {horseCartCount} carroças com cavalos e NPCs spawned");
+    }
+    
+    void CreateCartPath(HorseCart cart, System.Random rng)
+    {
+        int waypointCount = 6;
+        cart.waypoints = new Transform[waypointCount];
+        
+        GameObject pathObj = new GameObject($"Path_{cart.name}");
+        pathObj.transform.SetParent(cart.transform.parent);
+        
+        Vector3 center = cart.transform.position;
+        float radius = 30f;
+        
+        for (int i = 0; i < waypointCount; i++)
+        {
+            float angle = (360f / waypointCount) * i * Mathf.Deg2Rad;
+            Vector3 offset = new Vector3(
+                Mathf.Cos(angle) * radius,
+                0,
+                Mathf.Sin(angle) * radius
+            );
+            
+            Vector3 wpPos = center + offset;
+            
+            // Adjust to terrain height
+            RaycastHit hit;
+            if (Physics.Raycast(wpPos + Vector3.up * 100f, Vector3.down, out hit, 200f))
+            {
+                wpPos = hit.point;
+            }
+            
+            GameObject wp = new GameObject($"WP{i}");
+            wp.transform.SetParent(pathObj.transform);
+            wp.transform.position = wpPos;
+            cart.waypoints[i] = wp.transform;
+        }
     }
     
     [ContextMenu("Randomize Seed")]
