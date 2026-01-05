@@ -63,7 +63,7 @@ public class DialogueSystem : MonoBehaviour
                 initialLabel = "cena1_fernando";
                 break;
             case "ellysa":
-                initialLabel = "start";
+                initialLabel = "ellysa_ato_unico";
                 break;
             default:
                 Debug.LogWarning($"Unknown character: {selectedChar}, defaulting to Mia");
