@@ -1,5 +1,7 @@
 using UnityEngine;
+using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
 
 public class DialogueSystem : MonoBehaviour
 {
@@ -68,6 +70,13 @@ public class DialogueSystem : MonoBehaviour
 
         Debug.Log($"Found story scene: {initialLabel} with {storyData.dialogues.Count} dialogues");
 
+        // Ensure DialogueManager exists and is configured
+        if (DialogueManager.Instance == null)
+        {
+            Debug.LogWarning("DialogueManager not found, creating one...");
+            CreateDialogueManager();
+        }
+
         // Start DialogueManager with story data
         if (DialogueManager.Instance != null)
         {
@@ -75,8 +84,130 @@ public class DialogueSystem : MonoBehaviour
         }
         else
         {
-            Debug.LogError("DialogueManager not found! Make sure it exists in the scene.");
+            Debug.LogError("Failed to create DialogueManager!");
         }
+    }
+
+    private void CreateDialogueManager()
+    {
+        // Create DialogueManager GameObject
+        GameObject dmObj = new GameObject("DialogueManager");
+        DialogueManager dm = dmObj.AddComponent<DialogueManager>();
+
+        // Create Canvas
+        GameObject canvasObj = new GameObject("DialogueCanvas");
+        canvasObj.transform.SetParent(dmObj.transform);
+        Canvas canvas = canvasObj.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 100;
+        
+        UnityEngine.UI.CanvasScaler scaler = canvasObj.AddComponent<UnityEngine.UI.CanvasScaler>();
+        scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1920, 1080);
+        
+        canvasObj.AddComponent<UnityEngine.UI.GraphicRaycaster>();
+
+        // Background Image
+        GameObject bgObj = new GameObject("Background");
+        bgObj.transform.SetParent(canvasObj.transform, false);
+        RectTransform bgRect = bgObj.AddComponent<RectTransform>();
+        bgRect.anchorMin = Vector2.zero;
+        bgRect.anchorMax = Vector2.one;
+        bgRect.sizeDelta = Vector2.zero;
+        Image bgImg = bgObj.AddComponent<Image>();
+        bgImg.color = Color.black;
+        dm.backgroundImage = bgImg;
+
+        // Character Portrait
+        GameObject portraitObj = new GameObject("CharacterPortrait");
+        portraitObj.transform.SetParent(canvasObj.transform, false);
+        RectTransform portraitRect = portraitObj.AddComponent<RectTransform>();
+        portraitRect.anchoredPosition = new Vector2(0, 50);
+        portraitRect.sizeDelta = new Vector2(600, 800);
+        Image portraitImg = portraitObj.AddComponent<Image>();
+        portraitImg.preserveAspect = true;
+        portraitImg.color = new Color(1, 1, 1, 0);
+        dm.characterPortrait = portraitImg;
+
+        // Dialogue Box
+        GameObject dialogueBoxObj = new GameObject("DialogueBox");
+        dialogueBoxObj.transform.SetParent(canvasObj.transform, false);
+        RectTransform dialogueBoxRect = dialogueBoxObj.AddComponent<RectTransform>();
+        dialogueBoxRect.anchorMin = new Vector2(0.1f, 0.05f);
+        dialogueBoxRect.anchorMax = new Vector2(0.9f, 0.3f);
+        dialogueBoxRect.sizeDelta = Vector2.zero;
+        Image dialogueBoxImg = dialogueBoxObj.AddComponent<Image>();
+        dialogueBoxImg.color = new Color(0, 0, 0, 0.8f);
+        dm.dialogueBox = dialogueBoxObj;
+
+        // Character Name
+        GameObject nameObj = new GameObject("CharacterName");
+        nameObj.transform.SetParent(dialogueBoxObj.transform, false);
+        RectTransform nameRect = nameObj.AddComponent<RectTransform>();
+        nameRect.anchorMin = new Vector2(0.05f, 0.7f);
+        nameRect.anchorMax = new Vector2(0.5f, 0.95f);
+        nameRect.sizeDelta = Vector2.zero;
+        TextMeshProUGUI nameText = nameObj.AddComponent<TextMeshProUGUI>();
+        nameText.fontSize = 32;
+        nameText.fontStyle = TMPro.FontStyles.Bold;
+        nameText.color = Color.white;
+        nameText.alignment = TextAlignmentOptions.MidlineLeft;
+        dm.characterNameText = nameText;
+
+        // Dialogue Text
+        GameObject textObj = new GameObject("DialogueText");
+        textObj.transform.SetParent(dialogueBoxObj.transform, false);
+        RectTransform textRect = textObj.AddComponent<RectTransform>();
+        textRect.anchorMin = new Vector2(0.05f, 0.1f);
+        textRect.anchorMax = new Vector2(0.95f, 0.65f);
+        textRect.sizeDelta = Vector2.zero;
+        TextMeshProUGUI dialogueTextComp = textObj.AddComponent<TextMeshProUGUI>();
+        dialogueTextComp.fontSize = 28;
+        dialogueTextComp.color = Color.white;
+        dialogueTextComp.alignment = TextAlignmentOptions.TopLeft;
+        dm.dialogueText = dialogueTextComp;
+
+        // Choice Container
+        GameObject choiceContainerObj = new GameObject("ChoiceContainer");
+        choiceContainerObj.transform.SetParent(canvasObj.transform, false);
+        RectTransform choiceRect = choiceContainerObj.AddComponent<RectTransform>();
+        choiceRect.anchoredPosition = new Vector2(0, 0);
+        choiceRect.sizeDelta = new Vector2(800, 400);
+        UnityEngine.UI.VerticalLayoutGroup layout = choiceContainerObj.AddComponent<UnityEngine.UI.VerticalLayoutGroup>();
+        layout.spacing = 20;
+        layout.childAlignment = TextAnchor.MiddleCenter;
+        dm.choiceContainer = choiceContainerObj.transform;
+
+        // Create choice button prefab
+        GameObject prefab = new GameObject("ChoiceButtonPrefab");
+        RectTransform prefabRect = prefab.AddComponent<RectTransform>();
+        prefabRect.sizeDelta = new Vector2(700, 80);
+        Image prefabImg = prefab.AddComponent<Image>();
+        prefabImg.color = new Color(0.463f, 0.384f, 0.286f, 1f);
+        UnityEngine.UI.Button prefabBtn = prefab.AddComponent<UnityEngine.UI.Button>();
+        GameObject prefabText = new GameObject("Text");
+        prefabText.transform.SetParent(prefab.transform, false);
+        RectTransform prefabTextRect = prefabText.AddComponent<RectTransform>();
+        prefabTextRect.anchorMin = Vector2.zero;
+        prefabTextRect.anchorMax = Vector2.one;
+        prefabTextRect.sizeDelta = Vector2.zero;
+        TextMeshProUGUI prefabTMP = prefabText.AddComponent<TextMeshProUGUI>();
+        prefabTMP.fontSize = 32;
+        prefabTMP.alignment = TextAlignmentOptions.Center;
+        prefabTMP.color = Color.white;
+        prefab.SetActive(false);
+        dm.choiceButtonPrefab = prefab;
+
+        // Audio Sources
+        GameObject audioObj = new GameObject("AudioSources");
+        audioObj.transform.SetParent(dmObj.transform);
+        dm.musicSource = audioObj.AddComponent<AudioSource>();
+        dm.musicSource.loop = true;
+        dm.musicSource.playOnAwake = false;
+        dm.sfxSource = audioObj.AddComponent<AudioSource>();
+        dm.sfxSource.playOnAwake = false;
+
+        Debug.Log("DialogueManager created and configured");
     }
 
     private void LoadStoryIntoDialogueManager(StoryDataEntry storyData)

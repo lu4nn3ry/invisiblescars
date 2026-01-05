@@ -139,11 +139,89 @@ public class DialogueManager : MonoBehaviour
     private void OnChoiceSelected(Choice choice)
     {
         SaveSystem.Instance.LogDecision(choice.text);
-        // Load next scene or dialogue based on choice
+        
+        // nextSceneName is actually a StoryDatabase label, not a Unity scene
         if (!string.IsNullOrEmpty(choice.nextSceneName))
         {
-            UnityEngine.SceneManagement.SceneManager.LoadScene(choice.nextSceneName);
+            // Try to load from StoryDatabase first
+            StoryDataEntry nextStory = StoryDatabase.Instance.GetScene(choice.nextSceneName);
+            
+            if (nextStory != null)
+            {
+                // Continue story
+                Debug.Log($"Loading next story scene: {choice.nextSceneName}");
+                LoadStoryScene(nextStory);
+            }
+            else
+            {
+                // Fallback: try loading as Unity scene (for special scenes like 3D world)
+                Debug.Log($"Story scene not found, trying Unity scene: {choice.nextSceneName}");
+                UnityEngine.SceneManagement.SceneManager.LoadScene(choice.nextSceneName);
+            }
         }
+    }
+    
+    private void LoadStoryScene(StoryDataEntry storyData)
+    {
+        // Create DialogueData from StoryDataEntry
+        DialogueData dialogueData = ScriptableObject.CreateInstance<DialogueData>();
+        
+        // Convert story dialogues to dialogue lines
+        foreach (StoryDialogue storyDialogue in storyData.dialogues)
+        {
+            DialogueLine line = new DialogueLine();
+            
+            Character character = new Character();
+            character.name = storyDialogue.speaker;
+            character.textSpeed = 25;
+            
+            // Parse color
+            if (!string.IsNullOrEmpty(storyDialogue.color))
+            {
+                if (ColorUtility.TryParseHtmlString(storyDialogue.color, out Color color))
+                {
+                    character.textColor = color;
+                }
+            }
+            else
+            {
+                character.textColor = Color.white;
+            }
+            
+            line.character = character;
+            line.text = storyDialogue.text;
+            
+            dialogueData.dialogueLines.Add(line);
+        }
+
+        // Convert story choices to dialogue choices
+        foreach (StoryChoiceEntry storyChoice in storyData.choices)
+        {
+            Choice choice = new Choice();
+            choice.text = storyChoice.text;
+            choice.nextSceneName = storyChoice.nextLabel;
+            
+            dialogueData.choices.Add(choice);
+        }
+
+        // Load background sprite
+        if (!string.IsNullOrEmpty(storyData.background))
+        {
+            Sprite bg = Resources.Load<Sprite>("Backgrounds/" + storyData.background);
+            if (bg == null) bg = Resources.Load<Sprite>("Images/" + storyData.background);
+            dialogueData.backgroundImage = bg;
+        }
+
+        // Load background music
+        if (!string.IsNullOrEmpty(storyData.music))
+        {
+            AudioClip music = Resources.Load<AudioClip>("Audio/Music/" + storyData.music);
+            if (music == null) music = Resources.Load<AudioClip>("Audio/" + storyData.music);
+            dialogueData.backgroundMusic = music;
+        }
+
+        // Start the new dialogue
+        StartDialogue(dialogueData);
     }
 
     private void ClearChoices()
