@@ -34,6 +34,7 @@ public class DialogueManager : MonoBehaviour
     private DialogueData currentDialogue;
     private int currentLineIndex = 0;
     private bool isTyping = false;
+    private bool isShowingChoices = false;
     private Coroutine typingCoroutine;
 
     private void Awake()
@@ -60,12 +61,21 @@ public class DialogueManager : MonoBehaviour
     {
         currentDialogue = dialogueData;
         currentLineIndex = 0;
+        isShowingChoices = false;
 
         if (currentDialogue.backgroundMusic != null)
             PlayMusic(currentDialogue.backgroundMusic);
 
         if (currentDialogue.backgroundImage != null)
+        {
             backgroundImage.sprite = currentDialogue.backgroundImage;
+            backgroundImage.color = Color.white;
+            Debug.Log($"Background sprite applied: {currentDialogue.backgroundImage.name}");
+        }
+        else
+        {
+            Debug.LogWarning("No background image in dialogue data!");
+        }
 
         dialogueBox.SetActive(true);
         DisplayNextLine();
@@ -74,12 +84,14 @@ public class DialogueManager : MonoBehaviour
     public void DisplayNextLine()
     {
         ClearChoices();
+        isShowingChoices = false;
 
         if (currentLineIndex >= currentDialogue.dialogueLines.Count)
         {
             if (currentDialogue.choices.Count > 0)
             {
                 ShowChoices();
+                isShowingChoices = true;
             }
             else
             {
@@ -163,6 +175,9 @@ public class DialogueManager : MonoBehaviour
 
     private void OnChoiceSelected(Choice choice)
     {
+        Debug.Log($"OnChoiceSelected called: {choice.text}");
+        isShowingChoices = false;
+        ClearChoices();
         SaveSystem.Instance.LogDecision(choice.text);
         
         // nextSceneName is actually a StoryDatabase label, not a Unity scene
@@ -355,7 +370,7 @@ public class DialogueManager : MonoBehaviour
                 dialogueText.text = currentDialogue.dialogueLines[currentLineIndex - 1].text;
                 isTyping = false;
             }
-            else
+            else if (!isShowingChoices)
             {
                 DisplayNextLine();
             }
