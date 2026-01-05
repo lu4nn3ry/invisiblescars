@@ -7,6 +7,22 @@ public class DialogueSystem : MonoBehaviour
 {
     private void Start()
     {
+        // Ensure SaveSystem exists
+        if (SaveSystem.Instance == null)
+        {
+            GameObject saveObj = new GameObject("SaveSystem");
+            saveObj.AddComponent<SaveSystem>();
+            Debug.Log("SaveSystem created");
+        }
+        
+        // Ensure GameStats exists
+        if (GameStats.Instance == null)
+        {
+            GameObject statsObj = new GameObject("GameStats");
+            statsObj.AddComponent<GameStats>();
+            Debug.Log("GameStats created");
+        }
+        
         StartStory();
     }
 

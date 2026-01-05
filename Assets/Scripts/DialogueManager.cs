@@ -187,7 +187,16 @@ public class DialogueManager : MonoBehaviour
         Debug.Log($"OnChoiceSelected called: {choice.text}");
         isShowingChoices = false;
         ClearChoices();
-        SaveSystem.Instance.LogDecision(choice.text);
+        
+        // Log decision if SaveSystem exists
+        if (SaveSystem.Instance != null)
+        {
+            SaveSystem.Instance.LogDecision(choice.text);
+        }
+        else
+        {
+            Debug.LogWarning("SaveSystem not found, decision not logged");
+        }
         
         // nextSceneName is actually a StoryDatabase label, not a Unity scene
         if (!string.IsNullOrEmpty(choice.nextSceneName))
