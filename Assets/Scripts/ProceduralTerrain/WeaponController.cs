@@ -219,6 +219,14 @@ public class WeaponController : MonoBehaviour
         }
     }
     
+    public void TryShoot()
+    {
+        if (Time.time >= nextFireTime && currentAmmo > 0)
+        {
+            Shoot();
+        }
+    }
+    
     void Shoot()
     {
         nextFireTime = Time.time + fireRate;

@@ -554,7 +554,7 @@ public class EllysaPlayerController : MonoBehaviour
         {
             if (weapon != null)
             {
-                weapon.Fire();
+                weapon.TryShoot();
             }
         }
     }
