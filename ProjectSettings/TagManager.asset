@@ -10,8 +10,6 @@ TagManager:
   - Enemy
   - Building
   - Vehicle
-  - Terrain
-  - Water
   layers:
   - Default
   - TransparentFX

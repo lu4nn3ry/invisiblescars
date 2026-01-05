@@ -552,7 +552,8 @@ public class Start3DProceduralSetup : MonoBehaviour
             col.radius = 0.5f;
             col.isTrigger = true;
             
-            itemObj.tag = "Collectible";
+            // Try to set tag
+            try { itemObj.tag = "Collectible"; } catch { }
         }
         
         Debug.Log($"✨ {collectiblesCount} coletáveis spawned");

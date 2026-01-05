@@ -34,7 +34,16 @@ public class CollectibleItem : MonoBehaviour
     void Start()
     {
         startPosition = transform.position;
-        gameObject.tag = "Collectible";
+        
+        // Try to set tag (may fail if tag doesn't exist)
+        try
+        {
+            gameObject.tag = "Collectible";
+        }
+        catch
+        {
+            // Tag doesn't exist, ignore
+        }
         
         if (createVisual)
             CreateItemVisual();
