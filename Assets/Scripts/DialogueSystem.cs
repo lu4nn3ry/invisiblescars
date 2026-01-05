@@ -320,14 +320,11 @@ public class DialogueSystem : MonoBehaviour
             dialogueData.choices.Add(choice);
         }
         
-        // If no choices but has nextLabel, create auto-continue choice
+        // Set autoNextLabel if no choices but has nextLabel
         if (dialogueData.choices.Count == 0 && !string.IsNullOrEmpty(storyData.nextLabel))
         {
-            Choice autoContinue = new Choice();
-            autoContinue.text = "[Continuar]";
-            autoContinue.nextSceneName = storyData.nextLabel;
-            dialogueData.choices.Add(autoContinue);
-            Debug.Log($"Auto-continue added to: {storyData.nextLabel}");
+            dialogueData.autoNextLabel = storyData.nextLabel;
+            Debug.Log($"Auto-continue set to: {storyData.nextLabel}");
         }
 
         // Load background sprite

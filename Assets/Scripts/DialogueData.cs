@@ -32,4 +32,5 @@ public class DialogueData : ScriptableObject
     public List<Choice> choices = new List<Choice>();
     public AudioClip backgroundMusic;
     public Sprite backgroundImage;
+    public string autoNextLabel; // For automatic continuation when no choices
 }

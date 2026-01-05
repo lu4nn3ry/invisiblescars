@@ -95,6 +95,21 @@ public class DialogueManager : MonoBehaviour
                 ShowChoices();
                 isShowingChoices = true;
             }
+            else if (!string.IsNullOrEmpty(currentDialogue.autoNextLabel))
+            {
+                // Auto-continue to next scene
+                Debug.Log($"Auto-continuing to: {currentDialogue.autoNextLabel}");
+                StoryDataEntry nextStory = StoryDatabase.Instance.GetScene(currentDialogue.autoNextLabel);
+                if (nextStory != null)
+                {
+                    LoadStoryScene(nextStory);
+                }
+                else
+                {
+                    Debug.LogWarning($"Next scene not found: {currentDialogue.autoNextLabel}");
+                    EndDialogue();
+                }
+            }
             else
             {
                 EndDialogue();
@@ -149,6 +164,20 @@ public class DialogueManager : MonoBehaviour
 
         isTyping = false;
         Debug.Log($"TypeText finished. Final text length: {dialogueText.text.Length}");
+        
+        // Check if this was the last line and should auto-continue
+        if (currentLineIndex >= currentDialogue.dialogueLines.Count && 
+            !string.IsNullOrEmpty(currentDialogue.autoNextLabel))
+        {
+            yield return new WaitForSeconds(1.5f); // Wait 1.5 seconds before auto-continue
+            Debug.Log($"Auto-continuing after delay to: {currentDialogue.autoNextLabel}");
+            
+            StoryDataEntry nextStory = StoryDatabase.Instance.GetScene(currentDialogue.autoNextLabel);
+            if (nextStory != null)
+            {
+                LoadStoryScene(nextStory);
+            }
+        }
     }
 
     private void ShowChoices()
@@ -286,14 +315,11 @@ public class DialogueManager : MonoBehaviour
             dialogueData.choices.Add(choice);
         }
         
-        // If no choices but has nextLabel, create auto-continue choice
+        // Set autoNextLabel if no choices but has nextLabel
         if (dialogueData.choices.Count == 0 && !string.IsNullOrEmpty(storyData.nextLabel))
         {
-            Choice autoContinue = new Choice();
-            autoContinue.text = "[Continuar]";
-            autoContinue.nextSceneName = storyData.nextLabel;
-            dialogueData.choices.Add(autoContinue);
-            Debug.Log($"Auto-continue added to: {storyData.nextLabel}");
+            dialogueData.autoNextLabel = storyData.nextLabel;
+            Debug.Log($"Auto-continue set to: {storyData.nextLabel}");
         }
 
         // Load background sprite
