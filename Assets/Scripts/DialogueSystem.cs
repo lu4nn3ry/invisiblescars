@@ -89,9 +89,9 @@ public class DialogueSystem : MonoBehaviour
         {
             DialogueLine line = new DialogueLine();
             
-            CharacterData character = ScriptableObject.CreateInstance<CharacterData>();
-            character.characterName = storyDialogue.speaker;
-            character.textSpeed = 0.05f;
+            Character character = new Character();
+            character.name = storyDialogue.speaker;
+            character.textSpeed = 25;
             
             // Parse color
             if (!string.IsNullOrEmpty(storyDialogue.color))
@@ -107,7 +107,7 @@ public class DialogueSystem : MonoBehaviour
             }
             
             line.character = character;
-            line.dialogueText = storyDialogue.text;
+            line.text = storyDialogue.text;
             
             dialogueData.dialogueLines.Add(line);
         }
@@ -122,9 +122,21 @@ public class DialogueSystem : MonoBehaviour
             dialogueData.choices.Add(choice);
         }
 
-        // Set background and music
-        dialogueData.backgroundImage = storyData.background;
-        dialogueData.backgroundMusic = storyData.music;
+        // Load background sprite
+        if (!string.IsNullOrEmpty(storyData.background))
+        {
+            Sprite bg = Resources.Load<Sprite>("Backgrounds/" + storyData.background);
+            if (bg == null) bg = Resources.Load<Sprite>("Images/" + storyData.background);
+            dialogueData.backgroundImage = bg;
+        }
+
+        // Load background music
+        if (!string.IsNullOrEmpty(storyData.music))
+        {
+            AudioClip music = Resources.Load<AudioClip>("Audio/Music/" + storyData.music);
+            if (music == null) music = Resources.Load<AudioClip>("Audio/" + storyData.music);
+            dialogueData.backgroundMusic = music;
+        }
 
         // Start dialogue
         DialogueManager.Instance.StartDialogue(dialogueData);
