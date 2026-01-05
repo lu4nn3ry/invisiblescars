@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -78,6 +79,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         dialogueBox.SetActive(true);
+        Debug.Log($"DialogueBox activated, showing {currentDialogue.dialogueLines.Count} lines");
         DisplayNextLine();
     }
 
@@ -121,7 +123,10 @@ public class DialogueManager : MonoBehaviour
         }
 
         if (typingCoroutine != null)
+        {
             StopCoroutine(typingCoroutine);
+            Debug.Log("Stopped previous typing coroutine");
+        }
 
         typingCoroutine = StartCoroutine(TypeText(line));
         currentLineIndex++;
@@ -131,6 +136,7 @@ public class DialogueManager : MonoBehaviour
     {
         isTyping = true;
         dialogueText.text = "";
+        Debug.Log($"TypeText started for: {line.character?.name} - {line.text.Substring(0, Math.Min(50, line.text.Length))}...");
         
         int textSpeed = line.character != null ? line.character.textSpeed : 25;
         float delay = 1f / textSpeed;
@@ -142,6 +148,7 @@ public class DialogueManager : MonoBehaviour
         }
 
         isTyping = false;
+        Debug.Log($"TypeText finished. Final text length: {dialogueText.text.Length}");
     }
 
     private void ShowChoices()
@@ -278,6 +285,16 @@ public class DialogueManager : MonoBehaviour
             
             dialogueData.choices.Add(choice);
         }
+        
+        // If no choices but has nextLabel, create auto-continue choice
+        if (dialogueData.choices.Count == 0 && !string.IsNullOrEmpty(storyData.nextLabel))
+        {
+            Choice autoContinue = new Choice();
+            autoContinue.text = "[Continuar]";
+            autoContinue.nextSceneName = storyData.nextLabel;
+            dialogueData.choices.Add(autoContinue);
+            Debug.Log($"Auto-continue added to: {storyData.nextLabel}");
+        }
 
         // Load background sprite
         if (!string.IsNullOrEmpty(storyData.background))
@@ -404,6 +421,7 @@ public class DialogueManager : MonoBehaviour
                 StopCoroutine(typingCoroutine);
                 dialogueText.text = currentDialogue.dialogueLines[currentLineIndex - 1].text;
                 isTyping = false;
+                Debug.Log($"Text completed instantly: {dialogueText.text.Substring(0, Math.Min(30, dialogueText.text.Length))}...");
             }
             else if (!isShowingChoices)
             {

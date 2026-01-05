@@ -319,6 +319,16 @@ public class DialogueSystem : MonoBehaviour
             
             dialogueData.choices.Add(choice);
         }
+        
+        // If no choices but has nextLabel, create auto-continue choice
+        if (dialogueData.choices.Count == 0 && !string.IsNullOrEmpty(storyData.nextLabel))
+        {
+            Choice autoContinue = new Choice();
+            autoContinue.text = "[Continuar]";
+            autoContinue.nextSceneName = storyData.nextLabel;
+            dialogueData.choices.Add(autoContinue);
+            Debug.Log($"Auto-continue added to: {storyData.nextLabel}");
+        }
 
         // Load background sprite
         if (!string.IsNullOrEmpty(storyData.background))
