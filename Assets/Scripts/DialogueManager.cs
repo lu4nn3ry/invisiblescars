@@ -128,12 +128,36 @@ public class DialogueManager : MonoBehaviour
         dialogueText.text = "";
         characterNameText.text = "";
 
+        Debug.Log($"ShowChoices: Displaying {currentDialogue.choices.Count} choices");
+
         foreach (Choice choice in currentDialogue.choices)
         {
+            Choice currentChoice = choice; // Capture for lambda
             GameObject button = Instantiate(choiceButtonPrefab, choiceContainer);
-            button.SetActive(true); // Ativar o botão clonado
-            button.GetComponentInChildren<TextMeshProUGUI>().text = choice.text;
-            button.GetComponent<Button>().onClick.AddListener(() => OnChoiceSelected(choice));
+            button.SetActive(true);
+            
+            TextMeshProUGUI buttonText = button.GetComponentInChildren<TextMeshProUGUI>();
+            if (buttonText != null)
+            {
+                buttonText.text = currentChoice.text;
+            }
+            else
+            {
+                Debug.LogError("Button text component not found!");
+            }
+            
+            Button btn = button.GetComponent<Button>();
+            if (btn != null)
+            {
+                btn.onClick.AddListener(() => {
+                    Debug.Log($"Button clicked: {currentChoice.text}");
+                    OnChoiceSelected(currentChoice);
+                });
+            }
+            else
+            {
+                Debug.LogError("Button component not found!");
+            }
         }
     }
 
@@ -208,9 +232,23 @@ public class DialogueManager : MonoBehaviour
         // Load background sprite
         if (!string.IsNullOrEmpty(storyData.background))
         {
-            Sprite bg = Resources.Load<Sprite>("Backgrounds/" + storyData.background);
-            if (bg == null) bg = Resources.Load<Sprite>("Images/" + storyData.background);
-            dialogueData.backgroundImage = bg;
+            // Remove "Images/" prefix if present since Resources.Load already starts from Resources folder
+            string bgPath = storyData.background.Replace("Images/", "");
+            bgPath = bgPath.Replace("Backgrounds/", "");
+            
+            Sprite bg = Resources.Load<Sprite>("Images/" + bgPath);
+            if (bg == null) bg = Resources.Load<Sprite>("Backgrounds/" + bgPath);
+            if (bg == null) bg = Resources.Load<Sprite>(storyData.background); // Try original path
+            
+            if (bg != null)
+            {
+                dialogueData.backgroundImage = bg;
+                Debug.Log($"Background loaded: {storyData.background}");
+            }
+            else
+            {
+                Debug.LogWarning($"Background not found: {storyData.background}");
+            }
         }
 
         // Load background music
