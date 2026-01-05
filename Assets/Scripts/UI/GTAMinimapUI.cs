@@ -107,6 +107,13 @@ namespace InvisibleScars.UI
 
         private void CreateMinimapUI()
         {
+            // Ensure we have a RectTransform
+            RectTransform thisRect = GetComponent<RectTransform>();
+            if (thisRect == null)
+            {
+                thisRect = gameObject.AddComponent<RectTransform>();
+            }
+            
             // Get or create canvas
             canvas = GetComponentInParent<Canvas>();
             if (canvas == null)
@@ -121,16 +128,20 @@ namespace InvisibleScars.UI
                 scaler.referenceResolution = new Vector2(1920, 1080);
 
                 canvasObj.AddComponent<GraphicRaycaster>();
-                transform.SetParent(canvasObj.transform);
+                transform.SetParent(canvasObj.transform, false);
+                
+                // Reset RectTransform after reparenting
+                thisRect = GetComponent<RectTransform>();
             }
-
-            // Main container (bottom-left position like GTA SA)
-            minimapContainer = gameObject.AddComponent<RectTransform>();
-            minimapContainer.anchorMin = new Vector2(0, 0);
-            minimapContainer.anchorMax = new Vector2(0, 0);
-            minimapContainer.pivot = new Vector2(0, 0);
-            minimapContainer.anchoredPosition = new Vector2(20, 20);
-            minimapContainer.sizeDelta = new Vector2(minimapSize + 20, minimapSize + 40);
+            
+            // Setup this object's RectTransform (main container at bottom-left)
+            thisRect.anchorMin = new Vector2(0, 0);
+            thisRect.anchorMax = new Vector2(0, 0);
+            thisRect.pivot = new Vector2(0, 0);
+            thisRect.anchoredPosition = new Vector2(20, 20);
+            thisRect.sizeDelta = new Vector2(minimapSize + 20, minimapSize + 60);
+            
+            minimapContainer = thisRect;
 
             // Border frame (GTA style golden border)
             GameObject borderObj = new GameObject("Border");
