@@ -580,7 +580,7 @@ public class EllysaPlayerController : MonoBehaviour
             var loot = nearestInteractable.GetComponent<LootPickup>();
             if (loot != null)
             {
-                loot.Pickup();
+                loot.TryPickup();
             }
         }
     }
