@@ -7,20 +7,20 @@ using ProceduralWorld.Biomes;
 /// </summary>
 public class ProceduralWorldSpawner : MonoBehaviour
 {
-    [Header("Animal Spawning")]
+    [Header("Animal Spawning - Large Scale")]
     public bool spawnAnimals = true;
-    public float animalDensity = 0.05f; // Animals per 100 sq units
-    public float minDistanceBetweenAnimals = 5f;
+    public float animalDensity = 0.08f; // 8 animais por 100m² em média
+    public float minDistanceBetweenAnimals = 8f;
     
-    [Header("Coconut Trees")]
+    [Header("Coconut Trees - Coastal Areas")]
     public bool spawnCoconutTrees = true;
-    public float coconutTreeDensity = 0.02f;
+    public float coconutTreeDensity = 0.04f; // 4 árvores por 100m² perto da água
     public float waterProximityMin = 2f;
-    public float waterProximityMax = 15f;
+    public float waterProximityMax = 20f;
     
-    [Header("Horse Carts")]
+    [Header("Horse Carts - Roads")]
     public bool spawnHorseCarts = true;
-    public float cartSpawnChance = 0.1f; // Per settlement
+    public float cartSpawnChance = 0.15f; // 15% chance por chunk (~256m²)
     
     [Header("References")]
     public ProceduralTerrainGenerator terrain;
@@ -37,7 +37,7 @@ public class ProceduralWorldSpawner : MonoBehaviour
         if (biomeManager == null)
             biomeManager = FindObjectOfType<BiomeManager>();
         
-        worldSeed = terrain != null ? terrain.seed : 12345;
+        worldSeed = terrain != null ? terrain.worldSeed : 12345;
         rng = new System.Random(worldSeed);
     }
     
@@ -128,7 +128,7 @@ public class ProceduralWorldSpawner : MonoBehaviour
             
             // Check if on beach/sand
             BiomeData biome = biomeManager?.GetBiome(x, z, height);
-            if (biome != null && biome.biomeName != "Beach" && biome.biomeName != "Coast") continue;
+            if (biome != null && biome.type != BiomeType.CoastalWater && biome.type != BiomeType.Ocean) continue;
             
             Vector3 spawnPos = new Vector3(x, height, z);
             
@@ -170,23 +170,22 @@ public class ProceduralWorldSpawner : MonoBehaviour
     {
         if (biome == null) return 1f;
         
-        switch (biome.biomeName)
+        switch (biome.type)
         {
-            case "Plains":
-            case "Grassland":
+            case BiomeType.Grassland:
                 return 2.5f; // Lots of animals
-            case "Forest":
-            case "Rainforest":
+            case BiomeType.TemperateForest:
+            case BiomeType.TropicalForest:
                 return 1.5f; // Some animals
-            case "Savanna":
+            case BiomeType.Savanna:
                 return 2.0f; // Many animals
-            case "Tundra":
+            case BiomeType.Tundra:
                 return 0.8f; // Few animals
-            case "Desert":
-            case "Beach":
+            case BiomeType.Desert:
+            case BiomeType.CoastalWater:
                 return 0.3f; // Very few
-            case "Mountain":
-            case "Snow":
+            case BiomeType.Alpine:
+            case BiomeType.Frozen:
                 return 0.5f; // Rare
             default:
                 return 1f;
@@ -198,10 +197,9 @@ public class ProceduralWorldSpawner : MonoBehaviour
         if (biome == null) return (AnimalMob.AnimalType)rng.Next(0, 6);
         
         // Biome-specific animals
-        switch (biome.biomeName)
+        switch (biome.type)
         {
-            case "Plains":
-            case "Grassland":
+            case BiomeType.Grassland:
                 // Cows, horses, sheep common
                 int plains = rng.Next(0, 10);
                 if (plains < 3) return AnimalMob.AnimalType.Cow;
@@ -209,24 +207,24 @@ public class ProceduralWorldSpawner : MonoBehaviour
                 if (plains < 9) return AnimalMob.AnimalType.Sheep;
                 return AnimalMob.AnimalType.Chicken;
                 
-            case "Forest":
-            case "Rainforest":
+            case BiomeType.TemperateForest:
+            case BiomeType.TropicalForest:
                 // Rabbits, pigs, chickens
                 int forest = rng.Next(0, 10);
                 if (forest < 4) return AnimalMob.AnimalType.Rabbit;
                 if (forest < 7) return AnimalMob.AnimalType.Pig;
                 return AnimalMob.AnimalType.Chicken;
                 
-            case "Savanna":
+            case BiomeType.Savanna:
                 // Horses, cows
                 return rng.Next(0, 2) == 0 ? AnimalMob.AnimalType.Horse : AnimalMob.AnimalType.Cow;
                 
-            case "Tundra":
-            case "Snow":
+            case BiomeType.Tundra:
+            case BiomeType.Frozen:
                 // Mostly rabbits, some sheep
                 return rng.Next(0, 3) == 0 ? AnimalMob.AnimalType.Sheep : AnimalMob.AnimalType.Rabbit;
                 
-            case "Desert":
+            case BiomeType.Desert:
                 // Rare animals - chickens, rabbits
                 return rng.Next(0, 2) == 0 ? AnimalMob.AnimalType.Chicken : AnimalMob.AnimalType.Rabbit;
                 

@@ -173,7 +173,12 @@ public class Start3DProceduralSetup : MonoBehaviour
                 biomeManager = bmObj.AddComponent<BiomeManager>();
             }
             biomeManager.worldSeed = worldSeed;
-            Debug.Log("🌲 BiomeManager initialized");
+            // Configure for 100m scale biomes
+            biomeManager.temperatureScale = 0.01f;
+            biomeManager.humidityScale = 0.01f;
+            biomeManager.elevationScale = 0.01f;
+            biomeManager.blendRadius = 8f;
+            Debug.Log("🌲 BiomeManager initialized with 100m scale");
         }
         
         // Climate Manager
@@ -374,15 +379,15 @@ public class Start3DProceduralSetup : MonoBehaviour
             terrain = terrainGenerator.AddComponent<ProceduralTerrainGenerator>();
         }
         
-        // Configure terrain settings
+        // Configure terrain settings for 100m biome scale
         terrain.worldSeed = worldSeed;
         terrain.chunkSize = 32;
         terrain.terrainScale = 1f;
         terrain.maxHeight = maxTerrainHeight;
         terrain.viewDistanceInChunks = viewDistance;
         
-        // Terrain noise
-        terrain.noiseScale = 0.02f;
+        // Terrain noise - 100m scale
+        terrain.noiseScale = 0.01f;  // Changed from 0.02f
         terrain.octaves = 5;
         terrain.persistence = 0.4f;
         terrain.lacunarity = 2.2f;
@@ -404,12 +409,28 @@ public class Start3DProceduralSetup : MonoBehaviour
         terrain.snowColor = new Color(0.95f, 0.97f, 1f);
         
         // Decorations
-        terrain.treeDensity = 0.015f;
-        terrain.rockDensity = 0.008f;
-        terrain.flowerDensity = 0.04f;
-        terrain.grassDensity = 0.06f;
+        terrain.treeDensity = 0.02f;
+        terrain.rockDensity = 0.015f;
+        terrain.flowerDensity = 0.06f;
+        terrain.grassDensity = 0.08f;
         
-        Debug.Log("🏔️ Terrain generator configured");
+        // Add ProceduralWorldSpawner for biome-based spawning
+        var spawner = terrainGenerator.GetComponent<ProceduralWorldSpawner>();
+        if (spawner == null)
+        {
+            spawner = terrainGenerator.AddComponent<ProceduralWorldSpawner>();
+            Debug.Log("✨ ProceduralWorldSpawner added to terrain");
+        }
+        
+        // Configure spawner
+        spawner.spawnAnimals = spawnAnimals;
+        spawner.spawnCoconutTrees = spawnCoconutTrees;
+        spawner.spawnHorseCarts = spawnHorseCarts;
+        spawner.animalDensity = 0.08f;
+        spawner.coconutTreeDensity = 0.04f;
+        spawner.cartSpawnChance = 0.15f;
+        
+        Debug.Log("🏔️ Terrain generator configured with procedural spawner");
     }
     
     void SetupPlayer()
@@ -470,6 +491,15 @@ public class Start3DProceduralSetup : MonoBehaviour
         ellysa.secondaryColor = new Color(0.95f, 0.5f, 0.8f);   // Light Pink
         ellysa.hairColor = new Color(0.95f, 0.75f, 0.9f);       // Platinum Pink
         ellysa.glowColor = new Color(1f, 0.4f, 0.8f);           // Glow
+        
+        // Add BiomeDebugDisplay for testing
+        BiomeDebugDisplay debugDisplay = playerObject.GetComponent<BiomeDebugDisplay>();
+        if (debugDisplay == null)
+        {
+            debugDisplay = playerObject.AddComponent<BiomeDebugDisplay>();
+            debugDisplay.showDebugInfo = true;
+            Debug.Log("🔍 BiomeDebugDisplay added (press F3 to toggle)");
+        }
         
         Debug.Log("💖 Ellysa criada e configurada - olhando para a vila");
     }

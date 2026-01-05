@@ -12,9 +12,9 @@ public class ProceduralTerrainGenerator : MonoBehaviour
     public int chunkSize = 32;
     public float terrainScale = 1f;
     
-    [Header("Terrain Shape - Genshin Style")]
-    [Range(0.01f, 0.1f)]
-    public float noiseScale = 0.02f;
+    [Header("Terrain Shape - Large Scale Biomes")]
+    [Range(0.001f, 0.05f)]
+    public float noiseScale = 0.01f;  // 0.01 = mudanças a cada ~100m
     public float maxHeight = 30f;
     public int octaves = 5;
     [Range(0, 1)]
@@ -37,15 +37,15 @@ public class ProceduralTerrainGenerator : MonoBehaviour
     public Color rockColor = new Color(0.55f, 0.52f, 0.5f);
     public Color snowColor = new Color(0.95f, 0.97f, 1f);
     
-    [Header("Decoration Density")]
+    [Header("Decoration Density - Per 100m²")]
     [Range(0, 0.1f)]
-    public float treeDensity = 0.015f;
+    public float treeDensity = 0.02f;    // Árvores a cada ~50m
     [Range(0, 0.1f)]
-    public float rockDensity = 0.008f;
+    public float rockDensity = 0.015f;   // Rochas a cada ~70m
     [Range(0, 0.15f)]
-    public float flowerDensity = 0.04f;
+    public float flowerDensity = 0.06f;  // Flores a cada ~15m
     [Range(0, 0.1f)]
-    public float grassDensity = 0.06f;
+    public float grassDensity = 0.08f;   // Grama a cada ~12m
     
     [Header("View Distance")]
     public int viewDistanceInChunks = 4;

@@ -16,11 +16,30 @@ namespace InvisibleScars.NPCs
         public ShopType shopType = ShopType.General;
         public NPCPersonality personality = NPCPersonality.Friendly;
         public string shopLocation = "Vila";
+        public NPCGender gender = NPCGender.Male; // NEW: Gender selection
 
         [Header("Visual")]
         public Color primaryColor = Color.white;
         public Color secondaryColor = Color.gray;
+        public Color clothingColor = Color.blue; // NEW: Clothing color
         public bool createDefaultModel = true;
+        
+        [Header("Movement & Animation")]
+        public bool canWalk = true;
+        public float walkSpeed = 1.5f;
+        public float wanderRadius = 10f;
+        public float wanderInterval = 5f;
+        private Vector3 wanderTarget;
+        private float nextWanderTime;
+        private bool isWalking = false;
+        
+        // Animation states
+        private float walkCycle = 0f;
+        private Vector3 lastPosition;
+        private Transform leftLeg;
+        private Transform rightLeg;
+        private Transform leftArm;
+        private Transform rightArm;
 
         [Header("Shop Settings")]
         public List<ItemData> stockItems = new List<ItemData>();
@@ -117,6 +136,13 @@ namespace InvisibleScars.NPCs
 
         protected virtual void Update()
         {
+            // Movement AI
+            if (canWalk && !isDead)
+            {
+                HandleWandering();
+                AnimateWalking();
+            }
+            
             // Verifica distância do player
             if (playerTransform != null)
             {
@@ -128,6 +154,8 @@ namespace InvisibleScars.NPCs
                 if (playerInRange && !wasInRange && !hasGreeted)
                 {
                     Greet();
+                    // Stop wandering when player approaches
+                    isWalking = false;
                 }
 
                 // Player saiu do range
@@ -137,8 +165,8 @@ namespace InvisibleScars.NPCs
                 }
             }
 
-            // Animação idle simples
-            if (head != null)
+            // Animação idle/look at player
+            if (head != null && !isWalking)
             {
                 head.localRotation = Quaternion.Euler(
                     Mathf.Sin(Time.time * 0.5f) * 3f,
@@ -431,6 +459,86 @@ namespace InvisibleScars.NPCs
         }
         
         /// <summary>
+        /// Handles NPC wandering behavior
+        /// </summary>
+        void HandleWandering()
+        {
+            if (Time.time >= nextWanderTime && !playerInRange)
+            {
+                // Pick new wander target
+                Vector2 randomCircle = Random.insideUnitCircle * wanderRadius;
+                wanderTarget = transform.position + new Vector3(randomCircle.x, 0, randomCircle.y);
+                nextWanderTime = Time.time + wanderInterval;
+                isWalking = true;
+            }
+
+            if (isWalking)
+            {
+                // Move towards target
+                Vector3 direction = (wanderTarget - transform.position);
+                direction.y = 0;
+                
+                if (direction.magnitude > 0.5f)
+                {
+                    transform.position += direction.normalized * walkSpeed * Time.deltaTime;
+                    transform.rotation = Quaternion.Slerp(transform.rotation, 
+                        Quaternion.LookRotation(direction), Time.deltaTime * 3f);
+                }
+                else
+                {
+                    isWalking = false;
+                }
+            }
+        }
+
+        /// <summary>
+        /// Animates walking - legs and arms swing
+        /// </summary>
+        void AnimateWalking()
+        {
+            Vector3 currentPos = transform.position;
+            float velocity = Vector3.Distance(currentPos, lastPosition) / Time.deltaTime;
+            lastPosition = currentPos;
+
+            if (velocity > 0.1f) // Is moving
+            {
+                walkCycle += Time.deltaTime * 8f;
+
+                // Legs swing
+                if (leftLeg != null)
+                    leftLeg.localRotation = Quaternion.Euler(Mathf.Sin(walkCycle) * 30f, 0, 0);
+                if (rightLeg != null)
+                    rightLeg.localRotation = Quaternion.Euler(Mathf.Sin(walkCycle + Mathf.PI) * 30f, 0, 0);
+
+                // Arms swing (opposite to legs)
+                if (leftArm != null)
+                    leftArm.localRotation = Quaternion.Euler(Mathf.Sin(walkCycle + Mathf.PI) * 20f, 0, 0);
+                if (rightArm != null)
+                    rightArm.localRotation = Quaternion.Euler(Mathf.Sin(walkCycle) * 20f, 0, 0);
+
+                // Body bob
+                if (body != null)
+                {
+                    Vector3 bodyPos = body.localPosition;
+                    bodyPos.y = 1f + Mathf.Abs(Mathf.Sin(walkCycle * 2f)) * 0.05f;
+                    body.localPosition = bodyPos;
+                }
+            }
+            else // Idle
+            {
+                // Reset to idle pose
+                if (leftLeg != null)
+                    leftLeg.localRotation = Quaternion.Lerp(leftLeg.localRotation, Quaternion.identity, Time.deltaTime * 5f);
+                if (rightLeg != null)
+                    rightLeg.localRotation = Quaternion.Lerp(rightLeg.localRotation, Quaternion.identity, Time.deltaTime * 5f);
+                if (leftArm != null)
+                    leftArm.localRotation = Quaternion.Lerp(leftArm.localRotation, Quaternion.identity, Time.deltaTime * 5f);
+                if (rightArm != null)
+                    rightArm.localRotation = Quaternion.Lerp(rightArm.localRotation, Quaternion.identity, Time.deltaTime * 5f);
+            }
+        }
+        
+        /// <summary>
         /// Efeito visual de morte
         /// </summary>
         private System.Collections.IEnumerator DeathEffect()
@@ -471,36 +579,92 @@ namespace InvisibleScars.NPCs
         }
 
         /// <summary>
-        /// Cria modelo visual padrão
+        /// Cria modelo visual padrão similar à Ellysa
         /// </summary>
         protected virtual void CreateDefaultModel()
         {
             modelRoot = new GameObject("Model").transform;
             modelRoot.SetParent(transform);
             modelRoot.localPosition = Vector3.zero;
+            
+            // Get profession-based colors
+            (Color bodyColor, Color clothesColor, Color hairColor) = GetProfessionColors();
 
-            // Corpo
+            // === CORPO (Torso) ===
             body = GameObject.CreatePrimitive(PrimitiveType.Capsule).transform;
             body.name = "Body";
             body.SetParent(modelRoot);
-            body.localPosition = new Vector3(0, 1, 0);
-            body.localScale = new Vector3(0.6f, 1f, 0.6f);
-            ApplyMaterial(body.gameObject, primaryColor);
+            body.localPosition = new Vector3(0, 1f, 0);
+            body.localScale = gender == NPCGender.Female ? 
+                new Vector3(0.5f, 0.8f, 0.5f) : // Female: more slender
+                new Vector3(0.6f, 0.9f, 0.6f);   // Male: broader
+            ApplyMaterial(body.gameObject, clothesColor);
             Destroy(body.GetComponent<Collider>());
 
-            // Cabeça
+            // === CABEÇA ===
             head = GameObject.CreatePrimitive(PrimitiveType.Sphere).transform;
             head.name = "Head";
             head.SetParent(modelRoot);
-            head.localPosition = new Vector3(0, 2.1f, 0);
-            head.localScale = new Vector3(0.5f, 0.5f, 0.5f);
+            head.localPosition = new Vector3(0, 1.95f, 0);
+            head.localScale = new Vector3(0.4f, 0.45f, 0.4f);
             ApplyMaterial(head.gameObject, GetSkinColor());
             Destroy(head.GetComponent<Collider>());
 
-            // Roupa/Avental baseado no tipo de loja
+            // === CABELO ===
+            Transform hair = GameObject.CreatePrimitive(PrimitiveType.Sphere).transform;
+            hair.name = "Hair";
+            hair.SetParent(head);
+            hair.localPosition = new Vector3(0, 0.15f, 0);
+            hair.localScale = gender == NPCGender.Female ?
+                new Vector3(1.4f, 1.3f, 1.2f) :  // Female: longer hair
+                new Vector3(1.2f, 0.8f, 1.1f);   // Male: shorter hair
+            ApplyMaterial(hair.gameObject, hairColor);
+            Destroy(hair.GetComponent<Collider>());
+
+            // === BRAÇOS ===
+            // Braço Esquerdo
+            leftArm = GameObject.CreatePrimitive(PrimitiveType.Capsule).transform;
+            leftArm.name = "LeftArm";
+            leftArm.SetParent(modelRoot);
+            leftArm.localPosition = new Vector3(-0.45f, 1.2f, 0);
+            leftArm.localScale = new Vector3(0.15f, 0.4f, 0.15f);
+            leftArm.localRotation = Quaternion.Euler(0, 0, 0);
+            ApplyMaterial(leftArm.gameObject, GetSkinColor());
+            Destroy(leftArm.GetComponent<Collider>());
+
+            // Braço Direito
+            rightArm = GameObject.CreatePrimitive(PrimitiveType.Capsule).transform;
+            rightArm.name = "RightArm";
+            rightArm.SetParent(modelRoot);
+            rightArm.localPosition = new Vector3(0.45f, 1.2f, 0);
+            rightArm.localScale = new Vector3(0.15f, 0.4f, 0.15f);
+            rightArm.localRotation = Quaternion.Euler(0, 0, 0);
+            ApplyMaterial(rightArm.gameObject, GetSkinColor());
+            Destroy(rightArm.GetComponent<Collider>());
+
+            // === PERNAS ===
+            // Perna Esquerda
+            leftLeg = GameObject.CreatePrimitive(PrimitiveType.Capsule).transform;
+            leftLeg.name = "LeftLeg";
+            leftLeg.SetParent(modelRoot);
+            leftLeg.localPosition = new Vector3(-0.15f, 0.4f, 0);
+            leftLeg.localScale = new Vector3(0.15f, 0.4f, 0.15f);
+            ApplyMaterial(leftLeg.gameObject, clothesColor * 0.8f);
+            Destroy(leftLeg.GetComponent<Collider>());
+
+            // Perna Direita
+            rightLeg = GameObject.CreatePrimitive(PrimitiveType.Capsule).transform;
+            rightLeg.name = "RightLeg";
+            rightLeg.SetParent(modelRoot);
+            rightLeg.localPosition = new Vector3(0.15f, 0.4f, 0);
+            rightLeg.localScale = new Vector3(0.15f, 0.4f, 0.15f);
+            ApplyMaterial(rightLeg.gameObject, clothesColor * 0.8f);
+            Destroy(rightLeg.GetComponent<Collider>());
+
+            // === ACESSÓRIOS DA PROFISSÃO ===
             CreateShopSpecificVisuals();
 
-            // Luz da loja
+            // === LUZ DA LOJA ===
             GameObject lightObj = new GameObject("ShopLight");
             lightObj.transform.SetParent(transform);
             lightObj.transform.localPosition = new Vector3(0, 3, 0);
@@ -855,6 +1019,64 @@ namespace InvisibleScars.NPCs
         /// <summary>
         /// Cor de pele baseada na personalidade
         /// </summary>
+        /// <summary>
+        /// Get profession-based colors for body, clothes and hair
+        /// </summary>
+        (Color body, Color clothes, Color hair) GetProfessionColors()
+        {
+            Color bodyColor = GetSkinColor();
+            Color clothesColor;
+            Color hairColor;
+
+            switch (shopType)
+            {
+                case ShopType.Weapons: // Blacksmith
+                    clothesColor = new Color(0.3f, 0.25f, 0.2f); // Dark brown/leather
+                    hairColor = new Color(0.15f, 0.12f, 0.1f);   // Dark hair
+                    break;
+
+                case ShopType.Armor: // Armorer
+                    clothesColor = new Color(0.5f, 0.5f, 0.55f); // Gray metal
+                    hairColor = new Color(0.4f, 0.35f, 0.3f);    // Brown hair
+                    break;
+
+                case ShopType.Clothing: // Tailor
+                    clothesColor = gender == NPCGender.Female ?
+                        new Color(0.9f, 0.4f, 0.7f) :  // Pink for female
+                        new Color(0.3f, 0.5f, 0.8f);   // Blue for male
+                    hairColor = gender == NPCGender.Female ?
+                        new Color(0.9f, 0.7f, 0.4f) :  // Blonde for female
+                        new Color(0.2f, 0.18f, 0.15f); // Dark for male
+                    break;
+
+                case ShopType.Potions: // Alchemist
+                    clothesColor = new Color(0.5f, 0.2f, 0.6f); // Purple robes
+                    hairColor = new Color(0.8f, 0.8f, 0.85f);   // White/silver hair
+                    break;
+
+                case ShopType.Magic: // Mage
+                    clothesColor = new Color(0.2f, 0.3f, 0.7f); // Blue robes
+                    hairColor = new Color(0.5f, 0.4f, 0.7f);    // Purple-ish hair
+                    break;
+
+                case ShopType.Clues: // Info broker
+                    clothesColor = new Color(0.3f, 0.3f, 0.4f); // Dark gray/black
+                    hairColor = new Color(0.25f, 0.2f, 0.18f);  // Dark brown
+                    break;
+
+                default: // General merchant
+                    clothesColor = gender == NPCGender.Female ?
+                        new Color(0.8f, 0.6f, 0.4f) :  // Tan/brown for female
+                        new Color(0.4f, 0.6f, 0.3f);   // Green for male
+                    hairColor = Random.value > 0.5f ?
+                        new Color(0.5f, 0.4f, 0.3f) :  // Brown
+                        new Color(0.2f, 0.15f, 0.12f); // Dark
+                    break;
+            }
+
+            return (bodyColor, clothesColor, hairColor);
+        }
+
         protected Color GetSkinColor()
         {
             // Variação sutil de tons de pele
@@ -917,6 +1139,22 @@ namespace InvisibleScars.NPCs
             // Visualiza raio de interação
             Gizmos.color = new Color(0, 1, 0, 0.3f);
             Gizmos.DrawWireSphere(transform.position, interactionRadius);
+            
+            // Visualiza wander radius
+            if (canWalk)
+            {
+                Gizmos.color = new Color(1, 1, 0, 0.2f);
+                Gizmos.DrawWireSphere(transform.position, wanderRadius);
+            }
         }
+    }
+    
+    /// <summary>
+    /// NPC Gender for visual variation
+    /// </summary>
+    public enum NPCGender
+    {
+        Male,
+        Female
     }
 }

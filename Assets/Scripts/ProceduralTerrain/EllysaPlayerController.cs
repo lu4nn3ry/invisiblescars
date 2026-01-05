@@ -121,6 +121,9 @@ public class EllysaPlayerController : MonoBehaviour
     // Weapon
     private WeaponController weapon;
     
+    // Mobile touch controls
+    private MobileTouchControls touchControls;
+    
     void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -152,6 +155,34 @@ public class EllysaPlayerController : MonoBehaviour
         
         // Add weapon
         weapon = gameObject.AddComponent<WeaponController>();
+        
+        // Setup mobile touch controls
+        SetupTouchControls();
+    }
+    
+    void SetupTouchControls()
+    {
+        // Check if on mobile or editor testing
+        bool isMobile = Application.platform == RuntimePlatform.Android ||
+                       Application.platform == RuntimePlatform.IPhonePlayer;
+        
+        if (isMobile || Application.isEditor)
+        {
+            touchControls = FindObjectOfType<MobileTouchControls>();
+            if (touchControls == null)
+            {
+                GameObject touchObj = new GameObject("MobileTouchControls");
+                touchControls = touchObj.AddComponent<MobileTouchControls>();
+                touchControls.showOnDesktop = false; // Only show on mobile by default
+            }
+            
+            // On mobile, unlock cursor
+            if (isMobile)
+            {
+                Cursor.lockState = CursorLockMode.None;
+                Cursor.visible = false;
+            }
+        }
     }
     
     void CreateEllysaModel()
@@ -480,7 +511,14 @@ public class EllysaPlayerController : MonoBehaviour
         if (Input.GetKeyDown(emoteKey))
             TriggerEmote();
         
-        if (Cursor.lockState == CursorLockMode.Locked)
+        // Handle touch controls input
+        HandleTouchInput();
+        
+        // On mobile, always allow movement (no cursor lock)
+        bool isMobile = Application.platform == RuntimePlatform.Android ||
+                       Application.platform == RuntimePlatform.IPhonePlayer;
+        
+        if (Cursor.lockState == CursorLockMode.Locked || isMobile)
         {
             HandleCameraInput();
             HandleMovement();
@@ -490,6 +528,55 @@ public class EllysaPlayerController : MonoBehaviour
         CheckInteraction();
         CheckCollectibles();
         AnimateEllysa();
+    }
+    
+    void HandleTouchInput()
+    {
+        if (touchControls == null) return;
+        
+        // Interact button
+        if (touchControls.InteractPressed && canInteract)
+        {
+            PerformInteraction();
+        }
+        
+        // Inventory button
+        if (touchControls.InventoryPressed)
+        {
+            if (MinecraftInventoryUI.Instance != null)
+            {
+                MinecraftInventoryUI.Instance.ToggleInventory();
+            }
+        }
+        
+        // Attack button
+        if (touchControls.AttackPressed)
+        {
+            if (weapon != null)
+            {
+                weapon.TryAttack();
+            }
+        }
+    }
+    
+    void PerformInteraction()
+    {
+        if (nearestShopkeeper != null)
+        {
+            nearestShopkeeper.Interact();
+        }
+        else if (nearestNPC != null)
+        {
+            nearestNPC.Interact();
+        }
+        else if (nearestInteractable != null)
+        {
+            var interactable = nearestInteractable.GetComponent<IInteractable>();
+            if (interactable != null)
+            {
+                interactable.Interact(gameObject);
+            }
+        }
     }
     
     void LateUpdate()
@@ -502,18 +589,27 @@ public class EllysaPlayerController : MonoBehaviour
         float mouseX = 0f;
         float mouseY = 0f;
         
-        try
+        // Mobile touch controls take priority
+        if (touchControls != null && touchControls.LookInput.magnitude > 0.01f)
         {
-            mouseX = Input.GetAxis("Mouse X");
-            mouseY = Input.GetAxis("Mouse Y");
+            mouseX = touchControls.LookInput.x * 2f;
+            mouseY = touchControls.LookInput.y * 2f;
         }
-        catch (System.ArgumentException)
+        else
         {
-            if (inputInitialized)
+            try
             {
-                Vector3 delta = Input.mousePosition - lastMousePosition;
-                mouseX = delta.x * 0.1f;
-                mouseY = delta.y * 0.1f;
+                mouseX = Input.GetAxis("Mouse X");
+                mouseY = Input.GetAxis("Mouse Y");
+            }
+            catch (System.ArgumentException)
+            {
+                if (inputInitialized)
+                {
+                    Vector3 delta = Input.mousePosition - lastMousePosition;
+                    mouseX = delta.x * 0.1f;
+                    mouseY = delta.y * 0.1f;
+                }
             }
         }
         
@@ -539,17 +635,26 @@ public class EllysaPlayerController : MonoBehaviour
         float horizontal = 0f;
         float vertical = 0f;
         
-        try
+        // Mobile touch controls take priority
+        if (touchControls != null && touchControls.MoveInput.magnitude > 0.1f)
         {
-            horizontal = Input.GetAxis("Horizontal");
-            vertical = Input.GetAxis("Vertical");
+            horizontal = touchControls.MoveInput.x;
+            vertical = touchControls.MoveInput.y;
         }
-        catch (System.ArgumentException)
+        else
         {
-            if (Input.GetKey(KeyCode.A)) horizontal = -1f;
-            if (Input.GetKey(KeyCode.D)) horizontal = 1f;
-            if (Input.GetKey(KeyCode.W)) vertical = 1f;
-            if (Input.GetKey(KeyCode.S)) vertical = -1f;
+            try
+            {
+                horizontal = Input.GetAxis("Horizontal");
+                vertical = Input.GetAxis("Vertical");
+            }
+            catch (System.ArgumentException)
+            {
+                if (Input.GetKey(KeyCode.A)) horizontal = -1f;
+                if (Input.GetKey(KeyCode.D)) horizontal = 1f;
+                if (Input.GetKey(KeyCode.W)) vertical = 1f;
+                if (Input.GetKey(KeyCode.S)) vertical = -1f;
+            }
         }
         
         Vector3 inputDir = new Vector3(horizontal, 0, vertical).normalized;
@@ -562,7 +667,8 @@ public class EllysaPlayerController : MonoBehaviour
             
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             
-            bool isRunning = Input.GetKey(runKey);
+            // Check sprint from touch or keyboard
+            bool isRunning = Input.GetKey(runKey) || (touchControls != null && touchControls.SprintHeld);
             float targetSpeed = isSwimming ? swimSpeed : (isRunning ? runSpeed : walkSpeed);
             currentSpeed = Mathf.Lerp(currentSpeed, targetSpeed, Time.deltaTime * 10f);
             
@@ -576,16 +682,20 @@ public class EllysaPlayerController : MonoBehaviour
             currentSpeed = Mathf.Lerp(currentSpeed, 0, Time.deltaTime * 10f);
         }
         
-        // Jump
-        if (Input.GetKeyDown(jumpKey) && isGrounded && !isSwimming)
+        // Jump (keyboard or touch)
+        bool jumpInput = Input.GetKeyDown(jumpKey) || (touchControls != null && touchControls.JumpPressed);
+        if (jumpInput && isGrounded && !isSwimming)
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
         
         // Swimming
+        bool jumpHeld = Input.GetKey(jumpKey) || (touchControls != null && touchControls.JumpHeld);
+        bool crouchInput = Input.GetKey(KeyCode.LeftControl) || (touchControls != null && touchControls.CrouchPressed);
+        
         if (isSwimming)
         {
-            if (Input.GetKey(jumpKey))
+            if (jumpHeld)
                 velocity.y = swimSpeed;
-            else if (Input.GetKey(KeyCode.LeftControl))
+            else if (crouchInput)
                 velocity.y = -swimSpeed;
             else
                 velocity.y = Mathf.Lerp(velocity.y, 0, Time.deltaTime * 5f);
