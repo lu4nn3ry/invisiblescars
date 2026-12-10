@@ -1,0 +1,35 @@
+# Ren'Py
+*.rpyc
+*.rpyb
+*.rpymc
+*.bak
+game/saves/
+game/cache/
+cache/
+tmp/
+log.txt
+errors.txt
+traceback.txt
+lint.txt
+
+# Builds / dist
+*-dists/
+build/
+dist/
+*.zip
+*.apk
+*.aab
+
+# Android / signing (never commit secrets)
+# Keep keystores/private signing material out of git.
+# .android.json is safe to commit when it contains no secrets.
+*.keystore
+*.jks
+*.pepk
+local.properties
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

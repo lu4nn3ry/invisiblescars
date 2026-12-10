@@ -1,0 +1,11 @@
+{
+  "name": "Invisible Scars",
+  "package": "com.lu4nn3ry.invisiblescars",
+  "version": "1.0.0",
+  "build": 100,
+  "type": "renpy",
+  "android": {
+    "orientation": "sensorPortrait",
+    "store": "play"
+  }
+}

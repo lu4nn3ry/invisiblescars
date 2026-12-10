@@ -1,0 +1,21 @@
+{
+  "package": "com.lu4nn3ry.invisiblescars",
+  "name": "Invisible Scars",
+  "icon_name": "Invisible Scars",
+  "version": "1.0.0",
+  "numeric_version": 100,
+  "orientation": "sensorPortrait",
+  "permissions": [
+    "VIBRATE"
+  ],
+  "include_pil": false,
+  "include_sqlite": false,
+  "layout": null,
+  "source": false,
+  "expansion": false,
+  "store": "play",
+  "update_icons": true,
+  "update_always": true,
+  "update_keystores": true,
+  "heap_size": "3"
+}
