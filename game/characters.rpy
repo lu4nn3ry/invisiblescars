@@ -94,6 +94,12 @@ image young_elisa shocked = "characters/young_elisa_shocked.png"
 image young_elisa desperate = "characters/young_elisa_desperate.png"
 image young_ricardo happy = "characters/young_ricardo_happy.png"
 
+# Imagens usadas sem sprite nos repositorios — reutilizam arte existente
+# para nao deixar cena sem sprite (regra: nao inventar substitutos).
+image cosmic_entity = "images/recovered/ellysa.png"
+image young_elisa = "images/recovered/ellysa.png"
+image young_ricardo = "images/recovered/ellysa.png"
+
 # Forma humana de Ellysa
 image ellysa_human = "characters/ellysa_human.png"
 

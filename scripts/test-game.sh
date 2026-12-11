@@ -100,9 +100,25 @@ fi
 echo ""
 
 # -------------------------------------------------
-# 5. Dispositivo Android
+# 5. Cobertura de imagens/sprites (nada fica sem sprite)
 # -------------------------------------------------
-echo "5. Dispositivo Android (ADB)"
+echo "5. Cobertura de imagens/sprites (nada fica sem sprite)"
+if [ -x "./scripts/check-image-coverage.sh" ]; then
+  if ./scripts/check-image-coverage.sh > /tmp/test-image-coverage.log 2>&1; then
+    pass "todas imagens usadas tem declaracao e arquivo fisico"
+  else
+    fail "falha na cobertura de imagens (veja /tmp/test-image-coverage.log)"
+    grep -E "\[FAIL\]" /tmp/test-image-coverage.log || true
+  fi
+else
+  fail "scripts/check-image-coverage.sh nao encontrado"
+fi
+echo ""
+
+# -------------------------------------------------
+# 6. Dispositivo Android
+# -------------------------------------------------
+echo "6. Dispositivo Android (ADB)"
 DEVICE=$(adb devices 2>/dev/null | grep -v "List of" | awk '$2=="device"{print $1; exit}')
 if [ -n "$DEVICE" ]; then
   pass "dispositivo conectado: $DEVICE"
