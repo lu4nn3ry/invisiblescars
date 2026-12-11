@@ -4,7 +4,7 @@
   "icon_name": "Invisible Scars",
   "version": "1.0.0",
   "numeric_version": 100,
-  "orientation": "sensorPortrait",
+  "orientation": "sensorLandscape",
   "permissions": [
     "VIBRATE"
   ],
@@ -17,5 +17,5 @@
   "update_icons": true,
   "update_always": true,
   "update_keystores": true,
-  "heap_size": "3"
+  "heap_size": "1"
 }

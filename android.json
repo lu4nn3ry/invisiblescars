@@ -2,14 +2,14 @@
     "expansion": false,
     "google_play_key": null,
     "google_play_salt": null,
-    "heap_size": "3",
+    "heap_size": "1",
     "icon_name": "Invisible Scars",
     "include_pil": false,
     "include_sqlite": false,
     "layout": null,
     "name": "Invisible Scars",
     "numeric_version": 100,
-    "orientation": "sensorPortrait",
+    "orientation": "sensorLandscape",
     "package": "com.lu4nn3ry.invisiblescars",
     "permissions": [
         "VIBRATE"

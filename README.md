@@ -55,7 +55,7 @@ Base jogável já implementada (V1.0):
 
 - `game/` — código e assets do jogo Ren'Py (`script.rpy`, `characters.rpy`, `mechanics.rpy`, `screens.rpy`, etc.)
 - `docs/` — design/narrativa e relatórios
-- `assets/` — materiais de referência/branding
+- `reference_assets/` — materiais de referência/branding (não renomear para `assets/`: colide com a pasta de staging do build Android)
 
 ## Créditos / Licenças
 

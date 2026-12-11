@@ -133,6 +133,24 @@ image bg ellysa_apartment = "backgrounds/ellysa_apartment.jpg"  # Apartamento pe
 image bg school_destroyed = "backgrounds/school_destroyed.jpg"  # Escola devastada
 image bg library_expanded = "backgrounds/library_expanded.jpg"  # Biblioteca impossível
 image bg abandoned_cafeteria = "backgrounds/abandoned_cafeteria.jpg"  # Cafeteria abandonada
+
+
+# Personagens principais (sprites)
+image mia = "gui/mia.png"
+image fernando = "gui/fernando.png"
+image ellysa = "gui/ellysa.png"
+
+# Versões jovens / epílogo
+image mia_young = "gui/mia_young.png"
+image fernando_young = "gui/fernando_young.png"
+image ellysa_young_human = "gui/ellysa_young_human.png"
+
+# Backgrounds extras
+image bg ellysa_origin = "backgrounds/ellysa_origin.png"
+image bg meta_choice = "backgrounds/meta_choice.png"
+image bg new_beginning = "backgrounds/new_beginning.png"
+image bg acceptance = "backgrounds/acceptance.png"
+
 image bg reality_fracture = "backgrounds/reality_fracture.jpg"  # Realidade fragmentada
 image bg cosmic_space = "backgrounds/cosmic_space.jpg"  # Espaço cósmico
 image bg reality_nexus = "backgrounds/reality_nexus.jpg"  # Nexus da realidade
@@ -478,3 +496,27 @@ init python:
             else:
                 return "Inimigo"
         return "Desconhecido"
+
+
+# === DEFINIÇÕES DE IMAGENS PARA O SCRIPT ===
+
+# Personagens principais
+image mia = "gui/mia.png"
+image fernando = "gui/fernando.png"
+image ellysa = "gui/ellysa.png"
+
+# Nomes com espaços (como usados no script)
+image mia young = "gui/mia_young.png"
+image fernando young = "gui/fernando_young.png"
+image ellysa young_human = "gui/ellysa_young_human.png"
+
+# Meta narrator (imagem + personagem, para show meta_narrator e meta_narrator "...")
+define meta_narrator = Character("Meta Narrator", color="#ffffff", who_color="#ffffff")
+image meta_narrator = "gui/meta_narrator.png"
+
+# Backgrounds extras
+image bg ellysa_origin = "backgrounds/ellysa_origin.png"
+image bg meta_choice = "backgrounds/meta_choice.png"
+image bg new_beginning = "backgrounds/new_beginning.png"
+image bg acceptance = "backgrounds/acceptance.png"
+

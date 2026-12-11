@@ -1,4 +1,4 @@
-﻿## This file contains options that can be changed to customize your game.
+## This file contains options that can be changed to customize your game.
 ##
 ## Lines beginning with two '#' marks are comments, and you shouldn't uncomment
 ## them. Lines beginning with a single '#' mark are commented-out code, and you
@@ -42,8 +42,7 @@ Desenvolvido por lu4nn3ry.
 define build.name = "invisiblescars"
 
 
-## The package name used for Android builds (reverse-DNS). This should be unique.
-define build.package_name = "com.lu4nn3ry.invisiblescars"
+## The package name is set in .android.json (com.lu4nn3ry.invisiblescars)
 
 
 ## Sounds and music ############################################################
@@ -188,6 +187,12 @@ init python:
     build.classify('**/.**', None)
     build.classify('**/#**', None)
     build.classify('**/thumbs.db', None)
+
+    ## Build outputs and reference material must never be packaged. In
+    ## particular, the "dist" folder can hold previous APKs; including it
+    ## makes the next build huge and recursive.
+    build.classify('dist/**', None)
+    build.classify('reference_assets/**', None)
 
     ## To archive files, classify them as 'archive'.
 
