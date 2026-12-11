@@ -1,0 +1,24 @@
+# Assets intencionalmente ausentes (sem fonte nos repositórios do usuário)
+# Conforme a regra de recuperacao, nao sao criados substitutos.
+# Sao usados apenas em cenas do Ato 3 / finais; o jogo roda sem eles
+# ate que esse ponto seja alcançado.
+
+characters/ana_happy.png
+characters/carlos_content.png
+characters/sarah_determined.png
+characters/miguel_scarred.png
+characters/elena_desperate.png
+characters/young_elisa_happy.png
+characters/young_elisa_shocked.png
+characters/young_elisa_desperate.png
+characters/young_ricardo_happy.png
+characters/ellysa_human.png
+characters/mysterious_entities.png
+characters/entity_fortuna.png
+characters/entity_harmony.png
+characters/entity_destiny.png
+characters/entity_serenity.png
+effects/memory_fragment.png
+effects/mysterious_glow.png
+effects/time_distortion.png
+effects/divine_presence.png
