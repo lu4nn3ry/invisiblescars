@@ -16,26 +16,31 @@ define fernando_thoughts = Character("Fernando", color="#4169e1", who_color="#1e
 # Variáveis do jogo
 
 label start:
-    # Menu de seleção de perspectiva
-    scene black
-    with fade
-    
-    centered "{size=+15}{color=#8a2be2}Invisible Scars{/color}{/size}"
-    centered "{size=+5}Escolha sua perspectiva{/size}"
-    
-    menu:
-        "Começar pela perspectiva de Mia":
-            $ current_perspective = "mia"
-            jump prólogo
-            
-        "Começar pela perspectiva de Fernando":
-            $ current_perspective = "fernando"
-            jump prólogo
-            
-        "Perspectiva aleatória":
-            $ current_perspective = renpy.random.choice(["mia", "fernando"])
-            "Perspectiva escolhida: [current_perspective.title()]"
-            jump prólogo
+    call screen character_select
+    $ current_perspective = _return
+    $ exploration_x = int(config.screen_width * 0.5)
+    $ exploration_depth = 0.66
+    $ exploration_facing = 1
+    $ exploration_walking = False
+    $ exploration_left = False
+    $ exploration_right = False
+    $ exploration_up = False
+    $ exploration_down = False
+    $ exploration_touch_walk = 0.0
+    call screen character_exploration(current_perspective)
+    $ exploration_target = _return
+
+    # O diálogo começa somente após o jogador chegar perto e interagir.
+    if current_perspective == "mia":
+        if exploration_target == "fernando":
+            jump mia_intro
+        jump primeiro_encontro
+    elif current_perspective == "fernando":
+        if exploration_target == "mia":
+            jump fernando_intro
+        jump primeiro_encontro
+    else:
+        jump ato3_cena3_historia_ellysa
 
 label prólogo:
     # Prólogo - Primeira perspectiva

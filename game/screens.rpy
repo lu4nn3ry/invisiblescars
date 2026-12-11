@@ -1463,3 +1463,178 @@ style slider_vbox:
 style slider_slider:
     variant "small"
     xsize 900
+
+## Tela de seleção de personagem
+screen character_select():
+    tag menu
+    modal True
+    add gui.main_menu_background
+    add Solid("#0009")
+
+    vbox:
+        xalign 0.5
+        yalign 0.5
+        spacing 35
+
+        text _("Escolha com quem jogar") size 52 color "#ffffff" xalign 0.5
+
+        hbox:
+            xalign 0.5
+            spacing 45
+
+            button:
+                action Return("mia")
+                background Frame(Solid("#201c24dd"), 18, 18)
+                hover_background Frame(Solid("#51405bdd"), 18, 18)
+                padding (18, 18)
+                vbox:
+                    spacing 12
+                    add Transform("images/recovered/mia.png", xysize=(240, 500), fit="contain")
+                    text "Mia" size 34 color "#ffffff" xalign 0.5
+
+            button:
+                action Return("fernando")
+                background Frame(Solid("#201c24dd"), 18, 18)
+                hover_background Frame(Solid("#435477dd"), 18, 18)
+                padding (18, 18)
+                vbox:
+                    spacing 12
+                    add Transform("images/recovered/fernando.png", xysize=(240, 500), fit="contain")
+                    text "Fernando" size 34 color "#ffffff" xalign 0.5
+
+            button:
+                action Return("ellysa")
+                background Frame(Solid("#201c24dd"), 18, 18)
+                hover_background Frame(Solid("#65427add"), 18, 18)
+                padding (18, 18)
+                vbox:
+                    spacing 12
+                    add Transform("images/recovered/ellysa.png", xysize=(240, 500), fit="contain")
+                    text "Ellysa" size 34 color "#ffffff" xalign 0.5
+
+        text _("Toque em um retrato para selecionar") size 26 color "#ffffff" xalign 0.5
+
+## Exploração curta: controla o personagem escolhido e interage com os outros.
+screen character_exploration(player):
+    modal True
+    $ character_images = {
+        "mia": "images/recovered/mia.png",
+        "fernando": "images/recovered/fernando.png",
+        "ellysa": "images/recovered/ellysa.png",
+    }
+    $ character_names = {
+        "mia": "Mia",
+        "fernando": "Fernando",
+        "ellysa": "Ellysa",
+    }
+    $ player_xzoom = exploration_facing if player == "ellysa" else 1
+    $ npc_names = [name for name in ("mia", "fernando", "ellysa") if name != player]
+    $ npc_x_positions = [int(config.screen_width * 0.27), int(config.screen_width * 0.73)]
+    $ npc_depths = [0.52, 0.78]
+    $ interaction_x_range = int(config.screen_width * 0.12)
+    $ interaction_depth_range = 0.14
+
+    add "images/recovered/bg schoolhall.jpg" xysize (config.screen_width, config.screen_height)
+    add Solid("#0003")
+
+    # Movimento contínuo, estilo beat-'em-up: KEYDOWN inicia e KEYUP encerra.
+    key "K_LEFT" action SetVariable("exploration_left", True)
+    key "keyup_K_LEFT" action SetVariable("exploration_left", False)
+    key "K_a" action SetVariable("exploration_left", True)
+    key "keyup_K_a" action SetVariable("exploration_left", False)
+    key "K_RIGHT" action SetVariable("exploration_right", True)
+    key "keyup_K_RIGHT" action SetVariable("exploration_right", False)
+    key "K_d" action SetVariable("exploration_right", True)
+    key "keyup_K_d" action SetVariable("exploration_right", False)
+    key "K_UP" action SetVariable("exploration_up", True)
+    key "keyup_K_UP" action SetVariable("exploration_up", False)
+    key "K_w" action SetVariable("exploration_up", True)
+    key "keyup_K_w" action SetVariable("exploration_up", False)
+    key "K_DOWN" action SetVariable("exploration_down", True)
+    key "keyup_K_DOWN" action SetVariable("exploration_down", False)
+    key "K_s" action SetVariable("exploration_down", True)
+    key "keyup_K_s" action SetVariable("exploration_down", False)
+    timer 0.03 repeat True action Function(update_exploration_movement)
+
+    # Interactua com o personagem próximo ao avatar.
+    key "K_e" action If(
+        abs(exploration_x - npc_x_positions[0]) <= interaction_x_range and abs(exploration_depth - npc_depths[0]) <= interaction_depth_range,
+        Return(npc_names[0]),
+        If(abs(exploration_x - npc_x_positions[1]) <= interaction_x_range and abs(exploration_depth - npc_depths[1]) <= interaction_depth_range, Return(npc_names[1]), NullAction())
+    )
+    key "K_RETURN" action If(
+        abs(exploration_x - npc_x_positions[0]) <= interaction_x_range and abs(exploration_depth - npc_depths[0]) <= interaction_depth_range,
+        Return(npc_names[0]),
+        If(abs(exploration_x - npc_x_positions[1]) <= interaction_x_range and abs(exploration_depth - npc_depths[1]) <= interaction_depth_range, Return(npc_names[1]), NullAction())
+    )
+
+    # Monta a lista de atores e desenha do fundo para a frente.
+    # Isso permite que o avatar passe atrás/à frente dos NPCs pela profundidade.
+    $ actors = []
+    for i, npc in enumerate(npc_names):
+        $ actors.append((npc, character_images[npc], npc_x_positions[i], npc_depths[i], False))
+
+    $ actors.append((player, character_images[player], exploration_x, exploration_depth, True))
+    $ actors.sort(key=lambda actor: actor[3])
+
+    for actor_name, actor_image, actor_x, actor_depth, is_player in actors:
+        $ actor_y = int(config.screen_height * (0.48 + actor_depth * 0.42))
+        $ actor_height = int(260 + actor_depth * 220)
+        $ actor_width = int(actor_height * 0.46)
+        if is_player and actor_name == "ellysa" and exploration_walking:
+            add Transform("ellysa walking", xysize=(actor_width, actor_height), fit="contain", xzoom=player_xzoom) xpos actor_x xanchor 0.5 ypos actor_y yanchor 1.0
+        elif is_player:
+            add Transform(actor_image, xysize=(actor_width, actor_height), fit="contain", xzoom=player_xzoom) xpos actor_x xanchor 0.5 ypos actor_y yanchor 1.0
+        else:
+            add Transform(actor_image, xysize=(actor_width, actor_height), fit="contain") xpos actor_x xanchor 0.5 ypos actor_y yanchor 1.0
+
+    # Nomes e comandos de interação ficam sobre os sprites.
+    for i, npc in enumerate(npc_names):
+        $ npc_x = npc_x_positions[i]
+        $ npc_y = int(config.screen_height * (0.48 + npc_depths[i] * 0.42))
+        $ npc_height = int(260 + npc_depths[i] * 220)
+        text character_names[npc] xpos npc_x xanchor 0.5 ypos npc_y - npc_height - 8 size 30 color "#ffffff" outlines [(2, "#000", 0, 0)]
+        if abs(exploration_x - npc_x) <= interaction_x_range and abs(exploration_depth - npc_depths[i]) <= interaction_depth_range:
+            textbutton _("E — conversar com [character_names[npc]]"):
+                action Return(npc)
+                xpos npc_x xanchor 0.5
+                yalign 0.68
+                text_size 27
+
+    frame:
+        xalign 0.5
+        yalign 0.04
+        background Solid("#0009")
+        padding (24, 12)
+        text _("WASD/setas: mover. Chegue perto e pressione E para conversar.") size 25 color "#ffffff"
+
+    # Controles de toque para dispositivos móveis.
+    hbox:
+        xpos 0.04
+        yalign 0.90
+        spacing 18
+        textbutton "◀":
+            action Function(exploration_nudge, -1, 0)
+            text_size 44
+        textbutton "▶":
+            action Function(exploration_nudge, 1, 0)
+            text_size 44
+        textbutton "▲":
+            action Function(exploration_nudge, 0, -1)
+            text_size 44
+        textbutton "▼":
+            action Function(exploration_nudge, 0, 1)
+            text_size 44
+
+    if abs(exploration_x - npc_x_positions[0]) <= interaction_x_range and abs(exploration_depth - npc_depths[0]) <= interaction_depth_range:
+        textbutton _("Interagir"):
+            action Return(npc_names[0])
+            xalign 0.85
+            yalign 0.88
+            text_size 34
+    elif abs(exploration_x - npc_x_positions[1]) <= interaction_x_range and abs(exploration_depth - npc_depths[1]) <= interaction_depth_range:
+        textbutton _("Interagir"):
+            action Return(npc_names[1])
+            xalign 0.85
+            yalign 0.88
+            text_size 34

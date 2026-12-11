@@ -25,6 +25,11 @@ define gui.show_name = True
 
 define config.version = "1.0.1"
 
+## Idioma padrão: português do Brasil.
+init -3 python:
+    if persistent.language is None:
+        persistent.language = "portuguese"
+
 
 ## Text that is placed on the game's about screen. Place the text between the
 ## triple-quotes, and leave a blank line between paragraphs.

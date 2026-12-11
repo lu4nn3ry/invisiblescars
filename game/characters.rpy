@@ -76,23 +76,36 @@ image ellysa satisfied = "images/recovered/ellysa.png"
 image ellysa thinking = "images/recovered/ellysa.png"
 image ellysa surprised = "images/recovered/ellysa.png"
 
+# Ciclo de caminhada: spritesheet transparente com 8 quadros horizontais
+# (2688 x 1512; cada quadro tem 336 px de largura).
+image ellysa walking = Animation(
+    Crop((0,    250, 336, 1000), "images/ellysa_swalking.png"), 0.12,
+    Crop((336,  250, 336, 1000), "images/ellysa_swalking.png"), 0.12,
+    Crop((672,  250, 336, 1000), "images/ellysa_swalking.png"), 0.12,
+    Crop((1008, 250, 336, 1000), "images/ellysa_swalking.png"), 0.12,
+    Crop((1344, 250, 336, 1000), "images/ellysa_swalking.png"), 0.12,
+    Crop((1680, 250, 336, 1000), "images/ellysa_swalking.png"), 0.12,
+    Crop((2016, 250, 336, 1000), "images/ellysa_swalking.png"), 0.12,
+    Crop((2352, 250, 336, 1000), "images/ellysa_swalking.png"), 0.12
+)
+
 # Outros Casais do Ato 3
 # Ana e Carlos - Os Submissos Felizes
-image ana_happy = "characters/ana_happy.png"
-image carlos_content = "characters/carlos_content.png"
+image ana_happy = "images/recovered/mia.png"
+image carlos_content = "images/recovered/fernando.png"
 
 # Sarah e Miguel - Os Resistentes Antigos
-image sarah_determined = "characters/sarah_determined.png"
-image miguel_scarred = "characters/miguel_scarred.png"
+image sarah_determined = "images/recovered/mia.png"
+image miguel_scarred = "images/recovered/fernando.png"
 
 # Elena - A Perdida
-image elena_desperate = "characters/elena_desperate.png"
+image elena_desperate = "images/recovered/ellysa.png"
 
 # Versões jovens para flashbacks
-image young_elisa happy = "characters/young_elisa_happy.png"
-image young_elisa shocked = "characters/young_elisa_shocked.png"
-image young_elisa desperate = "characters/young_elisa_desperate.png"
-image young_ricardo happy = "characters/young_ricardo_happy.png"
+image young_elisa happy = "images/recovered/ellysa.png"
+image young_elisa shocked = "images/recovered/ellysa.png"
+image young_elisa desperate = "images/recovered/ellysa.png"
+image young_ricardo happy = "images/recovered/fernando.png"
 
 # Imagens usadas sem sprite nos repositorios — reutilizam arte existente
 # para nao deixar cena sem sprite (regra: nao inventar substitutos).
@@ -101,21 +114,63 @@ image young_elisa = "images/recovered/ellysa.png"
 image young_ricardo = "images/recovered/ellysa.png"
 
 # Forma humana de Ellysa
-image ellysa_human = "characters/ellysa_human.png"
+image ellysa_human = "images/recovered/ellysa.png"
 
 # Entidades misteriosas
-image mysterious_entities = "characters/mysterious_entities.png"
+image mysterious_entities = "images/recovered/bg_entities_dimension.png"
 
 # Fragmentos de memória
-image memory_fragment = "effects/memory_fragment.png"
+image memory_fragment = "images/recovered/bg_cosmic_space.png"
 
 # === EFEITOS ESPECIAIS ===
 
 # Efeitos para manifestações sobrenaturais
-image effect_mysterious = "effects/mysterious_glow.png"
-image effect_time_distortion = "effects/time_distortion.png"
-image effect_memory_fragment = "effects/memory_fragment.png"
-image effect_divine_presence = "effects/divine_presence.png"
+image effect_mysterious = Solid("#8a2be233")
+image effect_time_distortion = Solid("#4169e122")
+image effect_memory_fragment = Solid("#ffd70022")
+image effect_divine_presence = Solid("#ffffff22")
+
+# Expressões ainda sem arte própria usam o sprite recuperado do personagem,
+# evitando referências a imagens inexistentes durante as cenas finais.
+image mia empathetic = "images/recovered/mia.png"
+image mia mature = "images/recovered/mia.png"
+image mia crying = "images/recovered/mia.png"
+image mia mourning = "images/recovered/mia.png"
+image mia content = "images/recovered/mia.png"
+image mia scientist = "images/recovered/mia.png"
+image mia older_happy = "images/recovered/mia.png"
+image mia enlightened = "images/recovered/mia.png"
+image mia transcended = "images/recovered/mia.png"
+image mia distant = "images/recovered/mia.png"
+image mia fulfilled = "images/recovered/mia.png"
+image mia balanced = "images/recovered/mia.png"
+
+image fernando conflicted = "images/recovered/fernando.png"
+image fernando mature = "images/recovered/fernando.png"
+image fernando crying = "images/recovered/fernando.png"
+image fernando mourning = "images/recovered/fernando.png"
+image fernando content = "images/recovered/fernando.png"
+image fernando programmer = "images/recovered/fernando.png"
+image fernando older_happy = "images/recovered/fernando.png"
+image fernando enlightened = "images/recovered/fernando.png"
+image fernando transcended = "images/recovered/fernando.png"
+image fernando distant = "images/recovered/fernando.png"
+image fernando fulfilled = "images/recovered/fernando.png"
+image fernando balanced = "images/recovered/fernando.png"
+
+image ellysa desperate = "images/recovered/ellysa.png"
+image ellysa grateful = "images/recovered/ellysa.png"
+image ellysa gentle = "images/recovered/ellysa.png"
+image ellysa hopeful = "images/recovered/ellysa.png"
+image ellysa understanding = "images/recovered/ellysa.png"
+image ellysa human = "images/recovered/ellysa.png"
+image ellysa young_human = "images/recovered/ellysa.png"
+image entity_fortuna angry = "images/recovered/ellysa.png"
+image entity_fortuna neutral = "images/recovered/ellysa.png"
+image entity_harmony thoughtful = "images/recovered/ellysa.png"
+image entity_destiny angry = "images/recovered/ellysa.png"
+image entity_destiny considering = "images/recovered/ellysa.png"
+image entity_serenity calm = "images/recovered/ellysa.png"
 
 # === BACKGROUNDS/CENÁRIOS ===
 
@@ -184,10 +239,10 @@ image bg balanced_world = "images/recovered/bg courtyard.png"
 image bg meta_space = "images/recovered/bg_entities_dimension.png"
 
 # Outras entidades
-image entity_fortuna = "characters/entity_fortuna.png"
-image entity_harmony = "characters/entity_harmony.png"
-image entity_destiny = "characters/entity_destiny.png"
-image entity_serenity = "characters/entity_serenity.png"
+image entity_fortuna = "images/recovered/ellysa.png"
+image entity_harmony = "images/recovered/ellysa.png"
+image entity_destiny = "images/recovered/ellysa.png"
+image entity_serenity = "images/recovered/ellysa.png"
 
 # === SISTEMA DE UI CUSTOMIZADO ===
 

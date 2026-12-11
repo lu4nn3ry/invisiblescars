@@ -29,7 +29,17 @@ default entities_awareness = 0      # 0-4: quantas entidades sabem das ações
 # Sistema de escolhas e histórico
 default choice_history = []
 default ellysa_interventions = []
-default current_perspective = "mia"  # "mia" ou "fernando"
+default current_perspective = "mia"  # "mia", "fernando" ou "ellysa"
+default exploration_x = 960
+default exploration_depth = 0.66
+default exploration_facing = 1
+default exploration_walking = False
+default exploration_left = False
+default exploration_right = False
+default exploration_up = False
+default exploration_down = False
+default exploration_touch_walk = 0.0
+default exploration_target = None
 default ato2_ending = ""
 default ato3_route = ""              # "submissao", "rebeliao", "terceira_via"
 default ato3_ending = ""
@@ -64,6 +74,51 @@ default achievements = {
 
 init python:
     # === FUNÇÕES DE MECÂNICAS ===
+
+    def update_exploration_movement():
+        """Move o avatar suavemente enquanto uma tecla direcional está pressionada."""
+        global exploration_x, exploration_depth
+        global exploration_facing, exploration_walking, exploration_touch_walk
+
+        horizontal = int(exploration_right) - int(exploration_left)
+        vertical = int(exploration_down) - int(exploration_up)
+
+        if horizontal:
+            exploration_x = max(
+                120,
+                min(config.screen_width - 120,
+                    exploration_x + horizontal * config.screen_width * 0.55 * 0.03)
+            )
+            exploration_facing = 1 if horizontal > 0 else -1
+
+        if vertical:
+            exploration_depth = max(
+                0.12,
+                min(0.9, exploration_depth + vertical * 0.55 * 0.03)
+            )
+
+        if not horizontal and not vertical:
+            exploration_touch_walk = max(0.0, exploration_touch_walk - 0.03)
+
+        exploration_walking = bool(horizontal or vertical or exploration_touch_walk)
+
+    def exploration_nudge(horizontal, vertical):
+        """Passo curto dos controles de toque, com uma breve animação."""
+        global exploration_x, exploration_depth, exploration_facing
+        global exploration_walking, exploration_touch_walk
+
+        exploration_x = max(
+            120,
+            min(config.screen_width - 120,
+                exploration_x + horizontal * config.screen_width * 0.06)
+        )
+        exploration_depth = max(0.12, min(0.9, exploration_depth + vertical * 0.05))
+
+        if horizontal:
+            exploration_facing = 1 if horizontal > 0 else -1
+
+        exploration_touch_walk = 0.24
+        exploration_walking = True
     
     def add_choice_to_history(choice_name):
         """Adiciona uma escolha ao histórico"""
