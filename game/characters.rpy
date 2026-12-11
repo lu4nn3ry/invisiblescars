@@ -43,38 +43,38 @@ define ellysa_human = Character("Elisa", color="#dda0dd", who_color="#9370db")
 
 # Mia - Protagonista Feminina
 # Bióloga em formação, empática e determinada
-image mia neutral = "characters/mia_neutral.png"
-image mia happy = "characters/mia_happy.png"
-image mia sad = "characters/mia_sad.png"
-image mia curious = "characters/mia_curious.png"
-image mia shocked = "characters/mia_shocked.png"
-image mia worried = "characters/mia_worried.png"
-image mia serious = "characters/mia_serious.png"
-image mia determined = "characters/mia_determined.png"
-image mia surprised = "characters/mia_surprised.png"
+image mia neutral = "images/recovered/mia.png"
+image mia happy = "images/recovered/mia.png"
+image mia sad = "images/recovered/mia.png"
+image mia curious = "images/recovered/mia.png"
+image mia shocked = "images/recovered/mia.png"
+image mia worried = "images/recovered/mia.png"
+image mia serious = "images/recovered/mia.png"
+image mia determined = "images/recovered/mia.png"
+image mia surprised = "images/recovered/mia.png"
 
 # Fernando - Protagonista Masculino  
 # Matemático, lógico e músico
-image fernando neutral = "characters/fernando_neutral.png"
-image fernando happy = "characters/fernando_happy.png"
-image fernando sad = "characters/fernando_sad.png"
-image fernando thinking = "characters/fernando_thinking.png"
-image fernando surprised = "characters/fernando_surprised.png"
-image fernando serious = "characters/fernando_serious.png"
-image fernando determined = "characters/fernando_determined.png"
-image fernando thoughtful = "characters/fernando_thoughtful.png"
+image fernando neutral = "images/recovered/fernando.png"
+image fernando happy = "images/recovered/fernando.png"
+image fernando sad = "images/recovered/fernando.png"
+image fernando thinking = "images/recovered/fernando.png"
+image fernando surprised = "images/recovered/fernando.png"
+image fernando serious = "images/recovered/fernando.png"
+image fernando determined = "images/recovered/fernando.png"
+image fernando thoughtful = "images/recovered/fernando.png"
 
 # Ellysa/RC - Deusa do Amor e Destino
 # Manipuladora, etérea, com múltiplas formas
-image ellysa mysterious = "characters/ellysa_mysterious.png"
-image ellysa divine = "characters/ellysa_divine.png"
-image ellysa ethereal = "characters/ellysa_ethereal.png"
-image ellysa angry = "characters/ellysa_angry.png"
-image ellysa sad = "characters/ellysa_sad.png"
-image ellysa jealous = "characters/ellysa_jealous.png"
-image ellysa satisfied = "characters/ellysa_satisfied.png"
-image ellysa thinking = "characters/ellysa_thinking.png"
-image ellysa surprised = "characters/ellysa_surprised.png"
+image ellysa mysterious = "images/recovered/ellysa.png"
+image ellysa divine = "images/recovered/ellysa.png"
+image ellysa ethereal = "images/recovered/ellysa.png"
+image ellysa angry = "images/recovered/ellysa.png"
+image ellysa sad = "images/recovered/ellysa.png"
+image ellysa jealous = "images/recovered/ellysa.png"
+image ellysa satisfied = "images/recovered/ellysa.png"
+image ellysa thinking = "images/recovered/ellysa.png"
+image ellysa surprised = "images/recovered/ellysa.png"
 
 # Outros Casais do Ato 3
 # Ana e Carlos - Os Submissos Felizes
@@ -114,31 +114,31 @@ image effect_divine_presence = "effects/divine_presence.png"
 # === BACKGROUNDS/CENÁRIOS ===
 
 # Escola e arredores
-image bg school_hallway = "backgrounds/school_hallway.jpg"
-image bg music_room = "backgrounds/music_room.jpg"
-image bg library = "backgrounds/library.jpg"
-image bg classroom = "backgrounds/classroom.jpg"
-image bg school_courtyard = "backgrounds/school_courtyard.jpg"
+image bg school_hallway = "images/recovered/bg schoolhall.jpg"
+image bg music_room = "images/recovered/bg sunset_music_room.png"
+image bg library = "images/recovered/bg lecturehall.jpg"
+image bg classroom = "images/recovered/bg lecturehall.jpg"
+image bg school_courtyard = "images/recovered/bg courtyard.png"
 
 # Locais pessoais
-image bg fernando_room = "backgrounds/fernando_room.jpg"
-image bg mia_room = "backgrounds/mia_room.jpg"
+image bg fernando_room = "images/recovered/bg fernando_room_night.png"
+image bg mia_room = "images/recovered/bg mia_room.jpg"
 
 # Locais místicos/especiais
-image bg ellysa_realm = "backgrounds/ellysa_realm.jpg"
-image bg memory_space = "backgrounds/memory_space.jpg"
+image bg ellysa_realm = "images/recovered/bg_entities_dimension.png"
+image bg memory_space = "images/recovered/bg_cosmic_space.png"
 
 # Backgrounds específicos do Ato 3
-image bg ellysa_apartment = "backgrounds/ellysa_apartment.jpg"  # Apartamento perfeito
-image bg school_destroyed = "backgrounds/school_destroyed.jpg"  # Escola devastada
-image bg library_expanded = "backgrounds/library_expanded.jpg"  # Biblioteca impossível
-image bg abandoned_cafeteria = "backgrounds/abandoned_cafeteria.jpg"  # Cafeteria abandonada
+image bg ellysa_apartment = "images/recovered/bg_apartment.png"  # Apartamento perfeito
+image bg school_destroyed = "images/recovered/bg_school_devastated.png"  # Escola devastada
+image bg library_expanded = "images/recovered/bg_library_supernatural.png"  # Biblioteca impossível
+image bg abandoned_cafeteria = "images/recovered/bg lecturehall.jpg"  # Interior da escola até recuperar arte própria
 
 
 # Personagens principais (sprites)
-image mia = "gui/mia.png"
-image fernando = "gui/fernando.png"
-image ellysa = "gui/ellysa.png"
+image mia = "images/recovered/mia.png"
+image fernando = "images/recovered/fernando.png"
+image ellysa = "images/recovered/ellysa.png"
 
 # Versões jovens / epílogo
 image mia_young = "gui/mia_young.png"
@@ -146,14 +146,36 @@ image fernando_young = "gui/fernando_young.png"
 image ellysa_young_human = "gui/ellysa_young_human.png"
 
 # Backgrounds extras
-image bg ellysa_origin = "backgrounds/ellysa_origin.png"
-image bg meta_choice = "backgrounds/meta_choice.png"
-image bg new_beginning = "backgrounds/new_beginning.png"
-image bg acceptance = "backgrounds/acceptance.png"
+image bg ellysa_origin = "images/recovered/bg_entities_dimension.png"
+image bg meta_choice = "images/recovered/bg_entities_dimension.png"
+image bg new_beginning = "images/recovered/bg_school_yard_evening.png"
+image bg acceptance = "images/recovered/bg courtyard.png"
 
-image bg reality_fracture = "backgrounds/reality_fracture.jpg"  # Realidade fragmentada
-image bg cosmic_space = "backgrounds/cosmic_space.jpg"  # Espaço cósmico
-image bg reality_nexus = "backgrounds/reality_nexus.jpg"  # Nexus da realidade
+image bg reality_fracture = "images/recovered/bg_school_devastated.png"  # Realidade fragmentada
+image bg cosmic_space = "images/recovered/bg_cosmic_space.png"  # Espaço cósmico
+image bg reality_nexus = "images/recovered/bg_entities_dimension.png"  # Nexus da realidade
+
+# Cenas finais ainda sem arte individual nos repositórios: reutilizam as
+# ilustrações de cenário que existem, em vez de apontarem para arquivos ausentes.
+image bg battlefield_cosmic = "images/recovered/bg_entities_dimension.png"
+image bg reality_shattered = "images/recovered/bg_school_devastated.png"
+image bg world_liberated = "images/recovered/bg_school_yard_evening.png"
+image bg heaven_like_space = "images/recovered/bg_entities_dimension.png"
+image bg world_renewed = "images/recovered/bg courtyard.png"
+image bg council_chamber = "images/recovered/bg lecturehall.jpg"
+image bg new_world_order = "images/recovered/bg lecturehall.jpg"
+image bg sacrifice_chamber = "images/recovered/bg_entities_dimension.png"
+image bg transformation_light = "images/recovered/bg_entities_dimension.png"
+image bg new_guardian_world = "images/recovered/bg_entities_dimension.png"
+image bg suburban_perfect = "images/recovered/bg_school_yard_evening.png"
+image bg happy_life = "images/recovered/bg courtyard.png"
+image bg cosmic_truth = "images/recovered/bg_entities_dimension.png"
+image bg higher_dimension = "images/recovered/bg_entities_dimension.png"
+image bg battlefield_aftermath = "images/recovered/bg_school_devastated.png"
+image bg peaceful_separation = "images/recovered/bg_school_yard_evening.png"
+image bg years_later = "images/recovered/bg_school_yard_evening.png"
+image bg balanced_world = "images/recovered/bg courtyard.png"
+image bg meta_space = "images/recovered/bg_entities_dimension.png"
 
 # Outras entidades
 image entity_fortuna = "characters/entity_fortuna.png"
