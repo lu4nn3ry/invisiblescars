@@ -84,9 +84,25 @@ fi
 echo ""
 
 # -------------------------------------------------
-# 4. Dispositivo Android
+# 4. Cobertura de backgrounds (nenhuma cena sem cenario)
 # -------------------------------------------------
-echo "4. Dispositivo Android (ADB)"
+echo "4. Cobertura de backgrounds (nenhuma cena sem cenario)"
+if [ -x "./scripts/check-bg-coverage.sh" ]; then
+  if ./scripts/check-bg-coverage.sh > /tmp/test-bg-coverage.log 2>&1; then
+    pass "todos backgrounds usados tem declaracao e arquivo fisico"
+  else
+    fail "falha na cobertura de backgrounds (veja /tmp/test-bg-coverage.log)"
+    grep -E "\[FAIL\]" /tmp/test-bg-coverage.log || true
+  fi
+else
+  fail "scripts/check-bg-coverage.sh nao encontrado"
+fi
+echo ""
+
+# -------------------------------------------------
+# 5. Dispositivo Android
+# -------------------------------------------------
+echo "5. Dispositivo Android (ADB)"
 DEVICE=$(adb devices 2>/dev/null | grep -v "List of" | awk '$2=="device"{print $1; exit}')
 if [ -n "$DEVICE" ]; then
   pass "dispositivo conectado: $DEVICE"
