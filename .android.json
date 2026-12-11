@@ -2,8 +2,8 @@
   "package": "com.lu4nn3ry.invisiblescars",
   "name": "Invisible Scars",
   "icon_name": "Invisible Scars",
-  "version": "1.0.0",
-  "numeric_version": 100,
+  "version": "1.0.1",
+  "numeric_version": 101,
   "orientation": "sensorLandscape",
   "permissions": [
     "VIBRATE"

@@ -8,7 +8,7 @@
     "include_sqlite": false,
     "layout": null,
     "name": "Invisible Scars",
-    "numeric_version": 100,
+    "numeric_version": 101,
     "orientation": "sensorLandscape",
     "package": "com.lu4nn3ry.invisiblescars",
     "permissions": [
@@ -19,5 +19,5 @@
     "update_always": true,
     "update_icons": true,
     "update_keystores": true,
-    "version": "1.0.0"
+    "version": "1.0.1"
 }
