@@ -5,7 +5,7 @@ Visual novel narrativa (Ren'Py) sobre amor, memória e controle.
 - **Plataforma alvo (MVP):** Android (Google Play), offline
 - **Engine:** Ren'Py
 - **Package (Android):** `com.lu4nn3ry.invisiblescars`
-- **Versão:** `1.0.0` (`versionCode` 100)
+- **Versão:** `1.0.1` (`versionCode` 101)
 
 ## Sinopse
 
@@ -32,11 +32,11 @@ Base jogável já implementada (V1.0):
 
 1. No Ren'Py Launcher: `Android` -> `Install SDK` (primeira vez).
 2. `Android` -> `Configure` e confirme:
-   - Name: `Invisible Scars`
+   - Name: `Cicatrizes invisíveis`
    - Package: `com.lu4nn3ry.invisiblescars`
-   - Version: `1.0.0`
-   - Numeric version (`versionCode`): `100` (incrementar a cada release)
-   - Orientation: Portrait
+   - Version: `1.0.1`
+   - Numeric version (`versionCode`): `101` (incrementar a cada release)
+   - Orientation: Landscape (`sensorLandscape`, jogo base 1920x1080)
    - Store: Play Bundle
 3. Gere o ícone/presplash se necessário (`Android` -> `Configure` / imagens do projeto).
 4. `Android` -> `Build Android Package (Play Bundle)` para gerar o `.aab`.
@@ -44,11 +44,14 @@ Base jogável já implementada (V1.0):
 
 ### Checklist Play Console (MVP)
 
-- [ ] AAB assinado enviado (teste interno/fechado primeiro)
-- [ ] Ficha da loja (nome, descrição curta/longa, screenshots, ícone 512, gráfico de destaque)
-- [ ] Classificação indicativa
-- [ ] Público-alvo / conteúdo
-- [ ] Política de privacidade (mesmo offline, a Play exige URL)
+> Status detalhado e atualizado: [`docs/PLAY_STATUS.md`](docs/PLAY_STATUS.md).
+
+- [x] AAB assinado enviado (versão 101 em teste interno e teste fechado)
+- [x] Conteúdo do app (classificação, público-alvo, segurança dos dados, anúncios, política de privacidade etc.)
+- [x] Ícone 512x512 e feature graphic 1024x500
+- [ ] Capturas de tela reais do app (as de `screenshots/` são mockups — não enviar)
+- [ ] Enviar as 3 mudanças da ficha (nome + descrições) para revisão
+- [ ] 12 testadores ativos por 14 dias no teste fechado (hoje: 2) para liberar a produção
 - [ ] Teste em dispositivo Android real (fluxo completo, saves, desempenho)
 
 ## Estrutura

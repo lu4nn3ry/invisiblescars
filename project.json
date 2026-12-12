@@ -5,7 +5,7 @@
   "build": 100,
   "type": "renpy",
   "android": {
-    "orientation": "sensorPortrait",
+    "orientation": "sensorLandscape",
     "store": "play"
   }
 }

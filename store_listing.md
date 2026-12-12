@@ -57,10 +57,12 @@ Developed by lu4nn3ry.
 
 | Recurso | Especificação | Status |
 |---------|---------------|--------|
-| Ícone do app | PNG/JPEG, até 1 MB, 512 × 512 px | ✅ Pronto (`android-icon.png` ou `game/gui/window_icon.png`) |
-| Recurso gráfico (feature graphic) | PNG/JPEG, até 15 MB, 1024 × 500 px | ❌ Precisa criar |
+| Ícone do app | PNG/JPEG, até 1 MB, 512 × 512 px | ✅ Enviado (`android-icon.png`) |
+| Recurso gráfico (feature graphic) | PNG/JPEG, até 15 MB, 1024 × 500 px | ✅ Enviado (`feature_graphic.png`) |
 | Vídeo | URL do YouTube público/não listado, sem anúncios | Opcional |
-| Capturas de tela (celular) | 2 a 8 imagens, PNG/JPEG, até 8 MB cada, 16:9 ou 9:16, 320–3.840 px | ❌ Precisa tirar screenshots do jogo rodando |
+| Capturas de tela (celular) | 2 a 8 imagens, PNG/JPEG, até 8 MB cada, 16:9 ou 9:16, 320–3.840 px | ⚠️ Faltando — capturar do jogo real |
 | Capturas de tela (dobráveis) | 3 a 8 imagens, proporções variadas | Opcional |
+
+> ⚠️ **Atenção:** as imagens em `screenshots/` são **mockups simulados** em retrato, enquanto o jogo roda em 1920x1080 (paisagem). Elas **não** devem ser enviadas ao Play. Capture telas reais do app (menu principal, diálogo, escolhas e medidores).
 
 **Dica:** para as capturas de tela, rode o jogo no Ren'Py no desktop ou no emulador Android e tire prints do menu principal, das cenas de história e dos medidores de relacionamento/liberdade.
