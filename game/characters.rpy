@@ -175,11 +175,11 @@ image entity_serenity calm = "images/recovered/ellysa.png"
 # === BACKGROUNDS/CENÁRIOS ===
 
 # Escola e arredores
-image bg school_hallway = "images/recovered/bg schoolhall.jpg"
+image bg school_hallway = "images/ai/school_hallway.jpg"  # Corredor escolar ao entardecer (IA)
 image bg music_room = "images/recovered/bg sunset_music_room.png"
-image bg library = "images/recovered/bg lecturehall.jpg"
-image bg classroom = "images/recovered/bg lecturehall.jpg"
-image bg school_courtyard = "images/recovered/bg courtyard.png"
+image bg library = "images/ai/library.jpg"  # Biblioteca escolar ao entardecer (IA)
+image bg classroom = "images/ai/classroom.jpg"  # Sala de aula ao entardecer (IA)
+image bg school_courtyard = "images/ai/school_courtyard.jpg"  # Pátio escolar ao entardecer (IA)
 
 # Locais pessoais
 image bg fernando_room = "images/recovered/bg fernando_room_night.png"

@@ -21,13 +21,23 @@
 
 ## Pendências
 
-### 1. Capturas de tela de celular (bloqueia a ficha completa)
+### 1. Capturas de tela de celular (prontas para envio)
 
-A ficha está **sem nenhuma captura de tela** (0 de 2–8 exigidas pela Play).
+4 capturas reais foram geradas rodando o jogo no Ren'Py 8.6.2 (1920x1080 paisagem) e validadas com o modelo VL:
 
-> ⚠️ As imagens em `screenshots/` são **mockups simulados** (retrato 1080x1920) criados para a loja. O jogo real roda em **1920x1080 (paisagem)** — essas imagens **não devem ser enviadas** ao Play, pois não representam o app.
+| Arquivo | Conteúdo | Avaliação VL |
+|---------|----------|--------------|
+| `screenshot_main_menu.png` | Menu principal | 3/5 |
+| `screenshot_story_fernando.png` | Fernando na sala de música (sem UI) | 4/5 |
+| `screenshot_story_mia.png` | Mia + Fernando, diálogo no corredor | 4/5 |
+| `screenshot_fernando_mia.png` | Fernando e Mia juntos, sala de música | 3/5 |
 
-O que fazer: rodar o jogo e capturar 4–8 telas reais (menu principal, cena de diálogo, escolhas, medidores), em paisagem 1920x1080 ou retrato 1080x1920 (16:9 ou 9:16, lados entre 320 e 3840 px), e anexar em **Páginas de detalhes do app → Recursos para telefone → Capturas de tela do telefone**.
+> ⚠️ O upload automático via ferramenta `dom_upload_file` não está disponível neste ambiente. **Envio manual necessário:** anexar as 4 imagens em **Páginas de detalhes do app → Recursos para telefone → Capturas de tela do telefone**. Não pressionar "Enviar … mudanças para revisão" após o upload (reiniciaria a análise em andamento).
+
+Os backgrounds usados pelo jogo foram substituídos por versões geradas por IA em `game/images/ai/` (1920x1080 cada):
+- `library.jpg`, `school_hallway.jpg`, `classroom.jpg`, `school_courtyard.jpg`, `ellysa_realm.jpg`
+
+O helper temporário `game/zz_capture.rpy` e a pasta `_shots/` foram removidos do repositório.
 
 ### 2. Enviar as 3 mudanças para revisão
 
